@@ -1,0 +1,18 @@
+[
+  {
+    "chunk_id": "1905.05918v1_table_p6_t0",
+    "paper_id": "1905.05918v1",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| RMSE\nMin. Max. Avg. STD |\n| --- |\n| 15.51 17.15 16.22 0.49\n15.24 16.46 15.87 0.47\n15.77 17.27 16.15 0.45\n15.13 17.01 15.97 0.47\n16.39 17.14 16.81 0.23\n16.42 17.36 16.87 0.30 |",
+    "token_count": 46,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1905.05918v1_table_p14_t0",
+    "paper_id": "1905.05918v1",
+    "page": 14,
+    "text": "[TABLE from page 15]\n| E\nRMS\nmin max avg STD |\n| --- |\n| 14.24 14.57 14.39 0.11\n28.90 29.23 29.09 0.11\n14.74 16.18 15.42 0.50\n33.25 35.10 34.74 0.53 |",
+    "token_count": 37,
+    "type": "table"
+  }
+]

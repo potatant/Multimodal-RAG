@@ -1,0 +1,641 @@
+[
+  {
+    "chunk_id": "2603.12060v1_chunk_0",
+    "paper_id": "2603.12060v1",
+    "page": 0,
+    "text": "[Body] Learning in chemical reaction networks Chemical Reaction Networks Learn Better than Spiking Neural Networks Sophie Jaffard jaffard@mpi-cbg.de Max Planck Institute of Molecular Cell Biology and Genetics Center for Systems Biology Dresden Dresden, Germany Ivo F. Sbalzarini sbalzarini@mpi-cbg.de Dresden University of Technology, Faculty of Computer Science Max Planck Institute of Molecular Cell Biology and Genetics Center for Systems Biology Dresden Dresden, Germany Editor: My editor",
+    "token_count": 95,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_1",
+    "paper_id": "2603.12060v1",
+    "page": 0,
+    "text": "[Abstract] We mathematically prove that chemical reaction networks without hidden layers can solve tasks for which spiking neural networks require hidden layers. Our proof uses the deterministic mass-action kinetics formulation of chemical reaction networks. Specifically, we prove that a certain reaction network without hidden layers can learn a classification task previously proved to be achievable by a spiking neural network with hidden layers. We provide analytical regret bounds for the global behavior of the network and analyze its asymptotic behavior and Vapnik\u2013Chervonenkis dimension. In a numerical experiment, we confirm the learning capacity of the proposed chemical reaction network for classifying handwritten digits in pixel images, and we show that it solves the task more accurately and efficiently than a spiking neural network with hidden layers. This provides a motivation for machine learning in chemical computers and a mathematical explanation for how biological cells might exhibit more efficient learning behavior within biochemical reaction networks than neuronal networks. Keywords: Chemical Reaction Networks, Spiking Neural Networks, Supervised Learning, Classification, Mass-Action Kinetics, Statistical Learning Theory, Regret Bounds, Model Complexity",
+    "token_count": 214,
+    "type": "text",
+    "section": "Abstract"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_2",
+    "paper_id": "2603.12060v1",
+    "page": 1,
+    "text": "[1 Introduction] Living cells process information through biochemical reaction networks (Bray, 1995). This has been verified experimentally both in gene regulation networks, where different network topologies give rise to different logical functions (Guet et al., 2002), and in cell signaling networks, where the temporal dynamics of signaling 1 arXiv:2603.12060v1  [cs.LG]  12 Mar 2026 Sophie Jaffard and Ivo F. Sbalzarini proteins encode information that cells decode into distinct fate decisions (Purvis and Lahav, 2013). A natural question is whether biochemical networks are capable of not only processing information but also learning from past inputs. In biology, the concept of learning has so far mostly been reserved for electrical signals between neurons, mainly in the brain. However, it could be much more widespread, with every cell performing its own learning using chemically encoded signals. It is then interesting to compare learning in neuronal networks with learning occurring within cells through biochemical reaction networks. The expectation that individual cells can learn via chemical signals is well- founded from a theoretical standpoint. Chemical reaction networks (CRNs) are known to be strongly Turing complete, even in the continuum mass-action formulation (Fages et al., 2017). Learning is a computational task, so CRNs are in principle able to solve it. The interesting question is therefore not whether CRNs can learn, but how and when: under what structural conditions does a CRN exhibit learning behavior, and what are the necessary components? How can learning be mathematically defined and guaranteed both asymptotically and for finite time? How powerful are CRNs as learning machines, i.e., how does their complexity scale in comparison to neuronal networks? Any reaction network that possesses the required components is then\u2014in principle\u2014capable of learning. Several machine-learning models have already been successfully implemented as CRNs, providing initial indications that supervised learning may be feasible. For instance, Hjelmfelt et al. (1991) designed a CRN implementing a McCulloch\u2013Pitts neuron, Banda et al. (2013) introduced a chemical perceptron, and further examples include Neural ODEs (Nagipogu and Reif, 2025) and Boltzmann machines (Poole et al., 2017). While these studies occasionally prove that the proposed CRNs correctly implement the intended models, they generally do not provide formal mathematical guarantees or definitions of learning behavior.",
+    "token_count": 510,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_3",
+    "paper_id": "2603.12060v1",
+    "page": 2,
+    "text": "[1 Introduction] While these studies occasionally prove that the proposed CRNs correctly implement the intended models, they generally do not provide formal mathematical guarantees or definitions of learning behavior. Similarly, online learning frameworks such as multi-armed bandit algorithms and reinforcement learning methods have been used as external tools for the optimization and control of CRNs\u2014for example, to predict reaction conditions (Wang et al., 2024) and to improve reaction performance (P\u00b4erez et al., 2020)\u2014but the explicit implementation of such algorithms within CRNs themselves remains largely unexplored. Here, we address this gap by introducing a CRN for which supervised learning is established through rigorous theoretical proof. Our construction rests on a structural analogy between stochastic chemical kinetics and stochastic models of spiking neural networks (SNNs) and thus enables comparing the two learning frameworks. In stochastic chemical kinetics, reactions between molecular species occur randomly at rates that depend on species counts; each reaction event updates these counts and thereby alters the rates of subsequent reactions. SNNs can be mathematically modeled using multivariate Hawkes processes (Hawkes, 1971; Gerhard et al., 2017; Bonnet et al., 2022; Lambert et al., 2018), in which each 2 Learning in chemical reaction networks neuron emits spikes according to a stochastic intensity that depends on the past activity of its presynaptic neurons. The connection between the two frameworks is particularly apparent at the level of simulation: Gillespie\u2019s algorithm (Gillespie, 1976, 1977) for CRNs is closely related to Ogata\u2019s thinning algorithm (Ogata, 1981) for Hawkes processes. Building on this analogy, our CRN is inspired by the SNN introduced by Jaffard et al. (2026), for which learning guarantees have been established. Even though the analogy is inspired by stochastic chemical kinetics, we here consider the continuous mass-action limit in order to support deterministic com- putation. In this formulation, each chemical input and output species functions as a neuron, with continuous concentrations playing the role of firing rates. This results in a simple ordinary differential equation description of the CRN, for which we derive theoretical guarantees that are comparable to those known for the SNN. Surprisingly, the CRN turns out to be a more powerful learning machine than the SNN: we show that it achieves the same performance bounds without requiring species analogous to hidden neurons.",
+    "token_count": 496,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_4",
+    "paper_id": "2603.12060v1",
+    "page": 2,
+    "text": "[1 Introduction] Surprisingly, the CRN turns out to be a more powerful learning machine than the SNN: we show that it achieves the same performance bounds without requiring species analogous to hidden neurons. Instead, in a CRN, information is directly transmitted from input to output species, and the learning guarantees hold under weaker assumptions. We hypothesize that this is because multiplication is intrinsic in the physics of mass-action kinetics, whereas it needs to be approximated by sequences of layer-wise operations in neuronal networks. Concretely, the CRN proposed here solves a supervised classification task in which items are to be assigned to one of several classes based on environmental information encoded in the concentrations of catalytic input species, while classes are represented by output species. The system evolves through two consecutive phases. In the selection phase, sets of input species with high flux are selected. In the subsequent learning phase, the selected input species act as catalysts and, together with designated weight species, drive the production of output species through reactions analogous to the layered computations of a SNN. The weight species play the role of connection weights and evolve according to an expert aggregation algorithm (Cesa-Bianchi and Lugosi, 2006): each set of selected input species acts as an expert providing information about the environment to each output species. Weight concentrations are updated based on the evolution of the expert fluxes over time. Importantly, species associated with different classes evolve independently, interacting neither directly nor indirectly through chemical reactions. This system allows us to establish the following mathematical results: first, we derive local regret bounds for each output species (Proposition 13), establishing that each output species locally behaves so as to have higher-than-average concen- tration when presented with an item belonging to the class it encodes. Second, we establish an oracle inequality for the global behavior of the network (Theorem 14), demonstrating that the average network performance during learning is asymp- 3 Sophie Jaffard and Ivo F. Sbalzarini totically optimal. Since output species behave independently of one another, this contributes to a theoretical understanding of emergence in systems in which global behavior arises from local interactions among components. Third, we compute the asymptotic weight concentrations in a more restricted setting, where we are able to give convergence rates (Theorem 15), and characterize the classes that the network can learn under these asymptotic weights (Theorem 18).",
+    "token_count": 487,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_5",
+    "paper_id": "2603.12060v1",
+    "page": 3,
+    "text": "[1 Introduction] Third, we compute the asymptotic weight concentrations in a more restricted setting, where we are able to give convergence rates (Theorem 15), and characterize the classes that the network can learn under these asymptotic weights (Theorem 18). We then determine the VC-dimension of the network in this setting (Proposition 19) as a task- and model-complexity measure. In Section 5.4, we discuss the role of each component in these theoretical results, highlighting the key mechanisms that enable the emergence of learning behavior in CRNs. Finally, in Section 6, we present numerical experiments on handwritten digits data set, showing that the deterministically simulated CRN achieves satisfactory test accuracy in low- complexity configurations and outperforms SNNs of comparable model complexity. This also experimentally confirms that CRNs without hidden layers can be more powerfull than SNNs with hidden layers.",
+    "token_count": 183,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_6",
+    "paper_id": "2603.12060v1",
+    "page": 3,
+    "text": "[2 Problem setting] A chemical species is denoted by a capital letter X, and its concentration by the corresponding lowercase letter x. For a quantity xe indexed by e \u2208E, we use the following notation: xE = (xe)e\u2208E and \u27e8xe\u27e9e\u2208E = 1 |E| P e\u2208E xe. This notation is also used if the index is in superscript. For n \u2208N\u2217, we denote [n] = {1, . . . , n}. For a finite set E, we denote by PE the set of probability distributions over the set E. We study our proposed CRN in the framework of mass-action kinetics and deterministic rate equations. We consider a supervised classification setting where the goal is to assign items to classes k \u2208K using a CRN. More precisely, the CRN learns through sequential exposure to M training samples. Each training sample om for m \u2208[M] alters the concentrations of catalytic chemical species (Xi)i\u2208I in a given time interval [T 0 m, T 1 m]: these species can be interpreted as input species describing features of the presented sample om, and the set I represents the set of input species as well as the set of features they encode. In other words, the CRN aims to learn a mapping from a set of concentrations (xi)i\u2208I in a given time interval to the set of classes K. For example, in a biological cell, a gene regulatory network might be tasked with distinguishing among a set K of possible cell states. In this case, a sample om corresponds to measured environmental concentrations, the set I contains relevant transcription factors, and the xi are their concentrations. In a conventional image-classification example, the om would be images, where each concentration xi represents the intensity of a given pixel. For each presented sample om, the decision of the CRN is encoded in the concentrations of the chemical species Xk associated with each class k \u2208K. The 4 Learning in chemical reaction networks sample om is assigned to the class corresponding to the species Xk with highest concentration at time T 1 m. The species (Xk)k\u2208K, which we call output species, interact with the input species (Xi)i\u2208I through intermediary species, which we introduce in Section 3.",
+    "token_count": 471,
+    "type": "text",
+    "section": "2 Problem setting"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_7",
+    "paper_id": "2603.12060v1",
+    "page": 4,
+    "text": "[2.1 Network architecture] The depth of the CRN is defined by an integer n \u2208{1, . . . , |I|}. Let Jn be the set of all subsets of I of size n. For certain sets j \u2208Jn, our CRN has equations involving the term P i\u2208j Xi. We then define the flux of a set j as follows. Definition 1 (Flux of a set j) The flux of a set j \u2208Jn is the product \u03a6j := Q i\u2208j xi. It represents the flux (total propensity) of a reaction with P i\u2208j Xi as its left (reactant) side. The flux \u03a6j can be interpreted as the strength of the combination of all features i \u2208j. For instance, in the context of a gene regulatory network, a high value of \u03a6j at time t indicates that the transcription factors associated with set j are present at elevated concentrations simultaneously at this time. This condition may reflect coordinated activation of multiple genes. The larger the value of the depth n, the more complex the combination of features captured by the flux \u03a6j for the input species j. In order to allow for supervised training, our CRN implements an online learning framework using expert aggregation (Cesa-Bianchi and Lugosi, 2006). We consider the classic expert aggregation problem: over M rounds, a forecaster has access to a set E of experts. At each round m \u2208[M], every expert e \u2208E obtains an unknown gain ge m \u2208R. Based on past observations, the forecaster chooses a probability distribution pm \u2208PE over the experts and subsequently receives the aggregated gain gm := pm \u00b7 gE m, where gE m := (ge m)e\u2208E and \u00b7 is the standard scalar product on R|E|. This aggregated gain can be interpreted as the expected gain that the forecaster would obtain when selecting an expert at random according to pm. Experts accumulate gains GE m := (Ge m)e\u2208E where Ge m := Pm m\u2032=1 ge m\u2032, and the forecaster similarly accumulates Gm := Pm m\u2032=1 gm\u2032. The regret of the forecaster quantifies how far its strategy is from optimality. It is defined as: RM := max q\u2208PE M X m=1 q \u00b7 gE m \u2212Gm . Thus, RM compares the best cumulative gain obtained by a fixed distribution over experts with the cumulative gain actually achieved by the forecaster.",
+    "token_count": 512,
+    "type": "text",
+    "section": "2.1 Network architecture"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_8",
+    "paper_id": "2603.12060v1",
+    "page": 5,
+    "text": "[2.1 Network architecture] It is defined as: RM := max q\u2208PE M X m=1 q \u00b7 gE m \u2212Gm . Thus, RM compares the best cumulative gain obtained by a fixed distribution over experts with the cumulative gain actually achieved by the forecaster. In the present context, an expert aggregation algorithm is defined by a map \u03c6 : R \u2192R+ such that for each m, maxe\u2208E \u03c6(Ge m) > 0. The rule to update the 5 Sophie Jaffard and Ivo F. Sbalzarini \u2026 Tsel 0 Tsel T0 1 T0 m T1 m T2 m = T0 m+1 \u2026 T2 M Trenorm Tlearn Selection phase Learning phase Selection network  :  selection of sets  with  high flux   through  the production of  weight species (2) j \u03a6j Wj Renormalization  network  :  renormalization of  weight concentrations (3) wj Presentation of item  :  \u2022 Forward pass equations  : production of output  weight species    \u2022 EWA network  :  computation of    \u2022 Item classification in om (4) Xk (5) \u03c6(G j\u2192k m ) arg max k\u2208K xk(T1 m) \u2022 Renormalization  network  :  renormalization of  weight  concentrations    \u2022 Output species  decay (7) wj\u2192k (8) Trenorm Figure 1: Schematic representation of the time evolution of the chemical reaction network during the selection and learning phases. forecaster\u2019s probability distribution over experts e is pe m+1 = \u03c6(Ge m) P e\u2032\u2208E \u03c6(Ge\u2032 m) . (1) This guarantees regret bounds of order \u221a M. Here, we use the classic EWA algorithm. EWA (Exponentially Weighted Average) (Littlestone and Warmuth, 1994). The probability of selecting expert e at round m + 1 is pe m+1 = exp(\u03b7Ge m) P e\u2032\u2208E exp(\u03b7Ge\u2032 m) , where \u03b7 > 0 is the learning rate, which determines the sensitivity of the forecaster to past performance. See Appendix 8.1 for details on the regret bound achieved by this algorithm for different choices of \u03b7.",
+    "token_count": 479,
+    "type": "text",
+    "section": "2.1 Network architecture"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_9",
+    "paper_id": "2603.12060v1",
+    "page": 5,
+    "text": "[3 Description of the chemical reaction network] During training, the CRN evolves over two consecutive phases: a selection phase and a learning phase. The selection phase performs unsupervised feature selection, identifying informative feature subsets and adjusting the network connectivity accordingly. The subsequent learning phase adjusts the concentrations of special weight species in the network using labeled training data. These phases, along with the reactions occurring during them, are illustrated in Figure 1. The mass-action rate equations for the network are given in Appendix 8.2.1. 6 Learning in chemical reaction networks",
+    "token_count": 103,
+    "type": "text",
+    "section": "3 Description of the chemical reaction network"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_10",
+    "paper_id": "2603.12060v1",
+    "page": 6,
+    "text": "[3.1 Selection phase] The selection phase is divided in two parts. The aim of the first part is to induce the production of chemical species W j only for sets j \u2208Jn that exhibit a significant flux \u03a6j during a portion of a time interval [0, Tsel]. For example, during [0, Tsel], the network may be exposed sequentially to a certain number of training samples that may or may not be incorporated into the learning phase. The species W j are called weight species. The concentrations (xi)i\u2208I are assumed to be continuous on [0, Tsel]. The reactions occurring during the selection phase are called the selection network on [0, Tsel], defined as: \u2200j \u2208Jn, X i\u2208j Xi f \u2212\u2192W j + X i\u2208j Xi , (2) where f is a continuous sigmoidal function defined on R+ such that there exist \u03b8, \u03c1 > 0 with f \u22610 on [0, \u03b8], f is increasing on (\u03b8, \u03b8 + \u03c1), and f \u2261\u2225f\u2225\u221eon [\u03b8 + \u03c1, +\u221e). The rate of this reaction at time t \u2208[0, Tsel] is f(\u03a6j(t)). Let \u00afJn := \b j \u2208J | \u2203[t0, t1] \u2282[0, Tsel] with t0 < t1 such that \u03a6j > \u03b8 on [t0, t1] \t . Reaction (2) happens only for indexes j \u2208\u00afJn, where the set \u00afJn contains selected sets of species with fluxes surpassing the threshold \u03b8 during at least a sub-intervall of the selection phase, and for which weight species W j are produced. Therefore, the selection network is composed of | \u00afJn| reactions. During the second part of the selection phase, the concentrations of the produced weight species are renormalized over a time interval [Tsel, T 0 1 ] (Trenorm := T 0 1 \u2212Tsel) according to the following set of reversible reaction equations that we call the renormalization network: \u2200j \u2208\u00afJn A b1 \u2212\u2192A + W j \u2200j \u2208\u00afJn A + W j b2 \u2212\u2192A (3) using a catalytic species A whose concentration stays constant at a positive initial value.",
+    "token_count": 505,
+    "type": "text",
+    "section": "3.1 Selection phase"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_11",
+    "paper_id": "2603.12060v1",
+    "page": 7,
+    "text": "[3.2 Learning phase] The selection phase is followed by a learning phase during which the network learns to perform the classification task. The learning phase occurs during the time interval [T 0 1 , T 2 M], subdivided into 2M intervals T 0 1 < T 1 1 < T 2 1 = T 0 2 < \u00b7 \u00b7 \u00b7 < T 0 m < T 1 m < T 2 m = T 0 m+1 < \u00b7 \u00b7 \u00b7 < T 0 M < T 1 M < T 2 M. All the intervals [T 0 m, T 1 m] (resp. [T 1 m, T 2 m]) have the same length Tlearn (resp. Trenorm). See Figure 1 for an illustration. 7 Sophie Jaffard and Ivo F. Sbalzarini At each iteration m \u2208[M] of the learning phase, a training sample om is presented during the time interval [T 0 m, T 1 m], at the end of which the network classifies the sample into the class arg maxk\u2208K xk(T 1 m). This involves the input species (Xi)i\u2208I, the weight species (W j)j\u2208J, the output species (Xk)k\u2208K, as well as several additional species. Output species start with initial concentrations equal to zero. The additional species include the species (W j\u2192k)j\u2208J,k\u2208K, referred to as output weight species. They quantify the influence of a set of input species j \u2208\u00afJn on the output species k. Further additional species are the gain-function species (Hj\u2192k)j\u2208\u00afJn,k\u2208K, which record the sensitivity of species i to class k and are used to implement the expert-aggregation EWA algorithm. All Hj\u2192k share a common positive initial concentration, and the W j\u2192k share a common initial concentration equal to b1 b2| \u00afJn|. The concentrations (xi)i\u2208I are assumed to be continuous on [T 0 m, T 1 m]. This yields the following forward-pass learning reactions on [T 0 m, T 1 m]: \u2200j \u2208\u00afJn, k \u2208K, W j + W j\u2192k + X i\u2208j Xi a1 \u2212\u2192Xk + W j\u2192k + W j + X",
+    "token_count": 511,
+    "type": "text",
+    "section": "3.2 Learning phase"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_12",
+    "paper_id": "2603.12060v1",
+    "page": 7,
+    "text": "[3.2 Learning phase] This yields the following forward-pass learning reactions on [T 0 m, T 1 m]: \u2200j \u2208\u00afJn, k \u2208K, W j + W j\u2192k + X i\u2208j Xi a1 \u2212\u2192Xk + W j\u2192k + W j + X i\u2208j Xi . (4) These reactions are called \u201cforward pass\u201d due to their analogy with classic forward equations of artificial neural networks and SNN, describing how the combination of the weights (W j)j\u2208\u00afJn and (W j\u2192k)j\u2208\u00afJn,k\u2208K and inputs (Xi)i\u2208j impacts output Xk. Chemically, the weight and input species act as catalysts. These reactions are illustrated in the right half of Figure 2. Simultaneously to the forward-pass reactions, the reactions corresponding to the EWA network occur. Let k\u22c6be the true class of training sample om. For k \u2208K, let dk := \u03b7 M Mk and ck := \u03b7 M Mk \u00d7 1 |K|\u22121, where \u03b7 > 0 is a constant and Mk is the number of training samples that belong to class k from a total of M samples. The following reactions then implement the EWA network on [T 0 m, T 1 m]: \u2200j \u2208\u00afJn, Hj\u2192k\u22c6+ W j + X i\u2208j Xi dk\u22c6 \u2212\u2212\u21922Hj\u2192k\u22c6+ W j + X i\u2208j Xi , \u2200j \u2208\u00afJn, k \u0338= k\u22c6, Hj\u2192k + W j + X i\u2208j Xi ck \u2212\u2192W j + X i\u2208j Xi , \u2200j \u2208\u00afJn, S + Hj\u2192k\u22c6 dk\u22c6 \u2212\u2212\u2192S + 2Hj\u2192k\u22c6, \u2200j \u2208\u00afJn, k \u0338= k\u22c6 S + Hj\u2192k ck \u2212\u2192S + 2Hj\u2192k . (5) The catalytic species S is included to ensure that the concentrations of the gain- function species remain positive. Each output species Xk is a forecaster, and the experts are the sets of input species j \u2208\u00afJn.",
+    "token_count": 497,
+    "type": "text",
+    "section": "3.2 Learning phase"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_13",
+    "paper_id": "2603.12060v1",
+    "page": 8,
+    "text": "[3.2 Learning phase] (5) The catalytic species S is included to ensure that the concentrations of the gain- function species remain positive. Each output species Xk is a forecaster, and the experts are the sets of input species j \u2208\u00afJn. The gain gj\u2192k m of the set of input species j w.r.t. output species k during round m is gj\u2192k m := \uf8f1 \uf8f2 \uf8f3 \u0010 wj(T 1 0 ) R T 1 m T 0 m \u03a6j + s0Tlearn \u0011 \u00d7 M Mk if om \u2208k , \u0010 \u2212wj(T 1 0 ) R T 1 m T 0 m \u03a6j + s0Tlearn \u0011 \u00d7 M Mk\u2032 \u00d7 1 |K|\u22121 if om \u2208k\u2032 \u0338= k . 8 Learning in chemical reaction networks Therefore, if the presented training sample om belongs to class k, then species Xk attributes a positive gain to the set of input species j that grows linearly with its integrated flux. Conversely, if the presented sample om belongs to another class, then species Xk attributes a negative gain, i.e., a loss, to the set j that decreases linearly with its flux. Then, the cumulated gain of the set j w.r.t. class k is Gj\u2192k m := M X m\u2032=1 gj\u2192k m\u2032 , (6) and the rate equations associated with the EWA network (5) (see Appendix 8.2.1 for details) provide that hj\u2192k(T 1 m) = \u03c6(Gj\u2192k m ), where \u03c6 : x \u2192exp(\u03b7x) is the function in Eq. (1). Note that, in principle, it is possible to implement expert aggregation other than EWA by suitably modifying the reactions in Eq. (5). Just like in the selection phase, the learning phase is also followed by weight renormalization during the time interval [T 1 m, T 2 m]. During this time interval, the following renormalization network is active: \u2200j \u2208\u00afJn, k \u2208K, Hj\u2192k b1 \u2212\u2192Hj\u2192k + W j\u2192k \u2200j, j\u2032 \u2208\u00afJn, k \u2208K Hj\u2032\u2192k + W j\u2192k b2 \u2212\u2192Hj\u2032\u2192k . (7) Similarly to Eq.",
+    "token_count": 508,
+    "type": "text",
+    "section": "3.2 Learning phase"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_14",
+    "paper_id": "2603.12060v1",
+    "page": 8,
+    "text": "[3.2 Learning phase] \u2200j, j\u2032 \u2208\u00afJn, k \u2208K Hj\u2032\u2192k + W j\u2192k b2 \u2212\u2192Hj\u2032\u2192k . (7) Similarly to Eq. (3), this renormalizes the output-weight species so that, at equilibrium, for every k \u2208K we have P j\u2208\u00afJn wj\u2192k = b1 b2 . In addition, during the same time interval [T 1 m, T 2 m], the output species decay as \u2200k \u2208K, Xk a2 \u2212\u2192\u2205. (8) This resets the output species\u2019 concentrations to be close to zero before the beginning of the training round for the next training sample m + 1. Note that the equations of the learning phase are designed such that each output species Xk receives information from the input species (forward-pass equations (4)) and runs its own expert aggregation algorithm through the EWA network (5) and renormalization network (7), independently from the other output species: there is no equation involving species Xk, W j\u2192k, or Hj\u2192k from two different classes. Therefore, this CRN can be seen as a collection of local equations for each class k.",
+    "token_count": 256,
+    "type": "text",
+    "section": "3.2 Learning phase"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_15",
+    "paper_id": "2603.12060v1",
+    "page": 8,
+    "text": "[3.3 Inference phase] After the learning phase, the CRN can perform inference on new data by fixing the output weight concentrations to their final values (wj\u2192k(T 2 M))j\u2208\u00afJn,k\u2208K and evolving only according to the forward-pass Eq. (4) when presented with a new data sample, followed by the output species decay in Eq. (8) between two sample presentations. In the numerical results reported in Section 6, this procedure is used to evaluate the network\u2019s accuracy on test data. 9 Sophie Jaffard and Ivo F. Sbalzarini",
+    "token_count": 120,
+    "type": "text",
+    "section": "3.3 Inference phase"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_16",
+    "paper_id": "2603.12060v1",
+    "page": 9,
+    "text": "[3.4 Network complexity] The total number of reactions for the selection and learning phases is | \u00afJn|(3+3|K|). These reactions involve 2+|I|+| \u00afJn|+|K|+2| \u00afJn||K| chemical species. Consequently, the choice of the threshold \u03b8, which appears in the rate of the selection network (2) and defines the set \u00afJn, is crucial. Increasing \u03b8 reduces | \u00afJn|; however, as will be shown in Proposition 19, the value of | \u00afJn| directly governs the complexity of the classes that the CRN can learn and, therefore, its statistical power. This defines the usual trade-off between network complexity and the capacity to represent complex class boundaries. The total duration of each reaction is also important for the computational cost of implementing such a network. The selection network (2) operates for a duration Tsel, and the renormalization network (3) for Trenorm. The forward pass in Eq. (4) and the EWA network in Eq. (5) operate during M time intervals of duration Tlearn, hence for a total duration of MTlearn. Finally, the renormalization network (7) and the output species decay (8) happen during M time intervals of length Trenorm, for a total duration of MTrenorm. To obtain the classification results, it is necessary to account for the con- centrations of all output species at the end of each sample presentation. These concentrations evolve according to the forward-pass equations (4). In addition, the weight concentrations wj\u2192k must be renormalized after each presented training sample by implementing the renormalization network (7). However, if the network is to be evaluated only after training has concluded, i.e., for inference, then it is not necessary to produce output species during the learning phase, nor to renormalize the weights at each step m. In this case, it is sufficient to run the renormalization network (7) once, after all learning passes, for a single duration Trenorm. The output species can then be generated using the forward-pass reactions (4) for an arbitrary duration corresponding to the presentation of test samples, as described in Section 3.3. Within this simplified network, the asymptotic analysis presented in Section 5.3 remains valid.",
+    "token_count": 492,
+    "type": "text",
+    "section": "3.4 Network complexity"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_17",
+    "paper_id": "2603.12060v1",
+    "page": 10,
+    "text": "[3.5 Analogy with spiking neural networks] The proposed CRN architecture is inspired by the spiking neural network (SNN) introduced by Jaffard et al. (2026). The analogy between the two models is illustrated in Figure 2. In those SNN, the input layer consists of neurons that encode a set of features I describing the training samples. The hidden layers are organized such that each hidden neuron j represents correlations between two presynaptic neurons. Consequently, a neuron in the final hidden layer effectively encodes correlations among 2L input neurons, where L is the number of hidden layers. The output layer contains neurons coding for each class. 10 Learning in chemical reaction networks Every hidden layer initially contains neurons encoding all possible pairs of presynaptic neurons. The layer is subsequently trained using an expert-aggregation algorithm to detect correlations between neuron pairs, after which neurons whose encoded correlations are below a certain threshold are pruned. Once all hidden layers have undergone training and pruning, the output layer is trained, again using expert aggregation, to perform the classification task. The analysis by Jaffard et al. (2026) provides theoretical guarantees on the learning performance of such SNN. In the present CRN setting, each input and output species (Xl)l\u2208I\u222aK functions analogously to a SNN neuron, with its concentration interpreted as the firing rate. The set \u00afJn plays the role of the final hidden layer in the SNN. However, information is encoded more efficiently in the CRN than in the SNN: there is no need to introduce species corresponding to hidden neurons, as the input species directly influence the output species through the forward-pass equations (4). The selection mechanism is also more efficient. Rather than enumerating every possible subset j of input species of size n and pruning the outputs, the CRN begins empty, and whenever a flux \u03a6j exceeds the threshold \u03b8, a weight species W j is produced. This efficiency arises from the intrinsic capacity of CRNs to implement product operations: chemical mass-action reactions containing the term P i\u2208j Xi yields a flux \u03a6j = Q i\u2208j xi in its propensity. In contrast, SNNs do not have a direct mechanism for computing products of presynaptic activities. Moreover, the CRN network depth n, which corresponds to the size of the correlations encoded in the last hidden layer in the SNN, may be any integer and is not restricted to powers of two as in the SNN case.",
+    "token_count": 505,
+    "type": "text",
+    "section": "3.5 Analogy with spiking neural networks"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_18",
+    "paper_id": "2603.12060v1",
+    "page": 10,
+    "text": "[3.5 Analogy with spiking neural networks] Moreover, the CRN network depth n, which corresponds to the size of the correlations encoded in the last hidden layer in the SNN, may be any integer and is not restricted to powers of two as in the SNN case. In section 5, we show that thanks to these differences, the same learning guarantees can be proven for CRN as for SNN, but that the present CRN achieves them more efficiently and within a less restrictive framework of assumptions.",
+    "token_count": 94,
+    "type": "text",
+    "section": "3.5 Analogy with spiking neural networks"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_19",
+    "paper_id": "2603.12060v1",
+    "page": 11,
+    "text": "[3.6 Links to artificial neural networks] The presented CRN and the learning task that it is designed to solve are deeply rooted in the field of machine learning, and the supervised classification setting described above is canonical. Moreover, since artificial neural networks (ANNs) and spiking neural networks (SNNs) are closely related and have historically informed one another, the proposed CRN exhibits structural similarities to a conventional ANN. In particular, the input and output species function analogously to input and output neurons, while the weight species play a role comparable to connection weights (see Figure 2). The forward-pass reactions (4) therefore resemble the computation performed across multiple layers of an ANN. Machine learning methods are also central to our theoretical analysis. In particular, we use regret bounds associated with the expert-aggregation algorithm implemented within our CRN to establish guarantees on classification accuracy. Ad- 11 Sophie Jaffard and Ivo F. Sbalzarini i1 i1, i2 i1, i2 i3, i4 k i2 i3 i4 i3, i4 Input neurons Hidden neurons Output neuron wi1\u2192{i1,i2} w{i1,i2}\u2192{i1,i2,i3,i4} w{i1,i2,i3,i4}\u2192k Synaptic weights Xk Xi1 Xi2 Xi3 Xi4 Input species Output specie W{i1,i2,i3,i4}\u2192k Weight species SNN after selection phase CRN after selection phase W{i1,i2,i3,i4}, Forward pass equation (4) Figure 2: Analogy between the structure of the SNN proposed by Jaffard et al. (2026) (left) and the present CRN (right). ditionally, in Theorem 18, we establish a result that is analogous to the Perceptron Convergence Theorem (Rosenblatt et al., 1962).",
+    "token_count": 387,
+    "type": "text",
+    "section": "3.6 Links to artificial neural networks"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_20",
+    "paper_id": "2603.12060v1",
+    "page": 12,
+    "text": "[4 Performance measures] We derive guarantees about the above CRN\u2019s ability to solve the classification task defined in Section 2 in terms of local and global discrepancy measures. Definition 2 (Species discrepancy) The species discrepancy of species Xk is defined as disck M := D xk(T 1 m) E m, om\u2208k \u2212 D xk(T 1 m) E k\u2032\u0338=k m, om\u2208k\u2032 . The species discrepancy measures the difference between the average con- centration of species Xk at the end of the presentation of a training sample of its own class, and its average concentration at the end of the presentation of a sample of one of the other classes. This provides information about how much the concentration of species Xk is larger than average after being exposed to a training sample of its own class. It is a local measure, because it involves only the species k itself. A useful variant of the species discrepancy is the discrepancy with constant weights. Definition 3 (Species discrepancy with constant weights) For a family qk \u2208 b1 b2 P \u00afJn, the concentration discrepancy of species Xk with output weight concentra- 12 Learning in chemical reaction networks tions qk is defined as disck M(qk) := Da1b1 b2 Z T 1 m T 0 m X j\u2208\u00afJn qj\u2192k\u03a6j(t) dt E m, om\u2208k \u2212 Da1b1 b2 Z T 1 m T 0 m X j\u2208\u00afJn qj\u2192k\u03a6j(t) dt E k\u2032\u0338=k m, om\u2208k\u2032 . This is the species discrepancy that Xk would have if the weight concentrations wk = (wj\u2192k)j\u2208\u00afJn were all equal to qk, the input weight concentrations wj were all at equilibrium b1 b2 , and if the initial concentrations xk(T 0 m) were zero for every m. This quantity measures the performance of a constant-weight family qk in recognizing samples of class k in the ideal case where the renormalization network (3) and output species decay equation (8) have reached equilibrium. It therefore provides a baseline for the species discrepancy of Xk, the latter depending on the network\u2019s weight concentrations wj and wk. To compare the overall classification performance of the network, one has to compare the concentrations of all output species.",
+    "token_count": 502,
+    "type": "text",
+    "section": "4 Performance measures"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_21",
+    "paper_id": "2603.12060v1",
+    "page": 12,
+    "text": "[4 Performance measures] It therefore provides a baseline for the species discrepancy of Xk, the latter depending on the network\u2019s weight concentrations wj and wk. To compare the overall classification performance of the network, one has to compare the concentrations of all output species. This is a global measure, which we call network discrepancy. Definition 4 (Network discrepancy) The network discrepancy is defined as DiscM := D xk\u22c6(T 1 m) \u2212xk(T 1 m) E k\u22c6\u2208K k\u0338=k\u22c6 m, om\u2208k\u22c6 . The network discrepancy measures the average difference between the concentration of a species Xk\u22c6and the concentration of the other output species at the end of the presentation of a training sample of class k\u22c6. A network discrepancy larger than 1 means that, on average, the concentration of the species coding for the correct class is higher than the concentrations of the other output species. Therefore, this measure quantifies the classification contrast of the CRN, providing a global measure that involves the concentration of all output species Xk for k \u2208K. Similar to above, one can also define the version with constant weights. Definition 5 (Network discrepancy with constant weights) For a family qK \u2208(b1 b2 P \u00afJn)|K|, the network discrepancy with constant weights qK is defined as DiscM(qK) := a1b1 b2 D Z T 1 m T 0 m X j\u2208\u00afJn qj\u2192k\u22c6\u03a6j(t) dt \u2212 Z T 1 m T 0 m X j\u2208\u00afJn qj\u2192k\u03a6j(t) dt E k\u22c6\u2208K k\u0338=k\u22c6 m, om\u2208k\u22c6 . This represents the discrepancy that the CRN would have if the weight concen- trations wK = (wk)k\u2208K were all equal to qK, the input weight concentrations wj 13 Sophie Jaffard and Ivo F. Sbalzarini were at equilibrium b1 b2 , and if the initial concentrations xk(T 0 m) were zero for all m. Some of the theoretical results below are derived for a more specific setting of the CRN fulfilling the following assumption.",
+    "token_count": 486,
+    "type": "text",
+    "section": "4 Performance measures"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_22",
+    "paper_id": "2603.12060v1",
+    "page": 13,
+    "text": "[4 Performance measures] 13 Sophie Jaffard and Ivo F. Sbalzarini were at equilibrium b1 b2 , and if the initial concentrations xk(T 0 m) were zero for all m. Some of the theoretical results below are derived for a more specific setting of the CRN fulfilling the following assumption. Assumption 6 (Repetitive training samples) There exists a set of sample types O such that the family of training samples (om)1\u2264m\u2264M consists of repetitions of types o \u2208O: for every m \u2208[M], there exists o \u2208O such that om = o, and two training samples m1 and m2 can share the same type om1 = om2 = o \u2208O. Moreover, during the learning phase, each type of sample o \u2208O is presented to the network equally many times. For instance, in the context of image classification, this assumption means that the network is learning to classify a (possibly small) set of images O by seeing them repeatedly during training. This is a generalization of the usual epoch-wise training in ANNs, where each sample is presented multiple times over epochs. Consequently, under this assumption, for each object type o \u2208O the concentrations (xi)i\u2208I are the same in every interval [T 0 m, T 1 m] such that om = o. For a subset j \u2208\u00afJn of input species, we then denote by R o \u03a6j the common value of all the integrals R T 1 m T 0 m \u03a6j(u) du where om = o. Under Assumption 6, we define the notion of flux discrepancy as follows. Definition 7 (Flux discrepancy) The flux discrepancy of a set j \u2208\u00afJn of input species w.r.t. class k \u2208K is defined as \u03a6j\u2192k disc := D Z o \u03a6jE o\u2208k \u2212 D Z o \u03a6jE k\u2032\u0338=k o\u2208k\u2032 . This compares the average flux of a set of input species j when presented with a sample of class k to the average flux when presented with samples of other classes. The flux discrepancy thus indicates the extent to which the set of input species j is sensitive to samples of class k.",
+    "token_count": 470,
+    "type": "text",
+    "section": "4 Performance measures"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_23",
+    "paper_id": "2603.12060v1",
+    "page": 13,
+    "text": "[4.1 Optimal weight family] Under Assumption 6, we define optimal output weight concentration families to which we can compare the weights learned by the CRN. Definition 8 (Optimal weight family) Let qK = (qk)k\u2208K \u2208b1 b2 P \u00afJn be an out- put weight family on the whole network. Then, qK is said to be an optimal family if \u2200k \u2208K, o \u2208O, X j\u2208\u00afJn qj\u2192k Z o \u03a6j > 0 if and only if o \u2208k. 14 Learning in chemical reaction networks In other words, an optimal weight family is a family of output weight con- centrations such that each output species Xk encodes exactly one class k: its concentration is positive if and only if the presented sample belongs to class k. This requirement is stronger than assuming that a weight concentration family enables to correctly classify every sample, as it additionally imposes that the concentration xk remain exactly zero whenever the presented sample does not belong to class k.",
+    "token_count": 213,
+    "type": "text",
+    "section": "4.1 Optimal weight family"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_24",
+    "paper_id": "2603.12060v1",
+    "page": 14,
+    "text": "[5 Theoretical results] We prove theoretical guarantees for the CRN\u2019s ability to solve the classification task defined in Section 2. This includes the derivation of error bounds that depend on the network parameters. For ease of notation, however, we make explicit only the dependence on the cardinalities |I|, | \u00afJn|, and |K|, which determine the number of reactions and species in the system, as well as on the renormalization network duration Trenorm and the number of training samples M. We show that the error bound vanishes if these last two parameters are large. The time durations Tsel and Tlearn are treated as user-defined fixed constants. They are not required to be asymptotically large, and their dependence is thus omitted. The same applies to the reaction rate constants and the initial concentrations. All terms are, however, made explicit in the proofs available in Appendix 8.2. In section 5.4, we discuss the role of each component of the CRN in deriving the theoretical results.",
+    "token_count": 207,
+    "type": "text",
+    "section": "5 Theoretical results"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_25",
+    "paper_id": "2603.12060v1",
+    "page": 14,
+    "text": "[5.1 Selection phase] We start by proving that the renormalization network (3) of the selection phase achieves its purpose, which is to renormalize all the concentrations of the produced weight species W j to a common value. Proposition 9 There exist positive constants C1 and C2, independent of |I|, | \u00afJn|, |K|, Trenorm, and M, such that for every j \u2208\u00afJn the concentration wj(T 0 1 ) satisfies \f\f\f\fwj(T 0 1 ) \u2212b1 b2 \u2264C1e\u2212C2Trenorm. Consequently, for Trenorm \u2192\u221e, we have wj(T 0 1 ) \u2192b1 b2 . The explicit values of the constants are given in the proof of the proposition in Appendix 8.2.3. This result states that after long renormalization Trenorm, all weight concentrations wj(T 0 1 ) are approximately equal to the shared value b1 b2 , which depends solely on the reaction rates of the renormalization network. Note that the deterministic framework of reaction rate equations provides for a simpler analysis of the selection phase than the stochastic framework of 15 Sophie Jaffard and Ivo F. Sbalzarini SNNs (Jaffard et al., 2026): here, we do not need to prove that the selected sets j are the ones whose fluxes surpass a certain threshold; this is automatically the case. Moreover, as was discussed in Section 3.5, information is encoded more efficiently in the CRN than in the SNN, because we start with an empty set of selected sets j. A weight species W j is created and the index j is added to the system whenever the flux \u03a6j exceeds the threshold.",
+    "token_count": 376,
+    "type": "text",
+    "section": "5.1 Selection phase"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_26",
+    "paper_id": "2603.12060v1",
+    "page": 15,
+    "text": "[5.2 Average learning] We next prove that the presented CRN correctly implements expert aggregation algorithm EWA, and that it solves the learning task on average. For k \u2208K, we define the family ( \u00afwj\u2192k m )j\u2208\u00afJn,m\u2208[M+1] by \u2200j \u2208\u00afJn, \u00afwj\u2192k 1 = b1 b2| \u00afJn| and for m \u22651 \u2200j \u2208\u00afJn, \u00afwj\u2192k m+1 = b1 b2 exp \u0010 Gj\u2192k m \u0011 P j\u2032\u2208\u00afJn exp(Gj\u2032\u2192k m ) where Gj\u2192k m is defined in Eq. (6). Then, the probability distribution generated by the EWA algorithm with gains (gj\u2192k m )j\u2208\u00afJn is ( b2 b1 \u00afwj\u2192k m )j\u2208\u00afJn,m\u2208[M]. In the follow- ing proposition, we prove that the weight concentrations (wj\u2192k(T 2 m))j\u2208\u00afJn,m\u2208[M] approximate this distribution. Assumption 10 (Bounded flux) There exists a constant \u03b1 > 0, independent of M, such that supj\u2208\u00afJn,t\u2208[T 1 0 ,T 2 M] \u03a6j(t) \u2264\u03b1. Besides, the quantity \u03b4 := s0 \u22122b1 b2 \u03b1 is positive. Proposition 11 Under Assumption 10 (bounded flux), there exist positive con- stants C3, C4, and C5, independent of |I|, | \u00afJn|, |K|, Trenorm, and M, such that if Trenorm \u2265C3 then for every j \u2208\u00afJn, k \u2208K, and m \u2208[M] we have |wj\u2192k(T 2 m) \u2212\u00afwj\u2192k m+1| \u2264C4e\u2212C5| \u00afJn|Trenorm. Therefore, for Trenorm \u2192\u221e, we have wj\u2192k(T 2 m) \u2192\u00afwj\u2192k m+1. The exact error term is given in the proof of the proposition in Appendix 8.2.4.",
+    "token_count": 481,
+    "type": "text",
+    "section": "5.2 Average learning"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_27",
+    "paper_id": "2603.12060v1",
+    "page": 16,
+    "text": "[5.2 Average learning] Therefore, for Trenorm \u2192\u221e, we have wj\u2192k(T 2 m) \u2192\u00afwj\u2192k m+1. The exact error term is given in the proof of the proposition in Appendix 8.2.4. This result shows that in each training round m, the EWA network (5) and the renormalization network (7) are effectively implementing the expert aggregation algorithm EWA. Note that for the approximation to hold, we only need the duration Trenorm of the renormalization network to be large. 16 Learning in chemical reaction networks Assumption 12 (\u03be-balanced) There exists a constant \u03be > 0, independent of M, such that for every k \u2208K, Mk/M \u2265\u03be. This assumption requires that the fraction of training samples om of any class is at least \u03be. This ensures that the CRN is exposed to a significant number of samples from each class during training. In the following proposition, we derive a regret bound on the species discrepancy of Xk under this assumption. Proposition 13 (Regret bound of species Xk) Let k \u2208K. Suppose Assump- tions 10 (bounded flux) and 12 (\u03be-balanced) hold, and let \u03b7 = \u03be 2Tlearns0 q 8ln(| \u00afJn|) M . Then, there exist positive constants C6, C7, and C8, independent of |I|, | \u00afJn|, |K|, Trenorm, and M, such that if Trenorm \u2265C6 we have disck M \u2265max q\u2208b1 b2 PI disck M(qk) \u2212C7 \u0010 | \u00afJn|e\u2212C8Trenorm + ln(| \u00afJn|)1/2M\u22121/2\u0011 . The exact error term with explicit constants is provided in the proof of the proposition in Appendix 8.2.5. The specific choice of \u03b7 minimizes the regret bound of the expert aggregation algorithm EWA (see Appendix 8.1 for details). This proposition states that the species discrepancy of every species Xk exceeds the maximally achievable discrepancy under constant weights, up to an error term with two components.",
+    "token_count": 474,
+    "type": "text",
+    "section": "5.2 Average learning"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_28",
+    "paper_id": "2603.12060v1",
+    "page": 16,
+    "text": "[5.2 Average learning] The specific choice of \u03b7 minimizes the regret bound of the expert aggregation algorithm EWA (see Appendix 8.1 for details). This proposition states that the species discrepancy of every species Xk exceeds the maximally achievable discrepancy under constant weights, up to an error term with two components. The first component, of order O(e\u2212C2Trenorm), arises from the approximation error to the true expert aggregation algorithm as derived in proposition 11, and from the distance to equilibrium in the output species decay (8). The second component, of order O(M\u22121/2), comes from the regret bound of the expert aggregation algorithm EWA itself, as detailed in Appendix 8.1. Consequently, for Trenorm \u2192\u221eand M \u2192\u221e, the total error tends to zero. The above results establish that for sufficiently long renormalization duration Trenorm and sufficiently many training samples M, the species discrepancies Xk are close to their optimal values. This guarantees that, on average, the concentration of species Xk is higher after the network has been presented with a sample of class k. This result, however, is local to the behavior of species Xk during learning. The following theorem provides the global result for the whole network. Theorem 14 (Oracle inequality) Suppose Assumptions 10 (bounded flux) and 12 (\u03be-balanced) hold, let \u03b7 = \u03be 2Tlearns0 q 8ln(| \u00afJn|) M and C6, C7, and C8 be the constants defined in Proposition 13. Then, if Trenorm \u2265C6 we have DiscM \u2265 max qK\u2208( b1 b2 P \u00af Jn)|K| DiscM(qK) \u2212C7 \u0010 | \u00afJn|e\u2212C8Trenorm + ln(| \u00afJn|)1/2M\u22121/2\u0011 . The error term is identical to that in Proposition 13. The theorem is proven in Appendix 8.2.6. It asserts that the network discrepancy of the CRN exceeds 17 Sophie Jaffard and Ivo F. Sbalzarini the maximally achievable discrepancy under constant weights, up to this error term.",
+    "token_count": 466,
+    "type": "text",
+    "section": "5.2 Average learning"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_29",
+    "paper_id": "2603.12060v1",
+    "page": 17,
+    "text": "[5.2 Average learning] The theorem is proven in Appendix 8.2.6. It asserts that the network discrepancy of the CRN exceeds 17 Sophie Jaffard and Ivo F. Sbalzarini the maximally achievable discrepancy under constant weights, up to this error term. The family qK = (qk)k\u2208K achieving this maximum acts as an oracle with global knowledge of the behavior of each output species Xk, while the CRN itself is designed so that species associated with different classes do not interact. Consequently, the inequality implies that the average classification performance of our CRN\u2014as quantified by the network discrepancy\u2014is, up to an error term that vanishes as Trenorm \u2192\u221eand M \u2192\u221e, comparable to that of the oracle. This theorem can be related to Corollary 12 of Jaffard et al. (2026), which established an analogous result for a SNN. However, the assumptions on the SNN were more restrictive and included Assumption 6 (repetitive training samples). The results for the CRN are less restrictive due to the simpler structure of the selection phase and the fact that input species directly influence the output species through the forward-pass reactions (4). Achieving the same in a SNN requires the treatment of multiple hidden layers (see Figure 2). Consequently, the above theorem constitutes a first step toward demonstrating that CRNs can learn in a manner comparable to networks of biological neurons, while relying on a simpler structural framework. Moreover, the proof of the theorem allows us to identify the role each component of the CRN plays (see Section 5.4). An important remark is that all species associated with a given class k (i.e., the species Xk, (Hj\u2192k)j\u2208\u00afJn, and (W j\u2192k)j\u2208\u00afJn) evolve independently of species associated with other classes. Proposition 13 is obtained by considering only the dynamics corresponding to a single class, yielding a local regret bound for the species Xk. The central contribution of Theorem 14 is to derive a global result for the entire network by aggregating these local bounds. This points at a theoretical understanding of emergence in learning networks, whereby complex, global behavior arises from the interaction of simple components. Nevertheless, although the proposed CRN is shown to asymptotically attain performance comparable to that of the oracle, this does not guarantee that the oracle itself achieves satisfactory performance.",
+    "token_count": 504,
+    "type": "text",
+    "section": "5.2 Average learning"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_30",
+    "paper_id": "2603.12060v1",
+    "page": 17,
+    "text": "[5.2 Average learning] This points at a theoretical understanding of emergence in learning networks, whereby complex, global behavior arises from the interaction of simple components. Nevertheless, although the proposed CRN is shown to asymptotically attain performance comparable to that of the oracle, this does not guarantee that the oracle itself achieves satisfactory performance. In particular, if the input species Xi do not encode information that is relevant to the classification task, the oracle\u2019s performance will necessarily be poor. For example, in the context of a gene regulatory network designed to discriminate among different cell states, if the set of input species I consists of transcription factors entirely unrelated to those states, the learning problem becomes unsolvable regardless of the values of the weight concentrations. In the following subsection, we therefore analyze the asymptotic network performance under more restrictive assumptions and provide explicit conditions under which the classification task is solvable by the CRN. 18 Learning in chemical reaction networks",
+    "token_count": 179,
+    "type": "text",
+    "section": "5.2 Average learning"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_31",
+    "paper_id": "2603.12060v1",
+    "page": 18,
+    "text": "[5.3 Asymptotic analysis] Under Assumption 6 (repetitive training samples), we can extend the previous analysis by computing explicit asymptotic weight concentrations. Note that Assumption 6 implies Assumption 12 (\u03be-balanced) with \u03be = 1 |O|. Theorem 15 (Asymptotic output weight concentrations) Suppose Assump- tions 6 (repetitive training samples) and 10 (bounded flux) hold, and let C6 be the constant defined in Proposition 13. For k \u2208K, let \u00afJk n := arg maxj\u2208\u00afJn \u03a6j\u2192k disc and define the family \u00afwk \u2208b1 b2 P \u00afJn by \u2200j \u2208\u00afJn, \u00afwj\u2192k := b1 b2| \u00afJkn|1j\u2208\u00afJkn . Then, there exist positive constants C9, C10 and C11, independent of |I|, | \u00afJn|, |K|, Trenorm, and M, such if Trenorm \u2265C6 then for every k \u2208K, at the end of the learning phase the weight concentrations satisfy \r\r\rwk(T 2 M) \u2212\u00afwk\r\r\r 2 \u2264C9 \u0010\u0000 | \u00afJn| ln(| \u00afJn|)M \u00011/2 e\u2212C10Trenorm + | \u00afJn|3/2e\u2212C11 ln(| \u00afJn|)1/2M1/2\u0011 . Therefore, for M \u2192\u221eand Trenorm ln(M) \u2192\u221e, we have wk(T 2 M) \u2192\u00afwk. The exact form of the error term with explicit constants is given in the proof of the theorem in Appendix 8.2.7. This theorem provides the asymptotic behavior of the output weight concentrations at the end of the learning phase. In the limit, the concentration weight \u00afwj\u2192k is nonzero only for those sets j that achieve the maximal flux discrepancy \u03a6j\u2192k disc , and the concentrations are identical for all such maximizing sets. Consequently, in the asymptotic regime, the forward-pass equations (4) imply that the species Xk is produced exclusively through reactions involving sets j of input species that exhibit higher-than-average flux when samples of class k are presented.",
+    "token_count": 492,
+    "type": "text",
+    "section": "5.3 Asymptotic analysis"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_32",
+    "paper_id": "2603.12060v1",
+    "page": 18,
+    "text": "[5.3 Asymptotic analysis] Consequently, in the asymptotic regime, the forward-pass equations (4) imply that the species Xk is produced exclusively through reactions involving sets j of input species that exhibit higher-than-average flux when samples of class k are presented. During inference, the weight concentrations are fixed to their values at the end of the learning phase (see Section 3.3). The above result therefore characterizes the network\u2019s inference behavior for large M and Trenorm/ ln(M). The error term has two components. The first part, in O(M1/2e\u2212O(Trenorm)), comes from approximations in the two renormalization networks. The second part, in O(exp(\u2212O(M1/2)), comes from the specific expert-aggregation algorithm, EWA. This theorem can be related to Theorem 14 of Jaffard et al. (2026), which establishes a similar asymptotic analysis for the output synaptic weights of a SNN. However, the present framework is more general, and the above error bounds are tighter, owing to the simplifications enabled by the use of a CRN. 19 Sophie Jaffard and Ivo F. Sbalzarini Even if the limit output-weight concentration family ( \u00afwk)k\u2208K has a clear and relevant interpretation from a machine-learning point of view, one cannot know for sure whether it can solve the task, since the set of input species could code for features that are not relevant for the classification task. To finally conclude on the network\u2019s asymptotic performance, the more refined analysis in the following subsection closes this gap.",
+    "token_count": 327,
+    "type": "text",
+    "section": "5.3 Asymptotic analysis"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_33",
+    "paper_id": "2603.12060v1",
+    "page": 19,
+    "text": "[5.3.1 When classes are defined by feature correlations] We start by stating some additional assumptions that we will need. Assumption 16 (Binary flux) There exist a threshold \u03b8 > 0 and a constant p > 0 such that for all j \u2208\u00afJn and o \u2208O, R o \u03a6j \u2208{0, p}. If R o \u03a6j = p we say that item o has features j. Besides, for j \u2208\u00afJn, let Oj := {o \u2208O, R o \u03a6i = p} the set of item types with features j. Then, all Oj have the same cardinality. The first part of this assumption is fulfilled if, for instance, the concentrations xi are either zero or equal to a common function x, such that each flux is either 0 or R o xn. The second part is a technical assumption that we make to facilitate the derivations. Assumption 17 (Class decomposition) The threshold \u03b8 in Assumption 16 (binary flux) is such that for every k \u2208K, there exists a set Ek \u2282\u00afJn such that k = S j\u2208Ek Oj. This assumption implies that the classes to which samples are assigned are determined by correlations between features of the set I, which are encoded in the set \u00afJn. More precisely, a sample type o belongs to class k if there exists a subset j \u2208Ek of features such that o has all features belonging to this subset. Consequently, the complexity of these correlations increases with the cardinality n of the subsets j: as the depth of the CRN increases, each set Oj represents progressively more complex patterns among the samples. Theorem 18 Suppose Assumption 16 (binary flux) holds. Then the following statements are equivalent: (i) Assumption 17 (class decomposition) is satisfied. (ii) There exists an optimal weight family. (iii) The limit weight family defined in Theorem 15 is an optimal weight family. This theorem is proven in Appendix 8.2.8. It establishes that, provided the classes can be expressed as combinations of correlations among n features encoded by the input species, the CRN learns to correctly classify all sample types. Furthermore, one or several optimal families of weights exists, and the 20 Learning in chemical reaction networks CRN\u2019s output weight concentrations converge to one of them.",
+    "token_count": 480,
+    "type": "text",
+    "section": "5.3.1 When classes are defined by feature correlations"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_34",
+    "paper_id": "2603.12060v1",
+    "page": 20,
+    "text": "[5.3.1 When classes are defined by feature correlations] Furthermore, one or several optimal families of weights exists, and the 20 Learning in chemical reaction networks CRN\u2019s output weight concentrations converge to one of them. This learning guarantee is analogous to the Perceptron Learning Theorem (Rosenblatt et al., 1962), which asserts that if there exists a set of weights capable of classifying the data\u2014equivalently, if the data are linearly separable\u2014then the perceptron learning algorithm will converge to such a solution. This result can be related to Theorem 19 of Jaffard et al. (2026). However, Assumption 17 (class decomposition) applies in a broader range of settings than its SNN counterpart, as it does not restrict correlations to combinations of features with cardinalities that are powers of two. Here, any combination is admissible. If Assumption 17 is not satisfied, the depth n of the network can be increased, which increases the complexity of the feature correlations encoded by the sets j \u2208\u00afJn. Then, the assumption will eventually be satisfied and the CRN will be able to solve the task. The is reminiscent of the infinite-depth limit for ANNs (Hayou, 2023). Under Assumption 16 (binary flux), we can also compute the Vapnik - Cher- vonenkis dimension of the CRN. For a given classification algorithm, the VC- dimension is defined as the size of the largest set of points that it can shatter. This quantity provides an upper bound on the complexity of the class of functions that can be learned. It notably appears in bounds on the generalization error of machine-learning algorithms (see for instance Mohri et al. (2018, Corollary 3.19)). We model the samples to be classified as bit strings o = (oi)i\u2208I, where oi = 1 if o has feature i and oi = 0 otherwise. These strings belong to a space of dimension |I|. A set j \u2208\u00afJn of input species has a positive flux integral R o \u03a6j if o has all features of the set j. In this case, we say that j is activated by o. We consider a binary-output classifier and define the hypothesis set H := 1F such that F \u2282\u00afJn, where for a sample o, 1F (o) = 1 if and only if there exists j \u2208F activated by o, and 0 otherwise.",
+    "token_count": 504,
+    "type": "text",
+    "section": "5.3.1 When classes are defined by feature correlations"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_35",
+    "paper_id": "2603.12060v1",
+    "page": 20,
+    "text": "[5.3.1 When classes are defined by feature correlations] We consider a binary-output classifier and define the hypothesis set H := 1F such that F \u2282\u00afJn, where for a sample o, 1F (o) = 1 if and only if there exists j \u2208F activated by o, and 0 otherwise. This hypothesis set corresponds to the class of functions that the CRN can learn. We then obtain the following result as proven in Appendix 8.2.9. Proposition 19 The VC-dimension of the hypothesis set H is the size of the selected input species subsets, VCdim(H) = | \u00afJn| . The VC-dimension of the CRN, which quantifies the complexity of the classes that the CRN can learn, is equal to the size of the set of selected input species subsets | \u00afJn|. However, some error terms in the approximation results above grow with | \u00afJn|, and the number of reactions and species in the CRN grows linearly with | \u00afJn| (see Section 3.4). This reflects the typical trade-off in supervised learning algorithms between expressiveness and efficiency. 21 Sophie Jaffard and Ivo F. Sbalzarini",
+    "token_count": 248,
+    "type": "text",
+    "section": "5.3.1 When classes are defined by feature correlations"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_36",
+    "paper_id": "2603.12060v1",
+    "page": 21,
+    "text": "[5.4 The roles of different network components] We use the theoretical results above to introspect the role of each component of the proposed CRN. At the core of the network are the forward-pass reactions (4). They describe how input species and weight species, acting as catalysts, induce the production of output species. The rate equation of species Xk (see equation (10)) resembles the computations performed across multiple layers in a SNN as shown in Figure 2. The mass-action rate equations of this network part (see Appendix 8.2.1) are key to the regret bounds for the expert aggregation algorithm (see Appendix 8.1), from which Theorem 14 is derived. They are also essential for analyzing the network behavior in the regime of asymptotic weights (Theorem 18). The second ingredient is the EWA network (5), in which gain-function species Hj\u2192k are produced with the input species acting as catalysts. Together with the renormalization network (7), the gain-function species modify the weight concentrations wj\u2192k, feeding back into the forward-pass reactions (4). This makes it possible to compute the asymptotic weight concentrations (Theorem 15), admitting a meaningful interpretation of the learning task. This asymptotic analysis enables the derivation of Theorem 14. However, alternative reactions could be considered in place of the EWA network (5): in principle, reactions implementing any expert-aggregation algorithm for which a regret bound can be established could be used to derive Theorem 14, and it is likely that other algorithms also yield meaningful asymptotic behavior. As discussed in Section 5.2, a remarkable fact about the reactions of the learning phase is that species related to different classes k do not directly interact with each other. Yet, we obtain global results about the network behavior. This provides a potential explanation for how complex, system-level behavior emerges from interactions among simple cellular components. The remaining reactions, particularly in the selection phase, play a less central role in the analysis. The selection network (2) is mainly required for complexity control. Without selection (i.e., with a threshold \u03b8 = 0), the set \u00afJn would have cardinality \u0000|I| n \u0001 , leading to a prohibitively large number of species and reactions (see Section 3.4 for details on the network complexity). The two renormalization networks (3) and (7) enforce mass conservation.",
+    "token_count": 491,
+    "type": "text",
+    "section": "5.4 The roles of different network components"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_37",
+    "paper_id": "2603.12060v1",
+    "page": 21,
+    "text": "[5.4 The roles of different network components] The two renormalization networks (3) and (7) enforce mass conservation. This guarantees a fixed value for the concentrations wj and a fixed sum P j\u2208\u00afJn wj\u2192k for each k \u2208K at equilibrium, such that the weights are a partition of unity. This conservation constraint is required for expert aggregation algorithms, which necessarily provide probability distributions.",
+    "token_count": 76,
+    "type": "text",
+    "section": "5.4 The roles of different network components"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_38",
+    "paper_id": "2603.12060v1",
+    "page": 22,
+    "text": "[6 Numerical results] We demonstrate the function of the presented CRN in a simple benchmark classi- fication task. Specifically, we train the CRN on the handwritten digits data set 22 Learning in chemical reaction networks Label 0 Label 1 Label 2 Label 3 Label 4 Label 5 Figure 3: Example images from the handwritten digits data set. Each image shows a digit (ground-truth labels above the images) in 8\u00d78 grayscale pixels. provided by scikit-learn. This data set consists of 1797 digital images of 64 (8\u00d78) pixels each (see Figure 3 for examples), which we randomly divide into a training set (80% of the images, i.e., 1437) and a test set (20% of the images, i.e., 360). Among the training set, 40 images are used for the selection phase and 1397 for the learning phase. The set of features I corresponds to the pixels: each pixel i \u2208I is represented by an input species Xi with constant concentration during the presentation of the mth image, xi = (yi m + \u03bei m)+. Here, yi m \u2208[0, 1] is the gray level of pixel i in the mth image, and \u03bei m is a Gaussian variable with mean 0 and variance \u03c32 > 0. The pixel-wise independent Gaussian noise is added to the raw pixel intensities in order to simulate degraded data quality. The positive part is then taken to ensure that all intensities are non-negative. Since we evaluate the network accuracy on the test set, we use the simplified network architecture described in the last paragraph of Section 3.4. This means that the output weights are renormalized only once, after learning, and the output species are produced exclusively during the testing phase. We quantify performance as a function of network complexity by controlling network complexity as follows: during the selection phase, instead of fixing a threshold \u03b8 and selecting the fluxes exceeding it, we fix the number of selected fluxes | \u00afJn| and retain the | \u00afJn| largest ones. The two approaches are equivalent, as fixing | \u00afJn| implicitly defines a threshold \u03b8 that separates the fluxes in the same way. The results for network depths n = 1 and n = 2 are presented in Figure 4. The curves represent the classification accuracy on the test set as a function of the network complexity | \u00afJn|.",
+    "token_count": 512,
+    "type": "text",
+    "section": "6 Numerical results"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_39",
+    "paper_id": "2603.12060v1",
+    "page": 23,
+    "text": "[6 Numerical results] The results for network depths n = 1 and n = 2 are presented in Figure 4. The curves represent the classification accuracy on the test set as a function of the network complexity | \u00afJn|. The shaded bands show the 10% confidence intervals over 100 independent repetitions of each configuration. The sources of randomness are the Gaussian noise introduced in the encoding of the input species and the random split between the training and test sets, independently for each network complexity. For n = 1, the output species receive information from individual input species, each encoding a single pixel. Since there are 64 input species, | \u00afJ1| ranges from 1 to 64. The maximum accuracy, 85.8%, is achieved for | \u00afJ1| = 37 selected sets of single-input species. Beyond this value, the accuracy decreases slightly. 23 Sophie Jaffard and Ivo F. Sbalzarini 0 20 40 60 Number of selected sets | \u00afJ1| 20 40 60 80 Test accuracy (%) Network depth n = 1 0 250 500 750 1000 1250 1500 1750 2000 Number of selected sets | \u00afJ2| Network depth n = 2 Figure 4: Numerical results on the handwritten digits data set. We plot the CRN\u2019s classification accuracy on the test set as a function of network complexity, quantified by the number of selected input sets | \u00afJn| during the selection phase. We show results for network depths n = 1 (no hidden layer, left panel) and n = 2 (one hidden layer, right panel). The shaded bands are the 10% confidence intervals over 100 independent repetitions of each configuration. All rate constants are equal to 1, except ck and dk for k \u2208K, which are equal to 10 9 \u03b7 and 10\u03b7, respectively. The initial species concentrations are A = 1 and S = 3, and the noise variance is set to \u03c32 = 0.00001. For network depth n = 1, we chose \u03b7 = 0.0005 and for network depth n = 2, we chose \u03b7 = 0.0001. For n = 2, each output species receives information from a pair of input species, corresponding to a pair of pixels.",
+    "token_count": 491,
+    "type": "text",
+    "section": "6 Numerical results"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_40",
+    "paper_id": "2603.12060v1",
+    "page": 23,
+    "text": "[6 Numerical results] For network depth n = 1, we chose \u03b7 = 0.0005 and for network depth n = 2, we chose \u03b7 = 0.0001. For n = 2, each output species receives information from a pair of input species, corresponding to a pair of pixels. There are 2016 unique pairs, so | \u00afJ2| ranges from 1 to 2016. The accuracy reaches its maximal value of 88.6% for | \u00afJ2| = 1210 selected pairs of input species. To match the maximum accuracy of the CRN with n = 1, the CRN with n = 2 requires | \u00afJ2| = 382, which is a higher complexity than the best CRN with n = 1. These results indicate that the network with depth n = 1 offers the better cost- performance ratio, but increasing the depth achieves higher absolute performance. The case n = 1 also reveals that, on average, only 37 of the pixels provide relevant information. These observations differ substantially from the numerical experiments reported by Jaffard et al. (2026), Section 5.2, where a SNN was trained on the same task. There, without hidden layers (corresponding to n = 1), the reported test accuracy was only 53%. With one hidden layer (corresponding to n = 2), the accuracy increased with the number of selected neurons until saturating at 83.5%. Thus, the CRN with n = 1 performs significantly better than a SNN without hidden layer, and even outperforms the SNN with one hidden layer. The performance of the CRN with n = 2 also surpasses the SNN with one hidden layer. In summary, the simplest CRN (n = 1 with slightly more than half of the pixels encoded) outperforms both SNN configurations from Jaffard et al. (2026), at substantially lower complexity. This is consistent with our theoretical 24 Learning in chemical reaction networks results, which show that a CRN without hidden layers can achieve similar learning guarantees as a SNN with hidden layers.",
+    "token_count": 448,
+    "type": "text",
+    "section": "6 Numerical results"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_41",
+    "paper_id": "2603.12060v1",
+    "page": 24,
+    "text": "[7 Conclusion] We introduced a chemical reaction network without hidden layers that can provably learn a classification task more efficiently than a spiking neural network with hidden layers in a similar problem setting. We derived local regret bounds that characterize the learning dynamics of the output chemical species encoding the classes, arising from the implementation of an expert-aggregation algorithm within the CRN. We then established an oracle inequality describing the global behavior of the network, demonstrating that it solves the classification task on average under non-restrictive assumptions. In the more restricted setting where training samples are presented repeatedly, corresponding to epochs in the training of artificial neural networks, we further analyzed the asymptotic behavior of the CRN and characterized the classes of functions it is capable of learning. If the input features are actually relevant to the task, we explicitly gave the Vapnik\u2013Chervonenkis (VC) dimension of the network. Finally, we implemented the proposed network and evaluated its performance on the classification of handwritten digits. To the best of our knowledge, the CRN presented here is the first CRN for which learning behavior has been mathematically proven. The architecture of the proposed CRN is inspired by a spiking neural net- work (SNN) for which analogous theoretical guarantees have previously been derived (Jaffard et al., 2026). By establishing comparable results in a CRN, we demonstrated that CRNs can encode and process information just as neuronal networks can. What\u2019s more, our analysis indicated that CRNs may be more powerful learning machines than SNNs. Indeed, the presented CRN achieves the same learning guarantees as a SNN under weaker assumptions and for lower network complexity. This was confirmed in our numerical experiments. It suggests that CRNs without hidden layers can solve learning tasks for which SNNs require hidden layers. This might be due to the fact that multiplication is intrinsic in the physics of mass-action kinetics, whereas it needs to be approximated by sequences of nonlinearly weighted summations in a neural network. Future extensions of this work could generalize the results to a broader class of CRNs. This could then enable finding actual biochemical examples of learning networks in biological cells by screening for the defining network features of that CRN class. The discussion of the role of each reaction module in Section 5.4 provides an initial step in this direction. It could eventually reveal structural or functional similarities with certain biochemical processes and enable their reinterpretation as learning machines within cells. 25 Sophie Jaffard and Ivo F. Sbalzarini Supplementary information",
+    "token_count": 509,
+    "type": "text",
+    "section": "7 Conclusion"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_42",
+    "paper_id": "2603.12060v1",
+    "page": 25,
+    "text": "[7 Conclusion] The discussion of the role of each reaction module in Section 5.4 provides an initial step in this direction. It could eventually reveal structural or functional similarities with certain biochemical processes and enable their reinterpretation as learning machines within cells. 25 Sophie Jaffard and Ivo F. Sbalzarini Supplementary information The code used to produce the numerical results can be found at: https://github.com/SophieJaffard/CRN. Acknowledgments S.J. was financially supported by a postdoctoral fellowship from the ELBE Postdoc Program of the Center for Systems Biology Dresden. Statements and declarations The authors have no competing interests to declare that are relevant to the content of this article. 26 Learning in chemical reaction networks",
+    "token_count": 147,
+    "type": "text",
+    "section": "7 Conclusion"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_43",
+    "paper_id": "2603.12060v1",
+    "page": 26,
+    "text": "[8.1 Details on the regret bound of EWA] The regret bound RM for the EWA algorithm was given by Cesa-Bianchi and Lugosi (2006) for losses (i.e., negative gains) in [0, 1]. It was later generalized by Stoltz (2010) to losses in the interval [a, b] for any a < b \u2208R: RM \u2264ln(|E|) \u03b7 + \u03b7(b \u2212a)2",
+    "token_count": 86,
+    "type": "text",
+    "section": "8.1 Details on the regret bound of EWA"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_44",
+    "paper_id": "2603.12060v1",
+    "page": 26,
+    "text": "[8 M ,] where |E| is the number of experts. With \u03b7 = 1 b\u2212a p 8 ln(|E|)/M, we obtain RM \u2264(b \u2212a) r M 2 ln(|E|) . (9) This choice of \u03b7 assumes that we know the time horizon M in advance. If this is not the case, we can use a time-dependent learning rate \u03b7m = 1 b\u2212a p 8 ln(|I|)/m, which gives the bound RM \u2264 p 2M ln(|E|) + r ln(|E|) 8 of the same order of magnitude.",
+    "token_count": 127,
+    "type": "text",
+    "section": "8 M ,"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_45",
+    "paper_id": "2603.12060v1",
+    "page": 26,
+    "text": "[8.2 Proofs] In the following proofs, we denote by a0 > 0 the initial concentration of species A and by h0 > 0 the initial concentration of species Hj\u2192k. Note that the concentration of species A does not evolve and stays equal to a0. For j \u2208\u00afJn, we write xj := wj\u03a6j and \u00afxj := b1 b2 \u03a6j. We start by stating the rate equations of the species in the CRN.",
+    "token_count": 99,
+    "type": "text",
+    "section": "8.2 Proofs"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_46",
+    "paper_id": "2603.12060v1",
+    "page": 27,
+    "text": "[8.2.1 Rate equations] We recall that we start from xk(T 0 1 ) = 0 for all k. During the time interval [T 0 m, T 1 m], the concentrations of the species W j\u2192k stay constant. The concentrations xk and hj\u2192k for j \u2208\u00afJn and k \u2208K are governed by the following rate equations: \u2200k \u2208K, dxk dt = a1 X j\u2208\u00afJn xj(t)wj\u2192k(T 0 m) (10) \u2200j \u2208\u00afJn, dhj\u2192k\u22c6 dt = dk\u22c6(xj(t) + s0)hj\u2192k\u22c6(t) (11) \u2200j \u2208\u00afJn, k \u0338= k\u22c6, dhj\u2192k dt = ck(s0 \u2212xj(t))hj\u2192k\u22c6(t) (12) 27 Sophie Jaffard and Ivo F. Sbalzarini Therefore, for t \u2208[T 0 m, T 1 m], \u2200k \u2208K, xk(t) = xk(T 0 m) + a1 Z t T 0 m X j\u2208\u00afJn xj(u)wj\u2192k(T 0 m)du (13) \u2200j \u2208\u00afJn, hj\u2192k\u22c6(t) = hj\u2192k\u22c6(T 0 m) exp dk\u22c6 Z t T 0 m (xj(u) + s0) du ! (14) \u2200j \u2208\u00afJn, k \u0338= k\u22c6, hj\u2192k(t) = hj\u2192k(T 0 m) exp ck Z t T 0 m (s0 \u2212xj(u)) du ! . (15) During the time interval [T 1 m, T 2 m], the concentrations hj\u2192k stay constant, and the concentrations xk and wj\u2192k for j \u2208\u00afJn and k \u2208K are governed by the rate equations: \u2200k \u2208K, dxk dt = \u2212a2xk(t) \u2200j \u2208\u00afJn, k \u2208K, dwj\u2192k dt = b1hj\u2192k(T 1 m) \u2212b2wj\u2192k(t) X j\u2032\u2208\u00afJn hj\u2032\u2192k(T 1 m) .",
+    "token_count": 508,
+    "type": "text",
+    "section": "8.2.1 Rate equations"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_47",
+    "paper_id": "2603.12060v1",
+    "page": 27,
+    "text": "[8.2.1 Rate equations] dt = \u2212a2xk(t) \u2200j \u2208\u00afJn, k \u2208K, dwj\u2192k dt = b1hj\u2192k(T 1 m) \u2212b2wj\u2192k(t) X j\u2032\u2208\u00afJn hj\u2032\u2192k(T 1 m) . Let \u00afwj\u2192k m+1 := b1 b2 hj\u2192k(T 1 m) P j\u2032\u2208I hj\u2032\u2192k(T 1 m). Then, according to Lemma 22, we have \u2200k \u2208K, xk(t) = xk(T 1 m)e\u2212a2(t\u2212T 1 m) (16) \u2200j \u2208\u00afJn, k \u2208K, wj\u2192k(t) = \u00afwj\u2192k m+1 + (wj\u2192k(T 1 m) \u2212\u00afwj\u2192k m+1)e\u2212b2(t\u2212T 1 m) P j\u2032\u2208I hj\u2032\u2192k(T 1 m). (17)",
+    "token_count": 216,
+    "type": "text",
+    "section": "8.2.1 Rate equations"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_48",
+    "paper_id": "2603.12060v1",
+    "page": 28,
+    "text": "[8.2.2 Preliminary propositions] As proven in (Gao and Pavel, 2018, Proposition 4), we have: Proposition 20 Let d \u2208N, \u03b7 \u2208R. Then, the softmax function f with temperature \u03b7 defined on Rd by x 7\u2192softmax(\u03b7x) is \u03b7-Lipschitz. As proven in (Jaffard et al., 2026, Proposition 26), we have Proposition 21 Let d \u2208N, A1, . . . , Ad \u2208R. Let E be the subset of [d] defined by E := arg maxi Ai, and let wi(M) := exp( \u221a MAi) Pd l=1 exp( \u221a MAl). Let A = maxi Ai. \u2022 If E = [d] then for every i \u2208[d], wi(M) = 1 d. \u2022 If E \u228a[d], let \u2206:= maxi Ai \u2212maxi/\u2208E Ai. Then, for all i, \f\f\fwi(M) \u22121 |E|1i\u2208E \f\f\f \u2264 1 |E| max \u0010 1, d \u2212|E| |E| \u0011 exp(\u2212 \u221a M\u2206). 28 Learning in chemical reaction networks Lemma 22 For n \u2208N, consider species (Al)1\u2264l\u2264n and (Bl)1\u2264l\u2264n whose concen- trations evolve on R+ according to the chemical reaction equations \u2200l \u2208[n] Al c1 \u2212\u2192Al + Bl \u2200l, l\u2032 \u2208[n], Al\u2032 + Bl c2 \u2212\u2192Al\u2032. Then, the concentrations (al)l\u2208[n] stay constant and the concentrations (bl)l\u2208[n] satisfy for all l \u2208[n] and t \u22650: bl(t) = c1 c2 al(0) Pn l\u2032=1 al\u2032(0) + \u0012 bl(0) \u2212c1 c2 al(0) Pn l\u2032=1 al\u2032(0) \u0013 exp \u2212c2t n X l\u2032=1 al\u2032(0) ! . Proof For every l \u2208[n], the concentration al stays constant, whereas the concentration bl follows the rate equation dbl dt = c1al(0) \u2212c2bl n X l\u2032=1 al\u2032(0) .",
+    "token_count": 501,
+    "type": "text",
+    "section": "8.2.2 Preliminary propositions"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_49",
+    "paper_id": "2603.12060v1",
+    "page": 28,
+    "text": "[8.2.2 Preliminary propositions] \u2212c2t n X l\u2032=1 al\u2032(0) ! . Proof For every l \u2208[n], the concentration al stays constant, whereas the concentration bl follows the rate equation dbl dt = c1al(0) \u2212c2bl n X l\u2032=1 al\u2032(0) . A particular solution to this equation is bl P : t 7\u2192c1 c2 al(0) Pn l\u2032=1 al\u2032(0), such that the difference bl \u2212bl P solves the homogeneous equation d(bl \u2212bl P ) dt = \u2212c2(bl \u2212bl P ) n X l\u2032=1 al\u2032(0) . Therefore, we have (bl \u2212bl P )(t) = (bl \u2212bl P )(0) exp \u2212c2t n X l\u2032=1 al\u2032(0) ! , i.e., bl(t) = c1 c2 al(0) Pn l\u2032=1 al\u2032(0) + \u0012 bl(0) \u2212c1 c2 al(0) Pn l\u2032=1 al\u2032(0) \u0013 exp \u2212c2t n X l\u2032=1 al\u2032(0) ! .",
+    "token_count": 247,
+    "type": "text",
+    "section": "8.2.2 Preliminary propositions"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_50",
+    "paper_id": "2603.12060v1",
+    "page": 29,
+    "text": "[8.2.3 Proof of Proposition 9] According to Lemma 22, we have wj(T 0 1 ) = b1 b2 + \u0012 wj(Tsel) \u2212b1 b2 \u0013 e\u2212b2a0(T 0 1 \u2212Tsel). 29 Sophie Jaffard and Ivo F. Sbalzarini Furthermore, in [0, Tsel] the concentrations wj fulfill the rate equation dwj dt = f(\u03a6j(t)), so wj(Tsel) = R Tsel 0 f(\u03a6j(t)) dt. Therefore, we have 0 \u2264wj(Tsel) \u2264 \u2225f\u2225\u221eTsel and get wj(T 0 1 ) \u2212b1 b2 \u2264max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b e\u2212b2a0Trenorm.",
+    "token_count": 178,
+    "type": "text",
+    "section": "8.2.3 Proof of Proposition 9"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_51",
+    "paper_id": "2603.12060v1",
+    "page": 29,
+    "text": "[8.2.4 Proof of Proposition 11] We start by proving the following proposition, which ensures that the rate of equation (12) stays positive. Proposition 23 Suppose Trenorm \u2265ln \u0010 b2\u2225f\u2225\u221eTsel b1 \u0011 (b2a0)\u22121 and Assumption 10 (bounded flux) holds. Then, for all t \u2208[T 1 0 , T 2 M] and j \u2208\u00afJn, s0 \u2212xj(t) \u2265\u03b4. Proof According to the proof of Proposition 9, we have wj(T 1 0 ) \u2264b1 b2 + max \u001ab1 b2 e\u2212b2a0Trenorm, \u2225f\u2225\u221eTsele\u2212b2a0Trenorm \u001b . Besides, b1 b2 e\u2212b2a0Trenorm \u2264b1 b2 , and the condition on Trenorm implies that \u2225f\u2225\u221eTsele\u2212b2a0Trenorm \u2264b1 b2 as well, so we have wj(T 1 0 ) \u22642b1 b2 . Thus, according to Assumption 10, for t \u2208 [T 1 0 , T 2 M] and j \u2208\u00afJn, since the concentration wj does not evolve during learning, we have xj(t) = wj(T 1 0 )\u03a6j(t) \u22642b1 b2 \u03b1 and therefore s0 \u2212xj(t) \u2265\u03b4. With this result, we can now prove Proposition 11. Let C3 := max \u001a ln \u0012b2 b1 \u2225f\u2225\u221eTsel \u0013 (b2a(0))\u22121, ln(2)(b2h0)\u22121 \u001b . Let j \u2208\u00afJn, k \u2208K, and m \u2208[M]. According to Eq. (17), we have wj\u2192k(T 2 m) = \u00afwj\u2192k m+1 + (wj\u2192k(T 1 m) \u2212\u00afwj\u2192k m+1)e\u2212b2Trenorm P j\u2032\u2208\u00af Jn hj\u2032\u2192k(T 1 m) . 30 Learning in chemical reaction networks In addition, according to Eqs.",
+    "token_count": 479,
+    "type": "text",
+    "section": "8.2.4 Proof of Proposition 11"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_52",
+    "paper_id": "2603.12060v1",
+    "page": 30,
+    "text": "[8.2.4 Proof of Proposition 11] 30 Learning in chemical reaction networks In addition, according to Eqs. (14) and (15), since dk and ck are lower-bounded by \u03b7 |K|\u22121 and since s0 \u2212xj is lower-bounded by \u03b4 on [T 0 m, T 1 m], for j\u2032 \u2208\u00afJn we have hj\u2032\u2192k(T 1 m) \u2265h0 exp \u0012 \u03b7 |K| \u22121m\u03b4Tlearn \u0013 . Therefore, we have e\u2212b2Trenorm P j\u2032\u2208\u00af Jn hj\u2032\u2192k(T 1 m) \u2264e\u2212b2Trenorm| \u00afJn|h0 exp \u0010 \u03b7 |K|\u22121m\u03b4Tlearn \u0011 , which implies |wj\u2192k(T 2 m) \u2212\u00afwj\u2192k m+1| \u2264|wj\u2192k(T 1 m) \u2212\u00afwj\u2192k m+1|e\u2212b2Trenorm| \u00afJn|h0 exp \u0010 \u03b7 |K|\u22121m\u03b4Tlearn \u0011 . (18) We prove the following equation by recursion on m: \u2200m \u2208[M], |wj\u2192k(T 2 m)\u2212\u00afwj\u2192k m+1| \u2264min \u001a 2b1 b2 , 4b1 b2 e\u2212b2Trenorm| \u00afJn|h0 exp \u0010 \u03b7 |K|\u22121m\u03b4Tlearn \u0011\u001b . (19) \u2022 Case m = 1: According to Eq. (18), we have |wj\u2192k(T 2 1 ) \u2212\u00afwj\u2192k 2 | \u2264|wj\u2192k(T 1 1 ) \u2212\u00afwj\u2192k 2 |e\u2212b2Trenorm| \u00afJn|h0 exp \u0010 \u03b7 |K|\u22121\u03b4Tlearn \u0011 . Since the initial concentration of W j\u2192k is b1 b2| \u00afJn|, and since it does not evolve during [T 0 1 , T 1 1 ], both wj\u2192k(T 1 1 ) and \u00afwi\u2192k 2 are bounded by b1 b2 , so we have |wj\u2192k(T 2 1 ) \u2212\u00afwj\u2192k 2 | \u22642b1",
+    "token_count": 496,
+    "type": "text",
+    "section": "8.2.4 Proof of Proposition 11"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_53",
+    "paper_id": "2603.12060v1",
+    "page": 30,
+    "text": "[8.2.4 Proof of Proposition 11] b2 , so we have |wj\u2192k(T 2 1 ) \u2212\u00afwj\u2192k 2 | \u22642b1 b2 e\u2212b2Trenorm| \u00afJn|h0 exp(\u03b7(|K|\u22121)\u22121\u03b4Tlearn). Since the exponential term is less than 1 we also have |wi\u2192k(T 2 1 ) \u2212\u00afwi\u2192k 2 | \u2264 2b1 b2 , so Eq. (19) is true for m = 1. \u2022 Case m > 1: Suppose Eq. (19) holds for m \u22121. According to Eq. (18), we have |wj\u2192k(T 2 m) \u2212\u00afwj\u2192k m+1| \u2264|wj\u2192k(T 1 m) \u2212\u00afwj\u2192k m+1|e\u2212b2Trenorm| \u00afJn|h0 exp \u0010 \u03b7 |K|\u22121m\u03b4Tlearn \u0011 \u2264(|wj\u2192k(T 1 m) \u2212\u00afwj\u2192k m | + | \u00afwj\u2192k m \u2212\u00afwj\u2192k m+1|)e\u2212b2Trenorm| \u00afJn|h0 exp \u0010 \u03b7 |K|\u22121m\u03b4Tlearn \u0011 . Since Eq. (19) holds for m \u22121, and since wj\u2192k(T 1 m) = wj\u2192k(T 2 m\u22121), the terms |wj\u2192k(T 1 m) \u2212\u00afwj\u2192k m | and | \u00afwj\u2192k m \u2212\u00afwj\u2192k m+1| are each bounded by 2b1 b2 , because by definition all weights ( \u00afwj\u2192k l )l\u22640 are bounded by b1 b2 . Therefore |wi\u2192k(T 2 m) \u2212\u00afwi\u2192k m+1| \u22644b1 b2 e\u2212b2Trenorm| \u00afJn|h0 exp \u0010 \u03b7 |K|\u22121m\u03b4Tlearn \u0011 . 31 Sophie Jaffard and Ivo F. Sbalzarini Furthermore, the condition on Trenorm imposes that 2e\u2212b2Trenorm| \u00afJn|h0 exp \u0010 \u03b7 |K|\u22121m\u03b4Tlearn \u0011 \u22641,",
+    "token_count": 495,
+    "type": "text",
+    "section": "8.2.4 Proof of Proposition 11"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_54",
+    "paper_id": "2603.12060v1",
+    "page": 31,
+    "text": "[8.2.4 Proof of Proposition 11] 31 Sophie Jaffard and Ivo F. Sbalzarini Furthermore, the condition on Trenorm imposes that 2e\u2212b2Trenorm| \u00afJn|h0 exp \u0010 \u03b7 |K|\u22121m\u03b4Tlearn \u0011 \u22641, so we have as well |wj\u2192k(T 2 m) \u2212\u00afwj\u2192k m+1| \u22642b1 b2 . This proves that Eq. (19) is true for every m \u2208[M], which implies Proposition 11 by lower-bounding exp \u0010 \u03b7 |K|\u22121m\u03b4Tlearn \u0011 by 1.",
+    "token_count": 135,
+    "type": "text",
+    "section": "8.2.4 Proof of Proposition 11"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_55",
+    "paper_id": "2603.12060v1",
+    "page": 31,
+    "text": "[8.2.5 Proof of Proposition 13] Let C6 := max n ln \u0010 b2 b1 \u2225f\u2225\u221eTsel \u0011 (b2a(0))\u22121, ln(2)(b2h0)\u22121, ln(2)a\u22121 2 o . Let E(Trenorm) := 4b1 b2 e\u2212b2Trenorm| \u00afJn|h0 and A := 2a1Tlearns0(b1 b2 + | \u00afJn|E(Trenorm)). We prove the following lemma by recursion: Lemma 24 Let k \u2208K. Suppose the assumptions of Proposition 13 hold. Then, for all m \u2208[M], xk(T 1 m) \u2212 Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192k m xj(t)dt \f\f\f \u2264Ae\u2212a2Trenorm + a1Tlearns0| \u00afJn|E(Trenorm) (20) and xk(T 1 m) \u2264A. (21) Proof \u2022 Case m = 1: Since xk(T 0 1 ) = 0 according to Eq. (13), and since the initial concentration of W j\u2192k is equal to \u00afwj\u2192k 1 and does not change during [T 0 1 , T 1 1 ], we have xk(T 1 1 ) = a1 Z T 1 1 T 0 1 X j\u2208\u00afJn \u00afwj\u2192k 1 xj(t) dt . Moreover, xk(T 1 1 ) \u2264a1Tlearns0 b1 b2 \u2264A since P j\u2208\u00afJn \u00afwj\u2192k 1 = b1 b2 and since xj is bounded by s0. Therefore Eqs. (20) and (21) are true for m = 1. \u2022 Case m > 1: Suppose Eqs. (20) and (21) are true for m \u22121. According to Eq. (13) and the proof of Proposition 11, we have xk(T 1 m) \u2212a1 Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192kxj(t) dt 32 Learning in chemical reaction networks",
+    "token_count": 493,
+    "type": "text",
+    "section": "8.2.5 Proof of Proposition 13"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_56",
+    "paper_id": "2603.12060v1",
+    "page": 32,
+    "text": "[8.2.5 Proof of Proposition 13] According to Eq. (13) and the proof of Proposition 11, we have xk(T 1 m) \u2212a1 Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192kxj(t) dt 32 Learning in chemical reaction networks \u2264xk(T 0 m) + a1 \f\f\f Z T 1 m T 0 m X j\u2208\u00afJn ( \u00afwj\u2192k \u2212wj\u2192k)xj(t) dt \u2264xk(T 0 m) + a1Tlearns0| \u00afJn|E(Trenorm) . Besides, according to Eq. (16) and since xk(T 0 m) = xk(T 2 m\u22121), we have xk(T 0 m) = xk(T 1 m\u22121)e\u2212a2Trenorm. Since Eq. (21) is true for m \u22121, we have xk(T 1 m) \u2212a1 Z T 1 m T 0 m X i\u2208I \u00afwi\u2192kxi(t) dt \f\f\f \u2264Ae\u2212a2Trenorm + a1Tlearns0| \u00afJn|E(Trenorm). Furthermore, xk(T 1 m) \u2264a1 Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192kxj(t) dt + Ae\u2212a2Trenorm + a1Tlearns0| \u00afJn|E(Trenorm) \u2264a1Tlearns0 b1 b2 + Ae\u2212a2Trenorm + a1Tlearns0| \u00afJn|E(Trenorm) \u2264A 2 + Ae\u2212a2Trenorm. The condition on Trenorm implies that e\u2212a2Trenorm \u22641 2 so Eqs. (20) and (21) are true at rank m as well. Therefore, according to Lemma 24, for m \u2208[M] and k \u2208K we have xk(T 1 m) \u2212a1 Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192k m \u00afxj(t) dt \u2264 \f\f\fxk(T 1 m) \u2212a1 Z T 1 m T 0 m X",
+    "token_count": 504,
+    "type": "text",
+    "section": "8.2.5 Proof of Proposition 13"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_57",
+    "paper_id": "2603.12060v1",
+    "page": 32,
+    "text": "[8.2.5 Proof of Proposition 13] Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192k m \u00afxj(t) dt \u2264 \f\f\fxk(T 1 m) \u2212a1 Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192k m xj(t) dt \f\f\f + \f\f\fa1 Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192k m (\u00afxj(t) \u2212xj(t)) dt \u2264Ae\u2212a2Trenorm + a1Tlearns0| \u00afJn|E(Trenorm) + a1Tlearn sup j\u2208\u00afJn,t\u2208[T 0 m,T 1 m] |xj(t) \u2212\u00afxj(t)| . We bound supj\u2208\u00afJn,t\u2208[T 0 m,T 1 m]|xj(t) \u2212\u00afxj(t)| for t \u2208[T 0 m, T 1 m], j \u2208\u00afJn, as: |xj(t) \u2212\u00afxj(t)| = \u03a6j(t) \f\f\f\f b1 b2 \u2212wj(T 0 1 ) \f\f\f\f \u2264\u03b1 max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b e\u2212b2a0Trenorm , (22) 33 Sophie Jaffard and Ivo F. Sbalzarini where the inequality holds because of Assumption 10 and the proof of Proposition 9. Therefore, we get xk(T 1 m) \u2212a1 Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192k\u00afxj(t) dt \f\f\f \u2264E(Tlearn, Trenorm) , where E(Tlearn, Trenorm) := Ae\u2212a2Trenorm + a1Tlearns0| \u00afJn|E(Trenorm) + a1Tlearn\u03b1 max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b e\u2212b2a0Trenorm.",
+    "token_count": 464,
+    "type": "text",
+    "section": "8.2.5 Proof of Proposition 13"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_58",
+    "paper_id": "2603.12060v1",
+    "page": 33,
+    "text": "[8.2.5 Proof of Proposition 13] + a1Tlearn\u03b1 max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b e\u2212b2a0Trenorm. Now that we have bounded the quantity \f\f\fxk(T 1 m) \u2212a1 R T 1 m T 0 m P j\u2208\u00afJn \u00afwj\u2192k\u00afxj(t) dt \f\f\f, we look at the species discrepancy of species k. According to its definition and the previous bound, we get disck M \u2212disck M( \u00afwk) \f\f\f \u22642 max m\u2208[M] xk(T 1 m) \u2212a1 Z T 1 m T 0 m X j\u2208\u00afJn \u00afwj\u2192k m \u00afxj(t) dt \u22642E(Tlearn, Trenorm) . To finish the proof, we use the regret bound of the expert aggregation EWA provided in Appendix 8.1. For k \u2208K, the gains gj\u2192k m belong to the interval [0, 2Tlearns0\u03be\u22121]. Therefore, the choice \u03b7 = \u03be 2Tlearns0 q 8ln(| \u00afJn|) M enables us to use Eq. (9). Let Ereg(M) := 2Tlearns0\u03be\u22121 q M 2 ln(| \u00afJn|). The regret of species k using EWA, denoted Rk M, is Rk M := max p\u2208P\u00af Jn M X m=1 X j\u2208\u00afJn pj\u2192kgj\u2192k m \u2212 M X m=1 X j\u2208\u00afJn qj\u2192k m gj\u2192k m , where qj\u2192k m = b2 b1 \u00afwj\u2192k m . According to Eq. (9), it satisfies Rk M \u2264Ereg(M). (23) For j \u2208\u00afJn, k \u2208K let \u00afgj\u2192k m := \uf8f1 \uf8f2 \uf8f3 R T 1 m T 0 m (\u00afxj(u) + s0) du \u00d7 M Mk if om \u2208k R T 1 m T 0 m (s0 \u2212\u00afxj(u)) du\u00d7 M Mk\u2032 \u00d7 1 |K|\u22121 if om \u2208k\u2032 \u0338= k (24) and",
+    "token_count": 508,
+    "type": "text",
+    "section": "8.2.5 Proof of Proposition 13"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_59",
+    "paper_id": "2603.12060v1",
+    "page": 34,
+    "text": "[8.2.5 Proof of Proposition 13] Mk if om \u2208k R T 1 m T 0 m (s0 \u2212\u00afxj(u)) du\u00d7 M Mk\u2032 \u00d7 1 |K|\u22121 if om \u2208k\u2032 \u0338= k (24) and \u00afRk M := max p\u2208P\u00af Jn M X m=1 X j\u2208\u00afJn pj\u2192k\u00afgj\u2192k m \u2212 M X m=1 X j\u2208\u00afJn qj\u2192k m \u00afgj\u2192k m . 34 Learning in chemical reaction networks For j \u2208\u00afJn, let us bound \f\f\f\u00afgj\u2192k m \u2212gj\u2192k m \f\f\f in order to bound \u00afRk M. According to the definitions of gj\u2192k m , \u00afgj\u2192k m , Assumption 12, and Eq. (22), we have \u00afgj\u2192k m \u2212gj\u2192k m \f\f\f \u2264Tlearn\u03be\u22121\u03b1 max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b e\u2212b2a0Trenorm. Therefore \u00afRk M \u2264 \f\f\f \u00afRk M \u2212Rk M \f\f\f + Rk M \u22642MTlearn\u03be\u22121\u03b1 max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b e\u2212b2a0Trenorm + Ereg(M). (25) Besides, by definition of the species discrepancy and the species discrepancy with constant weights, we have in fact 1 M M X m=1 X j\u2208\u00afJn \u00afwj\u2192k m \u00afgj\u2192k m = 1 Mk X m, om\u2208k X j\u2208\u00afJn \u00afwj\u2192k m Z T 1 m T 0 m (\u00afxj(u) + s0) du + 1 |K| \u22121 X k\u2032\u0338=k 1 Mk\u2032 X m, om\u2208k\u2032 X j\u2208\u00afJn \u00afwj\u2192k m Z T 1 m T 0 m (\u2212\u00afxj(u) + s0) du = D X j\u2208\u00afJn \u00afwj\u2192k m Z T 1 m T 0 m \u00afxj(u)du E m, om\u2208k \u2212 D X",
+    "token_count": 504,
+    "type": "text",
+    "section": "8.2.5 Proof of Proposition 13"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_60",
+    "paper_id": "2603.12060v1",
+    "page": 34,
+    "text": "[8.2.5 Proof of Proposition 13] Z T 1 m T 0 m (\u2212\u00afxj(u) + s0) du = D X j\u2208\u00afJn \u00afwj\u2192k m Z T 1 m T 0 m \u00afxj(u)du E m, om\u2208k \u2212 D X j\u2208\u00afJn \u00afwj\u2192k m Z T 1 m T 0 m \u00afxj(u) du E k\u2032\u0338=k m, om\u2208k\u2032 + D Tlearns0 E m, om\u2208k + D Tlearns0 E k\u2032\u0338=k m, om\u2208k\u2032 = disck M( \u00afwk) + 2Tlearns0 and similarly for qk \u2208b1 b2 P \u00afJn, 1 M M X m=1 X j\u2208\u00afJn qj\u2192k\u00afgj\u2192k m = disck M(qk) + 2Tlearns0 . Multiplying Eq. (25) by b1 b2M , we get max q\u2208b1 b2 P\u00af Jn disck M(qk) \u2212disck M( \u00afwk) \u22642b1 b2 Tlearn\u03be\u22121\u03b1 max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b e\u2212b2a0Trenorm + b1 b2M Ereg(M) . 35 Sophie Jaffard and Ivo F. Sbalzarini Finally, we get max qk\u2208b1 b2 P\u00af Jn disck M(qk) \u2212disck M \u2264E(Tlearn, Trenorm, M) , where E(Tlearn, Trenorm, M) := 2b1 b2 Tlearn\u03be\u22121\u03b1 max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b e\u2212b2a0Trenorm + b1 b2M Ereg(M) + 2E(Tlearn, Trenorm). We get the final result by writing only the dependency in | \u00afJn|, Trenorm, and M.",
+    "token_count": 455,
+    "type": "text",
+    "section": "8.2.5 Proof of Proposition 13"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_61",
+    "paper_id": "2603.12060v1",
+    "page": 35,
+    "text": "[8.2.6 Proof of Theorem 14] We start by noticing that DiscM = D xk\u22c6(T 1 m) \u2212xk(T 1 m) E k\u22c6\u2208K k\u0338=k\u22c6 m, om\u2208k\u22c6 = D xk\u22c6(T 1 m) E k\u22c6\u2208K m, om\u2208k\u22c6\u2212 D xk(T 1 m) E k\u22c6\u2208K k\u0338=k\u22c6 m, om\u2208k\u22c6 . Let us exchange the names of the indices k\u22c6and k in the second term, as well as the sums over k and over k\u22c6: DiscM = D xk\u22c6(T 1 m) E k\u22c6\u2208K m, om\u2208k\u22c6\u2212 D xk\u22c6(T 1 m) E k\u22c6\u2208K k\u0338=k\u22c6 m, om\u2208k = DD xk\u22c6(T 1 m) E m, om\u2208k\u22c6\u2212 D xk\u22c6(T 1 m) E k\u0338=k\u22c6 m, om\u2208k E k\u22c6\u2208K = D disck M E k\u22c6\u2208K. Let qK \u2208(b1 b2 P \u00afJn)|K|. According to the proof of Proposition 13, DiscM \u2265 D disck M(qk) E k\u2208K \u2212E(Tlearn, Trenorm, M) , where E(Tlearn, Trenorm, M) is given in the proof of Proposition 13. With the same computation as before, we get D disck M(qk) E k\u2208K = DiscM(qK). Therefore DiscM \u2265DiscM(qK) \u2212E(Tlearn, Trenorm, M) . This holds for every qK, therefore proving the result. 36 Learning in chemical reaction networks",
+    "token_count": 431,
+    "type": "text",
+    "section": "8.2.6 Proof of Theorem 14"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_62",
+    "paper_id": "2603.12060v1",
+    "page": 36,
+    "text": "[8.2.7 Proof of Theorem 15] For k \u2208K and j \u2208\u00afJn, let \u00af\u00afwj\u2192k M+1 := b1 b2 exp(\u03b7 \u00afGj\u2192k M ) P j\u2032\u2208\u00af Jn exp( \u00afGj\u2032\u2192k M ), where for j\u2032 \u2208\u00afJn, we define \u00afGj\u2032\u2192k M := PM m=1 \u00afgj\u2192k m , were \u00afgj\u2192k m is given by Eq. (24). For k \u2208K, a family (aj\u2192k)j\u2208\u00afJn is denoted ak. Then we have \r\r\rwk(T 2 M) \u2212\u00afwk\r\r\r 2 \u2264 \r\r\rwk(T 2 M) \u2212\u00afwk M+1 \r\r\r 2 + \r\r\r \u00afwk M+1 \u2212\u00af\u00afwk M+1 \r\r\r 2 + \r\r\r \u00af\u00afwk M+1 \u2212\u00afwk\r\r\r 2 . We already bounded \u2225wk(T 2 M) \u2212\u00afwk M+1\u22252 in Proposition 11. Let us bound the two remaining terms. \u2022 Bound of \r\r \u00afwk M+1 \u2212\u00af\u00afwk M+1 \r\r 2: Let j \u2208\u00afJn. Let us start by bounding \f\f\f \u00afGj\u2192k M \u2212Gj\u2192k M \f\f\f. According to the definition of the gains gj\u2192k m , since the concentration of the species W j does not evolve during the learning phase, we get Gj\u2192k M = wj(T 1 0 ) \uf8eb \uf8edM Mk X m, om\u2208k Z T 1 m T 0 m \u03a6j(u) du \u2212 1 |K| \u22121 X k\u2032\u0338=k M Mk\u2032 X m, om\u2208k\u2032 Z T 1 m T 0 m \u03a6j(u) du \uf8f6 \uf8f8 + 2Ms0Tlearn . Furthermore, for k\u2032 \u2208K, according to Assumption 6, we have Mk\u2032 = M|k| |O| and X m, om\u2208k\u2032 Z T 1 m T 0 m \u03a6j(u) du = X o\u2208k\u2032 X m, om=o Z o \u03a6j = X o\u2208k",
+    "token_count": 510,
+    "type": "text",
+    "section": "8.2.7 Proof of Theorem 15"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_63",
+    "paper_id": "2603.12060v1",
+    "page": 36,
+    "text": "[8.2.7 Proof of Theorem 15] |O| and X m, om\u2208k\u2032 Z T 1 m T 0 m \u03a6j(u) du = X o\u2208k\u2032 X m, om=o Z o \u03a6j = X o\u2208k M |O| Z o \u03a6j. Thus, according to the definition of the flux discrepancy (Definition 7), we get Gj\u2192k M = wj(T 1 0 )M\u03a6j\u2192k disc + 2Ms0Tlearn . With the same computation, according to the definition of the gains \u00afgj\u2192k m , we have \u00afGj\u2192k M = b1 b2 M\u03a6j\u2192k disc + 2Ms0Tlearn . (26) Hence, according to the proof of Proposition 9, we get \f\f\f \u00afGj\u2192k M \u2212Gj\u2192k M \f\f\f = \f\f\f\fwj(T 0 1 ) \u2212b1 b2 \u03a6jS\u2192k disc M \u22642\u03b1Tlearn max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b Me\u2212b2a0Trenorm, 37 Sophie Jaffard and Ivo F. Sbalzarini where we bounded \u03a6j\u2192k disc by 2\u03b1Tlearn. We can combine this bound with Proposition 20 to get \r\r\r \u00afwk M+1 \u2212\u00af\u00afwk M+1 \r\r\r 2 \u2264\u03b7\u2225\u00afGk M \u2212Gk M\u22252 \u2264\u03b7 q | \u00afJn|2\u03b1Tlearn max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b Me\u2212b2a0Trenorm = \u03be\u03b1s\u22121 0 max \u001ab1 b2 , \u2225f\u2225\u221eTsel \u001b q 8| \u00afJn| ln(| \u00afJn|)Me\u2212b2a0Trenorm. \u2022 Bound of \r\r \u00af\u00afwk M+1 \u2212\u00afwk\r\r 2: According to Eq. (26), for j \u2208\u00afJn, k \u2208K we have \u03b7 \u00afGj\u2192k M = \u03be \u0012 1 + b1 2b2s0Tlearn \u03a6j\u2192k disc \u0013 q 8 ln(| \u00afJn|)M .",
+    "token_count": 510,
+    "type": "text",
+    "section": "8.2.7 Proof of Theorem 15"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_64",
+    "paper_id": "2603.12060v1",
+    "page": 37,
+    "text": "[8.2.7 Proof of Theorem 15] (26), for j \u2208\u00afJn, k \u2208K we have \u03b7 \u00afGj\u2192k M = \u03be \u0012 1 + b1 2b2s0Tlearn \u03a6j\u2192k disc \u0013 q 8 ln(| \u00afJn|)M . We apply Proposition 21 and distinguish two cases: 1. If \u00afJk n = \u00afJn then \u00af\u00afwk M+1 = \u00afwk. 2. If \u00afJk n \u228a\u00afJn then let \u2206k := maxj\u2208\u00afJn \u03a6j\u2192k disc \u2212maxj /\u2208\u00afJkn \u03a6j\u2192k disc . We then have \r\r\r \u00af\u00afwk M+1 \u2212\u00afwk\r\r\r 2 \u2264b2 b1 | \u00afJn|1/2 | \u00afJkn| max \u001a 1, | \u00afJn| \u2212| \u00afJk n| | \u00afJkn| \u001b exp \u0012 \u2212 \u03beb1 2b2s0Tlearn \u2206k q 8 ln(| \u00afJn|)M \u0013 . We get the result by adding all error terms.",
+    "token_count": 257,
+    "type": "text",
+    "section": "8.2.7 Proof of Theorem 15"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_65",
+    "paper_id": "2603.12060v1",
+    "page": 37,
+    "text": "[8.2.8 Proof of Theorem 18] We assume that Assumption 16 holds. \u2022 Proof of (i) =\u21d2(iii): Suppose Assumption 17 (class decomposition) holds. Let us compute the flux discrepancies of the species in \u00afJn in order to compute the weights \u00afwK given in Theorem 15. For every k \u2208K, we choose the set Ek given by Assumption 12 with maximal size. Let j \u2208\u00afJn. We recall that \u03a6j\u2192k disc = D Z o \u03a6jE o\u2208k \u2212 D Z o \u03a6jE k\u2032\u0338=k o\u2208k\u2032 . According to Assumption 16 (binary correlations), R o \u03a6j = p if and only if o \u2208Oj, and R o \u03a6j = 0 otherwise. Let j \u2208\u00afJn and o \u2208k. We have D R o \u03a6jE o\u2208k = Z |k|p, where Z is the common value of all |Oj\u2032| for j\u2032 \u2208\u00afJn. Let o \u2208k\u2032 \u0338= k. If R o \u03a6j > 0, it would mean that 38 Learning in chemical reaction networks o has features j, so o would belong to Oj. Since j \u2208Ek, this would mean that o would belong to class k, which is impossible. Therefore R o \u03a6j = 0 for every o /\u2208k, D R o \u03a6jE k\u2032\u0338=k o\u2208k\u2032 = 0, and \u03a6j\u2192k disc = Z |k|p. Let j \u2208\u00afJn with j /\u2208Ek. This means that there exists o \u2208Oj such that o /\u2208k. Then, D R o \u03a6jE o\u2208k \u2264Z\u22121 |k| p and consequently \u03a6j\u2192k disc \u2264Z\u22121 |k| p. Hence, \u00afJk n = Ek. So, according to Theorem 15, the limit weights are \u00afwj\u2192k = 1 |Ek|1j\u2208Ek. Now that we computed the limit weight family, we can verify that it is an optimal weight family. Let k \u2208K and o \u2208O. X j\u2208\u00afJn \u00afwj\u2192k Z o \u03a6j = X j\u2208\u00afJn",
+    "token_count": 502,
+    "type": "text",
+    "section": "8.2.8 Proof of Theorem 18"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_66",
+    "paper_id": "2603.12060v1",
+    "page": 38,
+    "text": "[8.2.8 Proof of Theorem 18] Now that we computed the limit weight family, we can verify that it is an optimal weight family. Let k \u2208K and o \u2208O. X j\u2208\u00afJn \u00afwj\u2192k Z o \u03a6j = X j\u2208\u00afJn 1 |Ek|1j\u2208Ek \u00d7 p1o\u2208k = nk op |Ek| , where nk o is the number of sets j \u2208Ek such that o has features j. If o \u2208k, according to Assumption 17 (class decomposition), we have nk o > 0 and therefore P j\u2208\u00afJn \u00afwj\u2192k R o \u03a6j > 0. If o /\u2208k, then nk o = 0 (otherwise o would belong to a set Oj in the composition of class k, so o would belong to k), and therefore P j\u2208\u00afJn \u00afwj\u2192k R o \u03a6j = 0. Hence, \u00afwK is an optimal weight family. \u2022 Proof of (ii) =\u21d2(i): Suppose there exists an optimal weight family qK. Let k \u2208K and Ek := {j \u2208\u00afJn such that qj\u2192k > 0}. Let us show that k = S j\u2208Ek Oj. Let o \u2208k. Since qK is an optimal weight family, we have P j\u2208\u00afJn qj\u2192k R o \u03a6j > 0. Therefore, there exists j \u2208\u00afJn such that qj\u2192k > 0 and R o \u03a6j > 0. Hence, j \u2208Ek and o has features j so o \u2208S j\u2208Ek Oj. Consequently, k \u2282S j\u2208Ek Oj. Let o \u2208S j\u2208Ek Oj. There exists j \u2208\u00afJn such that o has features j and qj\u2192k > 0. Then, P j\u2208\u00afJn qj\u2192k R o \u03a6j > 0. Since qK is an optimal weight family, this implies that o \u2208k. Therefore, S j\u2208Ek Oj \u2282k. It is clear that (iii) =\u21d2(ii), so the three statements are equivalent.",
+    "token_count": 478,
+    "type": "text",
+    "section": "8.2.8 Proof of Theorem 18"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_67",
+    "paper_id": "2603.12060v1",
+    "page": 39,
+    "text": "[8.2.9 Proof of Proposition 19] The VC-dimension is the size of the largest set E than can be fully shattered by H, i.e., H can realize all possible dichotomies of E. Hence, to prove that VCdim(H) = | \u00afJn|, we start by considering a set E of size | \u00afJn| than can be fully shattered by H, implying that VCdim(H) \u2265| \u00afJn|. Then, we prove that any set that can be fully shattered by H has a size less than or equal to | \u00afJn|, leaving only the case VCdim(H) = | \u00afJn|. 39 Sophie Jaffard and Ivo F. Sbalzarini 1. Let j \u2208\u00afJn and oj := (oj i)i\u2208I, where oi j = 1 if and only if i \u2208j, such that there is a one-to-one correspondence between sample oj and the set j. Let E := {oj, j \u2208\u00afJn}. Then |E| = | \u00afJn|. To show that this set can be fully shattered by H, consider E\u2032 \u2282E and F := {j \u2208\u00afJn, \u2203o \u2208E\u2032, o = oj}. Then, E\u2032 and E \\ E\u2032 are separated by 1F . Hence, VCdim(H) \u2265| \u00afJn|. 2. Let E be a set of sample types that can be fully shattered by H. In particular, for each o \u2208E, there exists a non-empty F \u2282\u00afJn such that o is the unique item of E that activates a set j \u2208F. Let jo be such a species. Then o 7\u2192jo is an injection, so E \u2264| \u00afJn|. Therefore, VCdim(H) \u2264| \u00afJn|.",
+    "token_count": 387,
+    "type": "text",
+    "section": "8.2.9 Proof of Proposition 19"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_68",
+    "paper_id": "2603.12060v1",
+    "page": 39,
+    "text": "[References] Peter Banda, Christof Teuscher, and Matthew R Lakin. Online learning in a chemical perceptron. Artificial life, 19(2):195\u2013219, 2013. Anna Bonnet, Charlotte Dion-Blanc, Fran\u00b8cois Gindraud, and Sarah Lemler. Neu- ronal network inference and membrane potential model using multivariate hawkes processes. Journal of Neuroscience Methods, 372:109550, 2022. Dennis Bray. Protein molecules as computational elements in living cells. Nature, 376(6538):307\u2013312, 1995. doi: 10.1038/376307a0. Nicolo Cesa-Bianchi and G\u00b4abor Lugosi. Prediction, learning, and games. Cambridge university press, Cambridge, 2006. Fran\u00b8cois Fages, Guillaume Le Guludec, Olivier Bournez, and Amaury Pouly. Strong Turing completeness of continuous chemical reaction networks and compilation of mixed analog-digital programs. In J\u00b4er\u02c6ome Feret and Heinz Koeppl, editors, Computational Methods in Systems Biology (CMSB 2017), volume 10545 of Lecture Notes in Computer Science, pages 108\u2013127. Springer, 2017. doi: 10.1007/978-3-319-67471-1 7. Bolin Gao and Lacra Pavel. On the properties of the softmax function with application in game theory and reinforcement learning, 2018. Felipe Gerhard, Moritz Deger, and Wilson Truccolo. On the stability and dynamics of stochastic spiking neuron models: Nonlinear hawkes process and point process glms. PLoS computational biology, 13(2):e1005390, 2017. Daniel T Gillespie. A general method for numerically simulating the stochastic time evolution of coupled chemical reactions. Journal of computational physics, 22(4):403\u2013434, 1976. 40 Learning in chemical reaction networks Daniel T Gillespie. Exact stochastic simulation of coupled chemical reactions. The journal of physical chemistry, 81(25):2340\u20132361, 1977. C\u02d8alin C. Guet, Michael B. Elowitz, Weihong Hsing, and Stanislas Leibler. Combi- natorial synthesis of genetic networks.",
+    "token_count": 499,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_69",
+    "paper_id": "2603.12060v1",
+    "page": 40,
+    "text": "[References] The journal of physical chemistry, 81(25):2340\u20132361, 1977. C\u02d8alin C. Guet, Michael B. Elowitz, Weihong Hsing, and Stanislas Leibler. Combi- natorial synthesis of genetic networks. Science, 296(5572):1466\u20131470, 2002. doi: 10.1126/science.1067407. Alan G Hawkes. Spectra of some self-exciting and mutually exciting point processes. Biometrika, 58(1):83\u201390, 1971. Soufiane Hayou. On the infinite-depth limit of finite-width neural networks, 2023. URL https://arxiv.org/abs/2210.00688. Allen Hjelmfelt, Edward D Weinberger, and John Ross. Chemical implementation of neural networks and turing machines. Proceedings of the National Academy of Sciences, 88(24):10983\u201310987, 1991. Sophie Jaffard, Samuel Vaiter, and Patricia Reynaud-Bouret. Chani: Correlation- based hawkes aggregation of neurons with bio-inspiration. Journal of Machine Learning Research, 27(32):1\u201362, 2026. R\u00b4egis C Lambert, Christine Tuleau-Malot, Thomas Bessaih, Vincent Rivoirard, Yann Bouret, Nathalie Leresche, and Patricia Reynaud-Bouret. Reconstructing the functional connectivity of multiple spike trains using hawkes models. Journal of neuroscience methods, 297:9\u201321, 2018. Nick Littlestone and Manfred K Warmuth. The weighted majority algorithm. Information and computation, 108(2):212\u2013261, 1994. Mehryar Mohri, Afshin Rostamizadeh, and Ameet Talwalkar. Foundations of machine learning. MIT press, 2018. Rajiv Teja Nagipogu and John H Reif. Neural crns: A natural implementation of learning in chemical reaction networks. ACS Synthetic Biology, 14(10):3899\u20133912, 2025. Yosihiko Ogata. On lewis\u2019 simulation method for point processes. IEEE transactions on information theory, 27(1):23\u201331, 1981.",
+    "token_count": 501,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2603.12060v1_chunk_70",
+    "paper_id": "2603.12060v1",
+    "page": 41,
+    "text": "[References] ACS Synthetic Biology, 14(10):3899\u20133912, 2025. Yosihiko Ogata. On lewis\u2019 simulation method for point processes. IEEE transactions on information theory, 27(1):23\u201331, 1981. Adri`a P\u00b4erez, Pablo Herrera-Nieto, Stefan Doerr, and Gianni De Fabritiis. Adap- tivebandit: a multi-armed bandit framework for adaptive sampling in molecular simulations. Journal of chemical theory and computation, 16(7):4685\u20134693, 2020. William Poole, Andr\u00b4es Ortiz-Munoz, Abhishek Behera, Nick S Jones, Thomas E Ouldridge, Erik Winfree, and Manoj Gopalkrishnan. Chemical boltzmann machines. In International conference on DNA-based computers, pages 210\u2013231. Springer, 2017. 41 Sophie Jaffard and Ivo F. Sbalzarini Jeremy E. Purvis and Galit Lahav. Encoding and decoding cellular information through signaling dynamics. Cell, 152(5):945\u2013956, 2013. doi: 10.1016/j.cell.2013. 02.005. Frank Rosenblatt et al. Principles of neurodynamics: Perceptrons and the theory of brain mechanisms, volume 55. Spartan books Washington, DC, Washington DC, 1962. Gilles Stoltz. Agr\u00b4egation s\u00b4equentielle de pr\u00b4edicteurs: m\u00b4ethodologie g\u00b4en\u00b4erale et applications `a la pr\u00b4evision de la qualit\u00b4e de l\u2019air et `a celle de la consommation \u00b4electrique. Journal de la Soci\u00b4et\u00b4e fran\u00b8caise de Statistique, 151(2):66\u2013106, 2010. Jason Y Wang, Jason M Stevens, Stavros K Kariofillis, Mai-Jan Tom, Dung L Golden, Jun Li, Jose E Tabora, Marvin Parasram, Benjamin J Shields, David N Primer, et al. Identifying general reaction conditions by bandit optimization. Nature, 626(8001):1025\u20131033, 2024. 42",
+    "token_count": 486,
+    "type": "text",
+    "section": "References"
+  }
+]

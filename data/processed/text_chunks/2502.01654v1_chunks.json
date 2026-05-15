@@ -1,0 +1,308 @@
+[
+  {
+    "chunk_id": "2502.01654v1_chunk_0",
+    "paper_id": "2502.01654v1",
+    "page": 0,
+    "text": "[Body] 1 Predicting Concentration Levels of Air Pollutants by Transfer  Learning and Recurrent Neural Network Iat Hang Fonga, Tengyue Lia, Simon Fonga, Raymond K. Wongb, Antonio J. Tall\u00f3n-Ballesterosc,* aDepartment of Computer and Information Science, University of Macau, Taipa, China. bFaculty of Engineering, University of New South Wales, Sydney. Australia. cDepartment of Languages and Computer Systems, University of Seville, Seville, Spain.",
+    "token_count": 105,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_1",
+    "paper_id": "2502.01654v1",
+    "page": 0,
+    "text": "[Abstract] Air pollution (AP) poses a great threat to human health, and people are paying more attention than  ever to its prediction. Accurate prediction of AP helps people to plan for their outdoor activities and aids  protecting human health. In this paper, long-short term memory (LSTM) recurrent neural networks (RNNs)  have been used to predict the future concentration of air pollutants (APS) in Macau. Additionally,  meteorological data and data on the concentration of APS have been utilized. Moreover, in Macau, some air  quality monitoring stations (AQMSs) have less observed data in quantity, and, at the same time, some  AQMSs recorded less observed data of certain types of APS. Therefore, the transfer learning and pre-trained neural networks have been employed to assist AQMSs with less observed data to build a neural network with  high prediction accuracy. The experimental sample covers a period longer than 12-year and includes daily  measurements from several APS as well as other more classical meteorological values. Records from five  stations, four out of them are AQMSs and the remaining one is an automatic weather station, have been  prepared from the aforesaid period and eventually underwent to computational intelligence techniques to  build and extract a prediction knowledge-based system. As shown by experimentation, LSTM RNNs  initialized with transfer learning methods have higher prediction accuracy; it incurred shorter training time  than randomly initialized recurrent neural networks. Keywords Forecasting, environment monitoring, transfer learning, recurrent neural network, airborne particle  matter * Corresponding author. Tel: +34 954556237; fax: +34 954557139. Postal address: Reina Mercedes AV. 41012, Seville,  Spain. Email address: atallon@us.es (A.J. Tall\u00f3n-Ballesteros) 2",
+    "token_count": 377,
+    "type": "text",
+    "section": "Abstract"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_2",
+    "paper_id": "2502.01654v1",
+    "page": 1,
+    "text": "[1 Introduction] With the development of societies and industries, many countries and cities in the world have to face  the problem of air pollution (AP), which has been bringing many undesirable effects on human health. Therefore, predicting the AP level in the cities and then publishing the severity of air pollution to the public  is important. Air pollutants (APS) mainly come from burning fossil fuels. They are mainly encompassing  sulphur dioxide (SO2), nitrogen monoxide (NO), nitrogen dioxide (NO2), carbon monoxide (CO), inhalable particles with diameters which are generally 10 micrometers and smaller (PM10), fine inhalable  particles with diameters which are generally 2.5 micrometers and smaller (PM2.5), etc. Indeed, PM stands for  airborne particulate matter and its study is now on the rise especially to the current problem of the climate  change associated to the vehicle emission and free-fuel transport. As we all know, AP adversely affects  people's health, especially children and the elderly; it will also make patients with respiratory diseases, such  as asthma and bronchitis, or cardiovascular disease, worse. In addition, prolonged exposure to traffic-related  air pollution may shorten life expectancy. Moreover, people who go through long-term exposure to vehicle- related AP may have their life expectancy shortened [1]. Xi Chen et al. [2] studied the relationship between  NO2, SO2, and PM10 concentrations and lung cancer mortality in several northern cities in China, as well as  the relationship between these APS and patients with lung cancer. The statistical data they have researched  show that the concentration of air pollutants in people's area is positively correlated with the prevalence and  mortality of lung cancer. Atmosphere state and AP have a great relationship; for example, when the atmosphere is stable, that  is to say, when the air in a certain area is not rising, the APS will stay on the surface, which is unfavorable to  the spread of air pollutants. On the contrary, if the atmosphere is unstable, the air will move upward  vertically, which will help the APS to spread to the sky. The atmosphere state is usually measured with  seven different elements, namely wind speed, wind run, atmospheric temperature, relative humidity, dew  point temperature, atmospheric pressure and precipitation. People usually employ automatic weather stations  (AWSs) \u2013 also called meteorological monitoring stations \u2013 to measure automatically and periodically the  above-mentioned seven atmospheric elements.",
+    "token_count": 508,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_3",
+    "paper_id": "2502.01654v1",
+    "page": 1,
+    "text": "[1 Introduction] People usually employ automatic weather stations  (AWSs) \u2013 also called meteorological monitoring stations \u2013 to measure automatically and periodically the  above-mentioned seven atmospheric elements. Besides, air quality monitoring stations (AQMSs) are used to  measure the concentration of APS such as PM2.5, SO2, NO, etc. in a certain area automatically  and periodically. Magnitudes measured by AWSs and AQMSs along with their units are listed in Table 1. Figure 1 (a) displays the locations of AQMSs in Macao [3], the following AQMSs have been used in  this paper: High density residential area (Macao), Roadside (Macao), Ambient (Taipa), High  density residential area (Taipa). Figure 1 (b) shows the locations of AWSs in Macao. Taipa Grande AWS has  been utilized in this research. The observed data of the AQMSs and AWS in the circles with bullets in green  and blue depicted in Figure 1 are used for the experimentation of this paper. AP seriously affects public health. By letting people know the AP level such as PM2.5, SO2 and NO2  in advance, they gain advantage and then they can plan for outdoor activities conveniently and protect  people's health. Long-short term memory recurrent neural networks (LSTM RNNs) are used in this paper to  predict the situations of AP in the future. LSTM RNNs are good at predicting time series data, and the  concentration of APS can be considered as time series data. Hence, in order to be able to predict the already 3 mentioned concentration of APS \u2013 despite the lack of knowledge about the atmospheric dispersion modeling  of APS \u2013 LSTM RNN has been applied in this paper. Additionally, in order to obtain good prediction results even though the lack of observed data,  transfer learning has been proposed to be used in this paper to assist predicting the AP level. The  LSTM RNNs have been trained in a domain (source domain) with more observed data as usual in data  mining and knowledge-based systems, and then use the trained networks for the tasks with less observed data  (target domain). The objective of this paper is to investigate the difference, in terms of prediction errors, between our  proposed method and the original method. The original method is to randomly initialize a neural network to  do the prediction.",
+    "token_count": 494,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_4",
+    "paper_id": "2502.01654v1",
+    "page": 2,
+    "text": "[1 Introduction] The objective of this paper is to investigate the difference, in terms of prediction errors, between our  proposed method and the original method. The original method is to randomly initialize a neural network to  do the prediction. The proposed method is to pre-train a neural work using transfer learning, with similar  data from nearby stations that have certain correlation with the predicted results. The research question  is whether or not to use pre-trained neural network methods. The remaining of this paper is arranged as follows. Related works are introduced in Section 2. In  Section 3, the methodology along with the key ingredients such as the LSTM RNNs, transfer learning and  pre-trained neural networks are described. In Section 4, the details of the experiments are explained. Section  5 reports the experimental results and makes an analysis of experimental results. Section 6 draws the main  conclusion as a summary of the experiments in the paper, opening some future lines for further works  that can be extended. name of features  units air quality monitoring station inhalable particles (PM10)  \u03bcg/m3 fine inhalable particles (PM2.5)  \u03bcg/m3 nitrogen monoxide (NO)  ppb Nitrogen dioxide (NO2)  ppb carbon monoxide (CO)  ppm automatic weather station wind speed  km/h wind run  km station atmospheric pressure  hPa air temperature  \ue78eC relative humidity  % prec dew Table 1. Figure 1. (a",
+    "token_count": 308,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_5",
+    "paper_id": "2502.01654v1",
+    "page": 3,
+    "text": "[2 Backgro] Tran engineering communica half-duplex  transferred f step. Althou not received cipitation w point Features obs a) Air quality und nsfer may h g approach,  ation field, th or full-dup from a task t ugh transfer  d a growing served by Ai y monitoring have many m a heat tran he transfer c lex mode. O to a subseque learning wa interest till 2 ir Quality M g stations (AQ meanings as nsfer from a ould be don On the other ent task; in th as introduced",
+    "token_count": 115,
+    "type": "text",
+    "section": "2 Backgro"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_6",
+    "paper_id": "2502.01654v1",
+    "page": 3,
+    "text": "[2018 The fir] 4 onitoring Sta (AWS). QMSs) and ( s well as ap an object to ne in differen r hand, in a his way, the  d in the mid rst special iss ation (AQMS (b) automatic pplication do o another o nt ways like  artificial inte output of the of the nineti sue publishe m S) and Autom c weather sta omains. On ne may occ asynchronou lligence scop e first step is ies from the  d on an inter mm \ue78eC matic Weath ations (AWS the one han cur; addition us, synchron ope the learn s the input fo previous ce rnational jou her Station s) in Macau. nd, from an nally in the nous or even ning may be or the second entury, it has urnal is dated . n e  n e  d s  d 5 in 1996 where a very extensive survey of transfer between connectionist networks was included [4]. Moreover, in the next year, that is 1997, a special issue attracted the attention from many researchers to dive  into the inductive transfer [5]. By its part, Sebastian Thrun and Lorien Pratt edited a book entitled \u201cLearning  to Learn\u201d in 1998 and Transfer Learning is addressed from four different points of views such as Overview,  Prediction, Relatedness and Control including thirteen chapters [6]; humans often generalise correctly after a  few of training examples by transferring knowledge acquired in other tasks; systems that learn to learn  mimic this ability. During the period from 1998 to 2006, the topic remained in background. From 2007, it  has been recognised as an important theme within machine learning. Basically, it is what happens when  someone finds it much easier to learn to play chess having already learned to play checkers, or to recognize  tables having already learned to recognize chairs [7]. Formally, transfer learning aims at providing a framework to make use of previously-acquired  knowledge to solve new but similar problems much more quickly and effectively; in contrast to classical  machine learning methods, transfer learning approaches exploit the knowledge accumulated from data in  ancillary domains to facilitate predictive modelling consisting of different data patterns in the current domain  [8].",
+    "token_count": 468,
+    "type": "text",
+    "section": "2018 The fir"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_7",
+    "paper_id": "2502.01654v1",
+    "page": 4,
+    "text": "[2018 The fir] Continuing with the transfer learning timeline, Sinno Jian Pan and Qiang Yang published a survey about  the topic in 2009, and they studied extensively the inductive, transductive and unsupervised transfer learning  [9]. The following year, the Handbook of Research in Machine Learning Applications devoted a chapter  written by Lisa Torrey and Jude Shavlik to Transfer Learning to cover the inductive typology focusing on  inductive, Bayesian and Hierarchical Transfer as well as the missing data and class labels; perhaps the main  novelty of this work are the relationship with the reinforcement learning and the automatically mapping tasks  [10]. A publication in the scope of forecasting, more concretely in the field of crude oil price, saw the light in  2012 [11]. The current journal published the first manuscript on transfer learning in 2015 introducing a  transfer component analysis [12]; a newly paper falling in the survey category appeared also in 2015 which  made emphasis on the computational intelligence corner to do the transfer [8]. To follow, Karl Weiss et al.  wrote a survey paper with more than 140 references and a length of 40 pages in 2016 where some formal  definitions are provided and a very wide taxonomy of many types of transfer learning, such as the  homogeneous and the heterogeneous ones including, for each one, the asymmetric feature-based and  symmetric feature-based transfer learning; in the former the parameter-based one, the relational-based one  and the hybrid-based one are explained [13]. Stephan Spiegel opened a research line for Time Series  Classification in dissimilarity spaces in 2016 [14]. Furthermore, the temporal information was also  considered by Joseph Lemley et al. in the following year in the context of driver action classification [15]. Some months later, Ran Zhang et al. proposed neural networks to transfer the learning for bearing faults  diagnosis in changing working conditions [16]. A good proliferation of works happened in 2018 and hence  one may find insights for reconstruction and regression loss for time series [17] and frameworks based on  extreme learning machine to conduct the transfer [18]. Jiangshe Zhang et al. [19] proposed an extreme learning machine [20] to predict the concentration of  APS in two of locations in Hong Kong; they used a six-year air pollutant concentration and meteorological  data from Hong Kong. They predicted APS comprising NO2, NOX, O3, SO2 and PM2.5.",
+    "token_count": 510,
+    "type": "text",
+    "section": "2018 The fir"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_8",
+    "paper_id": "2502.01654v1",
+    "page": 4,
+    "text": "[2018 The fir] They predicted APS comprising NO2, NOX, O3, SO2 and PM2.5. Ming Cai et al. [21]  utilized artificial neural network to forecast the hourly average concentration of APS in an arterial road in  Guangzhou; the authors used concentration data of APS, meteorological and traffic video data, etc. to predict future concentrations of APS covering CO, NO2, PM10 and O3. G. Grivas et al. [22] employed artificial  neural network to predict the PM10 concentration in Athens, Greece. S.I.V. Sousa et al. [23] applied principal  component analysis [24] to pre-process the input data and then put it into an artificial neural network to 6 predict the O3 concentration Xiao Feng et al. [25] made use of a variety of techniques, including air mass  trajectory analysis [26] and wavelet transformation [27] to pre-process times series data, and then  incorporated the training data into artificial neural network to estimate the PM2.5 concentration. Because of  the large variability of PM2.5 concentration in this area, the researchers used wavelet transformation to  decompose the time series for PM2.5 and then obtained several time series with less variability; then each  time series is inputted to the neural network, and finally the prediction results of each neural network were  combined together to obtain the PM2.5 prediction result. Yu Zheng et al. [28] proposed a semi-supervised  learning approach based on a co-training framework which consists of two separated classifiers, one is a  spatial classifier based on an artificial neural network, and the other one is a temporal classifier based on a  linear-chain Conditional Random Field (CRF). Bun Theang Ong et al. [29] applied deep recurrent neural  network to predict PM2.5 in Japan and employed auto-encoder as a pre-trained method to  improve performance of deep recurrent neural network. Asha B Chelani et al. [30] utilized artificial neural  network to measure the SO2 concentration in three cities in Delhi, they used the Levenberg\u2013Marquardt  algorithm to train artificial neural networks.",
+    "token_count": 453,
+    "type": "text",
+    "section": "2018 The fir"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_9",
+    "paper_id": "2502.01654v1",
+    "page": 5,
+    "text": "[3 Proposed methodology] In this work, the prediction of the concentration of APS is considered as a time series prediction  problem and the LSTM RNNs is good for the time series prediction. Therefore, observed data from AWSs  and AQMSs in Macao, and LSTM RNNs are used to predict the level of air pollution in the future. All  AQMSs in Macau have officially begun to measure the concentration of PM2.5 in July 2012. Therefore, the  amount of PM2.5 observed data for each station is relatively smaller than other APS. For some reasons, some  AQMSs will have more observed data, whilst some stations will have fewer observed data. For example, the  High density residential area (Taipa) AQMS suspended the air quality measurement from July 2012 to June  2013 due to the constructional engineering of the station nearby. Hence, it is suitable to transfer the  knowledge of the RNNs of AQMSs with more observation data to the RNNs of AQMSs with fewer  observation data. In our proposed design, the LSTM RNNs are used together to predict the concentration of  APS at an AQMS and transfer learning methods are applied to train neural networks. At first, the LSTM  RNNs are constructed and randomly initialized the weights of the LSTM; then observations of AWSs and  AQMSs are used as training data for the neural network; and then the prediction ability of the neural network is evaluated. Then, the above-mentioned trained LSTM could be a pre-trained neural network for other  predictive tasks, and transfer the knowledge to new neural networks in target domains. The new tasks may be  predicting future concentration of certain APS \u2013 that can be the same or different from those of the source  domain \u2013 in other AQMSs, that can be the same or different from source domain. In the new task, another  LSTM is also constructed, and the weights of pre-trained neural network are used as the initial status of the  new task. Then we put new task-related data to train the new LSTM. The above-mentioned transfer learning  process is shown in the Figure 2. The training data includes the observed data from various AQMSs and an AWS in Macau. The  predicted target is the concentration of a certain air pollutant in an AQMS which is in the training data.",
+    "token_count": 490,
+    "type": "text",
+    "section": "3 Proposed methodology"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_10",
+    "paper_id": "2502.01654v1",
+    "page": 5,
+    "text": "[3 Proposed methodology] The above-mentioned transfer learning  process is shown in the Figure 2. The training data includes the observed data from various AQMSs and an AWS in Macau. The  predicted target is the concentration of a certain air pollutant in an AQMS which is in the training data. In  this paper, the scenarios for using transfer learning are as follows: (1) Construction and training of a RNN in  the source domain for a type of air pollutant (e.g. PM10) at an AQMS (e.g. Ambient (Taipa)); then using this neural netw That is, the  the source d on the task air pollutant distribution methods, ai fewer train According  status, faste would bring hand, some eventually R",
+    "token_count": 157,
+    "type": "text",
+    "section": "3 Proposed methodology"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_11",
+    "paper_id": "2502.01654v1",
+    "page": 6,
+    "text": "[4 Experim] The {d1, d2, \u2026,  ti is timesta in this pape data of conc included in  and there ar the concentr work as the p task of the t domain for a k of the targ t (e.g. PM2. s are very s im at transfe ning data. In to the artic er learning sp g the above- e AQMSs h RNNs obtain mentation set e problem to  dN}, where i amp, it repre er, the time i centration of xi and these re B time ste ration value pre-trained n target domai an air polluta get domain, 5) of anothe similar in bo erring the kn n our predic le of Lisa T peed and hig mentioned b have less o ned good trai Fig tup be solved in i=1, \u2026, N, N esents a cert interval is 1 f APS from  e data are ob eps of observ of air polluta eural networ in is predicti ant concentra the above m er AQMS (e oth aforemen nowledge of ction, LSTM Torrey et al gher predictio benefits for th observed dat ining results gure 2. The p n this paper i N is the total  ain time inte day. In addi multiple AQ tained at ti ti ved data bef ant in timesta 7 rk for anothe ion of PM2.5 ation (e.g. P mentioned RN e.g. Roadsid ntioned task f neural netw M RNNs are l. [31], trans on accuracy. the training p ta, so the tr even in the c process of tr is described  number of re erval. The in ition, xi cont QMSs. More imestamp. In fore t, the ob amp t, as the er air polluta of the same  PM10) of an A NN become de (Macau));  s. The differ works with m e trained to sfer learning Therefore, i process and r ransfer learn case of less t ransfer learni as follows. T ecords that th nterval can b tains meteoro eover, the pre n this experi bserved data e Figure 3 sh ant (e.g. PM AQMS. (2)  AQMS (e.g. s a pre-train it is impor rent situation more trainin predict the g can lead t it was expect",
+    "token_count": 506,
+    "type": "text",
+    "section": "4 Experim"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_12",
+    "paper_id": "2502.01654v1",
+    "page": 6,
+    "text": "[4 Experim] tains meteoro eover, the pre n this experi bserved data e Figure 3 sh ant (e.g. PM AQMS. (2)  AQMS (e.g. s a pre-train it is impor rent situation more trainin predict the g can lead t it was expect result of LST ning is app raining data. ing. There is a tim he dataset ha be 24 hours, ological data edicted conc ment, when  of B days be ows. M2.5) of the sa Creation an Ambient (T ned network rtant to rem ns of the ab ng data to th e concentrat to better ini ted that trans TM RNNs. O plied in this . me series da as, and di = ( , 1 hour, 1 m a of an AWS centration of  there is a ce efore are use ame AQMS. d training in Taipa)). Then for another mark that the bove transfer e tasks with ion of APS. itial training sfer learning On the other s paper and ataset D, D = (ti, xi), where minute, etc.; S, as well as APS is also ertain time t, ed to predict .  n  n r  e r  h .  g  g r  d = e ;  s o ,  t Fig The by p (.) is re In a Macau, and data for RN to predict is conversion  dataset D o x3, x4, x5, x6 training dat Moreover, t gure 3. Obse e trained RNN epresented by addition, the d once the tim NNs. The abo s the concent from time se f length N an 6, y7), (x2, x3 ta is set to us the above ex erved data fro N is represen y yh,i, as show time series  me series dat ove data was tration of AP eries data to nd set B=6,  , x4, x5, x6, x se the data 6  amples are th om the past s nted by p (.) wn in formul data consist a has been p obtained by  PS of several LSTM traini then the tim x7, y8), ..., (xn days before, he data conv 8 several days , and the con la (1). ts of the obs properly conv",
+    "token_count": 506,
+    "type": "text",
+    "section": "4 Experim"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_13",
+    "paper_id": "2502.01654v1",
+    "page": 7,
+    "text": "[4 Experim] nted by p (.) wn in formul data consist a has been p obtained by  PS of several LSTM traini then the tim x7, y8), ..., (xn days before, he data conv 8 several days , and the con la (1). ts of the obs properly conv submitting t l AQMSs in ing data. As  me series data n-6, xn-5, xn-4, , and predict version settin was used to ncentration v servation rec verted, it can the applicatio time series d shown in Fi aset is conve xn-3, xn-2, xn- t the air pollu ngs for each e predict futur value of air p ords from th n become trai on form to S data. The fol gure 4, supp erted to the f 1, yn); in this utant concen experiment in re air polluta pollutant that he AWS and ining, valida SMG [32]. W llowing is an pose there is following for s abstract ex ntrations on t n this paper. ants. t is predicted (1) d AQMSs in ation and test What we want n example of a time series rmat: (x1, x2, xample, each the next day. d ) n t  t  f  s ,  h . 9 timestamp\u00a0 x\u00a0 y  timestamp\u00a0 x y timestamp x y timestamp\u00a0 x\u00a0 y 2003-01-01\u00a0 x1\u00a0 y1  2003-01-01\u00a0 x1 y1 2003-01-01 x1 y1 2003-01-01\u00a0 x1\u00a0 y1 2003-01-02\u00a0 x2\u00a0 y2  2003-01-02\u00a0 x2 y2 2003-01-02 x2 y2 2003-01-02\u00a0 x2\u00a0 y2 2003-01-03\u00a0 x3\u00a0 y3  2003-01-03\u00a0 x3 y3 2003-01-03 x3 y3 2003-01-03\u00a0 x3\u00a0 y3 2003-01-04\u00a0 x4\u00a0 y4  2003-01-04\u00a0 x4 y4 2003-01-04 x4 y4 2003-01-04\u00a0 x4\u00a0 y4",
+    "token_count": 505,
+    "type": "text",
+    "section": "4 Experim"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_14",
+    "paper_id": "2502.01654v1",
+    "page": 8,
+    "text": "[4 Experim] 2003-01-04\u00a0 x4\u00a0 y4  2003-01-04\u00a0 x4 y4 2003-01-04 x4 y4 2003-01-04\u00a0 x4\u00a0 y4 2003-01-05\u00a0 x5\u00a0 y5  2003-01-05\u00a0 x5 y5 2003-01-05 x5 y5 2003-01-05\u00a0 x5\u00a0 y5 2003-01-06\u00a0 x6\u00a0 y6  2003-01-06\u00a0 x6 y6 2003-01-06 x6 y6 2003-01-06\u00a0 x6\u00a0 y6 2003-01-07\u00a0 x7\u00a0 y7  2003-01-07\u00a0 x7 y7 2003-01-07 x7 y7 2003-01-07\u00a0 x7\u00a0 y7 2003-01-08\u00a0 x8\u00a0 y8  2003-01-08\u00a0 x8 y8 2003-01-08 x8 y8 2003-01-08\u00a0 x8\u00a0 y8 2003-01-09\u00a0 x9\u00a0 y9  2003-01-09\u00a0 x9 y9 2003-01-09 x9 y9 2003-01-09\u00a0 x9\u00a0 y9 2003-01-10\u00a0 x10\u00a0 y10  2003-01-10\u00a0 x10 y10 2003-01-10 x10 y10 2003-01-10\u00a0 x10\u00a0 y10 ...\u00a0 ...\u00a0 ...   ...\u00a0 ... ... ... ... ... ...\u00a0 ...\u00a0 ...\u00a0 \u2026 tn-2\u00a0 xn-2\u00a0yn-2   tn-2\u00a0 xn-2 yn-2 tn-2 xn-2 yn-2 tn-2\u00a0 xn-2\u00a0 yn-2 tn-1\u00a0 xn-1\u00a0yn-1   tn-1\u00a0 xn-1 yn-1 tn-1 xn-1 yn-1 tn-1\u00a0 xn-1\u00a0 yn-1 tn\u00a0 xn\u00a0 yn   tn\u00a0 xn yn tn xn yn tn\u00a0 xn\u00a0 yn Figure 4. Time series data is converted to training data for RNN. The architecture of all randomly initialized neural networks is shown in Figure 5.",
+    "token_count": 496,
+    "type": "text",
+    "section": "4 Experim"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_15",
+    "paper_id": "2502.01654v1",
+    "page": 9,
+    "text": "[4 Experim] tn\u00a0 xn\u00a0 yn   tn\u00a0 xn yn tn xn yn tn\u00a0 xn\u00a0 yn Figure 4. Time series data is converted to training data for RNN. The architecture of all randomly initialized neural networks is shown in Figure 5. It is a concrete  example which we explain now; once all the features from AQMSs and AWS are combined, in a timestamp,  there are 41 columns given by AWS and AQMSs, and each row of the dataset used data 6 days ago from  each station. Figure 6 is an example about architecture of LSTM RNN in target domain. The top of RNNs in the  source domain are added the RNN layers that match the feature space of the target domain; the total number  of layers of neural networks in target domain is constant, but the number of neurons on the input layer and  2nd layers will be changed according to the feature space that in target domain. In o trained and concentratio density resid has observe concentratio for predicti (Taipa), resp observed da Moreover,  for compari transfer lea AQMS as t how the tran our work, som d used to pr on, the PM1 dential area  ed data. So on of PM2.5  ing PM10 of pectively. A ata, compare randomly  ison to asses arning is to u the source do nsfer learnin Figure 5. T me LSTM R redict APS. 10, NO2, NO (Macau) AQ we will pr of all AQM f Roadside ( About High ed to other A initialized n s the perform use multiple omain, and t ng works. The architec RNNs are ran Each air  O and PM2.5 QMS are pre rovide here Ss, and the p (Macau), PM density resi AQMSs. For t neural netwo mances and r e pre-trained then the targ ture that is u 10 ndomly initia pollutant w  of the Amb edicted. The  pre-trained  pre-trained n M10 density r idential area this AQMS,  orks and pr results of the d neural netw get domain is used by all ra alized their w will have a bient (Taipa PM2.5 conc neural netw neural netwo residential ar a (Taipa) A the predicte re-trained n e two trainin works for pr s predicting andomly initi",
+    "token_count": 512,
+    "type": "text",
+    "section": "4 Experim"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_16",
+    "paper_id": "2502.01654v1",
+    "page": 10,
+    "text": "[4 Experim] results of the d neural netw get domain is used by all ra alized their w will have a bient (Taipa PM2.5 conc neural netw neural netwo residential ar a (Taipa) A the predicte re-trained n e two trainin works for pr s predicting andomly initi weights and b correspondi a) AQMS an entration of  works for RN rks of sourc rea (Macau) AQMS, this i ed APS are P neural netwo g methods. A redicting dif the PM2.5 of ialized neura biases matric ing RNN to nd the CO  all AQMSs NNs which  ce domain in ) and PM10 is a station  PM2.5, NO2, N orks metho Another reas fferent APS  f the same A al networks. ces, then are predict its of the High  in our case predict the nclude RNNs of Ambient with fewer NO and CO. d are used son for using in the same AQMS to see e s  h e  e s t  r .  d  g e  e The neural netw Xmin is the m minimum v ranges of al In e 70% as train period enco and 1st July years. Henc and 0.75 ye e values of e works for trai minimum va value after re ll features are Figu each experim ning data; th ompasses mo y 2014, resp ce, 9 years (7 ears (5%) are each feature ining, valida alue in a cer escaled, and e from 0 to 1 ure 6. An exa ment, the obs he 2nd part, 2 ore than 12 y pectively, wh 71%) of sam set as the te in the datas tion and test rtain feature, d Rmax is the 1. ample of RNN served data  25% as the va years of 200 hich cover 4 mples are the sting set. 11 set were resc t. The formu , Xmax is the  maximum v NN\u2019s architec was divided alidation dat 1-2014; the  4,656 days w e training set caled, and th ula (2) and ( maximum v value after r ture trained n d into three p ta; the 3rd pa starting and  with a daily",
+    "token_count": 512,
+    "type": "text",
+    "section": "4 Experim"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_17",
+    "paper_id": "2502.01654v1",
+    "page": 10,
+    "text": "[4 Experim] NN\u2019s architec was divided alidation dat 1-2014; the  4,656 days w e training set caled, and th ula (2) and ( maximum v value after r ture trained n d into three p ta; the 3rd pa starting and  with a daily t, 3 years (25 hen the obser 3) are the re value in a ce escaled. In t network met parts: the 1st  art, 5% as the finishing da sample and 5%) of samp rved data is  escaling form ertain feature this article, thods. part, approx e testing dat ates are 1st O represent ex ples act as v put into the mulas, where e, Rmin is the the rescaled (2) (3) ximately the a. The study October 2001 xactly 12.75 validation set e  e  e  d ) ) e  y    5 t 12",
+    "token_count": 209,
+    "type": "text",
+    "section": "4 Experim"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_18",
+    "paper_id": "2502.01654v1",
+    "page": 11,
+    "text": "[5 Experimental results and analysis] This section aims at presenting the results raised by the experimentation. Firstly, there is a  comparison between the new approach and the original procedure. Secondly, an alternative procedure and  the original approach are reported.",
+    "token_count": 43,
+    "type": "text",
+    "section": "5 Experimental results and analysis"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_19",
+    "paper_id": "2502.01654v1",
+    "page": 12,
+    "text": "[5.1 Base scenario] The base scenario pursues to investigate the difference, in terms of prediction errors, between our  proposed method and the original method. The original method is to randomly initialize a neural network for  doing the prediction. The proposed method is to pre-train a neural work using transfer learning, with similar  data from nearby stations that have certain correlation with the predicted results. The experimental results,  measured in MSE, using training and validation data for randomly initialized networks and pre-trained  networks are tabulated in Table 2. The training results for various networks, including randomly initialized  neural networks that predicted PM2.5 for various AQMSs, and neural networks for various AQMSs that  predict PM2.5 based on the PM10 pre-trained neural networks at all AQMSs are reported in Table 2. It can be  seen that the neural networks that used pre-trained methods, and used the pre-trained network which is  predicting the same (or similar for PM2.5) air pollutants and at different AQMSs, can indeed provide higher  accuracy, faster learning speed and better initial learning state for neural networks. source domain  target domain training data  validation data Best MSE  Best  epoch  Initial MSE  Best MSE  Best  epoch  Initial MSE 13 N/A Roadside (Macau)  PM2.5 0.007266084  400  0.061714470  0.004698436  242  0.045378533 Roadside (Macau) PM10  0.005730863  242  0.025669344  0.003596468  92  0.049579145 High density residential area  (Macau) PM10 0.005546452  261  0.024579911  0.003505309  117  0.043278625 Ambient (Taipa) PM10  0.005549194  245  0.025933107  0.003466034  95  0.043425080 N/A High density residential  area (Macau)  PM2.5 0.006227937  303  0.055660227  0.002996397  153  0.028110390",
+    "token_count": 479,
+    "type": "text",
+    "section": "5.1 Base scenario"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_20",
+    "paper_id": "2502.01654v1",
+    "page": 12,
+    "text": "[5.1 Base scenario] N/A High density residential  area (Macau)  PM2.5 0.006227937  303  0.055660227  0.002996397  153  0.028110390 Roadside (Macau) PM10  0.004939886  168  0.021892348  0.003607673  18  0.031786795 High density residential area  (Macau) PM10 0.004480842  188  0.021647959  0.003216892  38  0.026681633 Ambient (Taipa) PM10  0.004656768  171  0.021687523  0.003423001  21  0.027333746 N/A Ambient (Taipa)  PM 2.5 0.007895702  368  0.059606799  0.007581763  197  0.045722324 Roadside (Macau) PM10  0.006281779  197  0.027147979  0.005756136  47  0.051130223 High density residential area  (Macau) PM10 0.005962373  186  0.027097617  0.005709018  36  0.040284840 Ambient (Taipa) PM10  0.005713619  253  0.026958865  0.005752293  103  0.048785915 Table 2. Comparison of experimental results using training and validation data for randomly  initialized networks and pre-trained networks (PM2.5). To illustrate the results, some charts are depicted in this second part of the paragraph. The research  question is whether or not after using pre-trained neural network methods, certain benefits may be achieved  as follows: (1) better initial state; (2) fewer epochs are required in training for convergence; and (3) better  predictive ability is reached. Figures 7, 9, 11, 12 show the comparison of real (observed data) and predicted  values. This set of charts shows that generally when the concentrations of APS were low, the predictions  were accurate.",
+    "token_count": 497,
+    "type": "text",
+    "section": "5.1 Base scenario"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_21",
+    "paper_id": "2502.01654v1",
+    "page": 13,
+    "text": "[5.1 Base scenario] Figures 7, 9, 11, 12 show the comparison of real (observed data) and predicted  values. This set of charts shows that generally when the concentrations of APS were low, the predictions  were accurate. The reason is that the high concentration of air pollutants are outliers and RNNs were not  designed to deliberately cope with outliers during the training process. It can be seen from the other set of  charts, depicted in Figures 8, 10, 13, which are trends of loss functions that use training data; in most cases,  in terms of Best MSE and the number of epochs required to obtain the Best MSE, using pre-trained neural  networks were better than random initialized neural networks. Figure 10 is tied to Figure 6 given that the  architecture of the latter corresponds to the former scenario. Figure 8. Figure 7. Comparison traine . Comparison n of the trend ed with data n of real and ds of loss fun from multip 14 d predicted va nctions (used le AQMSs P alues in Amb d validation d PM10 to Amb bient (Taipa) data, Ambien bient (Taipa) ) for PM10. nt (Taipa) PM PM2.5 M2.5) \u2013 pre- Figure 10 Figure 9",
+    "token_count": 272,
+    "type": "text",
+    "section": "5.1 Base scenario"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_22",
+    "paper_id": "2502.01654v1",
+    "page": 14,
+    "text": "[0 Compariso] traine . Compariso on of the tren ed from AQM n of real and nds of loss fu MSs NO2 to 15 d predicted v unctions of H High density alues in Amb High density y residential bient (Taipa) residential ar area (Taipa) ) for NO2. area (Taipa) N ) NO2. NO2 \u2013 pre- Figure Figure e 11. Compar",
+    "token_count": 85,
+    "type": "text",
+    "section": "0 Compariso"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_23",
+    "paper_id": "2502.01654v1",
+    "page": 15,
+    "text": "[12 Compar] rison of real rison of real a and predicte and predicted 16 ed values in H d values in H High density High density residential a residential a area (Taipa) area (Taipa) f for NO. for CO). Figure 13.  from AQMS",
+    "token_count": 58,
+    "type": "text",
+    "section": "12 Compar"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_24",
+    "paper_id": "2502.01654v1",
+    "page": 17,
+    "text": "[5.2 Alterna] The trainable an the pre-train Comparison  Ss CO to Hig ative scenar e alternative  nd untrainabl ned LSTM c of the trend gh density re rio scenario pr le. In the firs an be trained s of loss fun esidential are roposes the  st case, the so d in the targe 17 nctions of Hig ea (Taipa) CO use of the  ource domai et domain. Fi gh density re O. input layer  in layer is se igure 14 depi esidential are of the targe t to trainable icts the altern ea (Taipa) CO et domain in e and in the native scenar O \u2013 pre-train n two ways: second case, rio. n :  , Figure 14. C The Table 3. Th including tr best results  initialization in the orde completely. sour Chart of the e results con he experimen rainable and  for each tar n source dom er the second . rce domain alternative s ncerning the ntal results re untrainable p rget domain  mains are hig ds and train target scenario inclu randomly in eveal that in pre-trained L between eve ghlighted in  nable and un t domain 18 uding the tar nitialized net n most cases, LSTMs, will ery pair of t bold font. T ntrainable ne train Best MSE rget domain. works and th the predicti  be better th trainable and The computat etworks requ ning data Best  epoch  Initial he alternativ on results us an randomly d untrainable tional cost of uire a few m MSE  Best M ve scenario a sing pre-train y initialized L e, as well as f random ini minutes to b validation d MSE  Best  epoch are shown in ned LSTMs, LSTMs. The the random itialization is be processed data Initial MSE n ,  e  m s  d 19 N/A Roadside (Macau)  PM 2.5 0.007266084 400 0.061714470 0.004698436  242  0.045378533 Roadside (Macau) PM10, pre-trained  LSTM is trainable  0.005182960193 227 0.02527686319 0.00358629241  77 0.04863139938",
+    "token_count": 502,
+    "type": "text",
+    "section": "5.2 Alterna"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_25",
+    "paper_id": "2502.01654v1",
+    "page": 18,
+    "text": "[5.2 Alterna] Roadside (Macau) PM10, pre-trained  LSTM is trainable  0.005182960193 227 0.02527686319 0.00358629241  77 0.04863139938 Roadside (Macau) PM10, pre-trained  LSTM is untrainable  0.005598728544 208 0.02950307199 0.004178910752  60 0.02185823754 High density residential area (Macau)  PM10, pre-trained LSTM is trainable 0.004859869157 256 0.02420120651 0.003472965484  106 0.04286825121 High density residential area (Macau)  PM10, pre-trained LSTM is  untrainable  0.005239599353 239 0.0265777999 0.003741108357  89 0.01998857462 Ambient (Taipa) PM10, pre-trained  LSTM is trainable  0.005092177982 225 0.02558391114 0.003491097135  75 0.04165692058 Ambient (Taipa) PM10, pre-trained  LSTM is untrainable  0.00530908497 260 0.02893763905 0.003937646276  110 0.02238395186 N/A High density residential  area (Macau) PM2.5 0.006227937 303 0.055660227 0.002996397  153  0.028110390 Roadside (Macau) PM10, pre-trained  LSTM is trainable  0.004569249764 167 0.02211847892 0.003569208331  18 0.03125582054 Roadside (Macau) PM10, pre-trained  LSTM is untrainable  0.00499207167 160 0.02538478752 0.004096408385  10 0.01251311171 High density residential area (Macau)  PM10, pre-trained LSTM is trainable 0.004235766168 166 0.02143066662 0.003448928911  16 0.02638574313",
+    "token_count": 498,
+    "type": "text",
+    "section": "5.2 Alterna"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_26",
+    "paper_id": "2502.01654v1",
+    "page": 18,
+    "text": "[5.2 Alterna] High density residential area (Macau)  PM10, pre-trained LSTM is trainable 0.004235766168 166 0.02143066662 0.003448928911  16 0.02638574313 High density residential area (Macau)  PM10, pre-trained LSTM is  untrainable  0.004730619973 156 0.02372692178 0.003976781423  6 0.01128700101 Ambient (Taipa) PM10, pre-trained  LSTM is trainable  0.003870524781 282 0.03535970361 0.005476613939  132 0.01998347242 Ambient (Taipa) PM10, pre-trained  LSTM is untrainable  0.00464007655 313 0.04280769982 0.005482501299  164 0.02113966902 N/A Ambient (Taipa)  PM 2.5 0.007895702 368 0.059606799 0.007581763  197  0.045722324 Roadside (Macau) PM10, pre-trained  LSTM is trainable  0.005870847587 187 0.02695635663 0.005757841261  37 0.03692072487 Roadside (Macau) PM10, pre-trained  LSTM is untrainable  0.005667415343 204 0.03032668894 0.005965355129  54 0.02517349517 High density residential area (Macau)  PM10, pre-trained LSTM is trainable 0.005870847587 187 0.02695635663 0.005757841261  37 0.03692072487 High density residential area (Macau)  PM10, pre-trained LSTM is  untrainable  0.005667415343 204 0.03032668894 0.005965355129  54 0.02517349517 Ambient (Taipa) PM10, pre-trained  LSTM is trainable  0.005138671779 230 0.02699790372 0.005343422969  124 0.02564689896",
+    "token_count": 500,
+    "type": "text",
+    "section": "5.2 Alterna"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_27",
+    "paper_id": "2502.01654v1",
+    "page": 18,
+    "text": "[5.2 Alterna] Ambient (Taipa) PM10, pre-trained  LSTM is trainable  0.005138671779 230 0.02699790372 0.005343422969  124 0.02564689896 Ambient (Taipa) PM10, pre-trained  LSTM is untrainable  0.005666261346 273 0.03044375491 0.005228251649  80 0.04519483775 Table 3. Comparison of experimental results for PM2.5 using training and validation data for  randomly initialized networks and pre-trained LSTM in two ways: trainable and untrainble.",
+    "token_count": 137,
+    "type": "text",
+    "section": "5.2 Alterna"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_28",
+    "paper_id": "2502.01654v1",
+    "page": 19,
+    "text": "[6 Conclusions and future work] 20 In this paper, we proposed a type of transfer learning model that combines LSTM RNNs for  predicting air pollutant concentrations. The results from our experiments show that, pre-trained neural  network methods are helpful for training neural networks. In other words, the LSTM RNNs that are  initialized with pre-trained neural networks can achieve a higher level of prediction accuracy. Furthermore,  the number of epochs that are required to train a LSTM RNNs into convergence can be reduced. The new  method creates better initial states for RNNs. Our current experiments are concerned with predicting  the values of air pollutant concentration on the next day. As future work, the proposed method can be used in  training the RNNs to predict air pollution on the next several days ahead or even in a period shorter than one  day. Moreover, hourly-observed data could be used to predict hourly data in the next several hours for  enhancing the timely density of air pollution predictions. The method proposed in the paper can also be used to predict other air pollutants, such as O3 and  SO2. These air pollutants predictors can be modified so that the predictor can be trained with the latest  observed data continuously. The diversity of the data could be expanded to more observed data of AWSs and  AQMSs. Using other type of data, such as vehicle traffic data to predict concentration of APS of roadside by  AQMSs, etc. should be attempted. The prediction border could be expanded too. Observed data of AWSs  and AQMSs from Guangdong and Hong Kong can be used as training data instead of just using the  data locally in Macau. Residents nowadays are more concerned about the situation of serious AP, that is, the  situation of high concentration of APS. However, occurrence of serious AP is relatively rare and unusual,  and even these conditions are considered abnormal values (outliers). Therefore, some imbalanced dataset  processing methods can be used along with LSTM RNNs in future work, so that predictions can be made  more accurate prior to the AP scenarios.",
+    "token_count": 426,
+    "type": "text",
+    "section": "6 Conclusions and future work"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_29",
+    "paper_id": "2502.01654v1",
+    "page": 19,
+    "text": "[Acknowledgement] The authors are thankful to the financial support from the research grants, 1) MYRG2016-00069,  titled 'Nature-Inspired Computing and Metaheuristics Algorithms for Optimizing Data Mining Performance'  and 2) MYRG2016-00217, titled \u2018Improving the Protein-Ligand Scoring Function for Molecular Docking by  Fuzzy Rule-based Machine Learning Approaches\u2019 offered by University of Macau and Macau SAR  government.",
+    "token_count": 98,
+    "type": "text",
+    "section": "Acknowledgement"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_30",
+    "paper_id": "2502.01654v1",
+    "page": 20,
+    "text": "[References] [1] Hoek, Gerard, et al. \"Association between mortality and indicators of traffic-related air pollution in the  Netherlands: a cohort study.\" The lancet 360.9341 (2002): 1203-1209. [2] Chen, Xi, et al. \"Long-term exposure to urban air pollution and lung cancer mortality: A 12-year cohort  study in Northern China.\" Science of The Total Environment 571 (2016): 855-861. 21 [3]  Automatic  air  quality  monitoring  stations  in  Macau, http://www.smg.gov.mo/smg/airQuality/e_air_stations.htm [4] Pratt, Lorien, and Barbara Jennings. \"A survey of transfer between connectionist networks.\" Connection  Science 8.2 (1996): 163-184. [5] Pratt, Lorien, and Sebastian Thrun. \"Transfer in inductive systems.\" Machine Learning 28.1 (1997): 10- 1023. [6] Thrun, Sebastian, and Lorien Pratt. \"Learning to learn: Introduction and overview.\" Learning to learn. Springer, Boston, MA, 1998. 3-17. [7] Dai, Wenyuan, et al. \"Boosting for transfer learning.\" Proceedings of the 24th international conference  on Machine learning. 2007. [8]  Lu, Jie, et al. \"Transfer learning using computational intelligence: A survey.\" Knowledge-Based Systems  80 (2015): 14-23. [9] Pan, Sinno Jialin, and Qiang Yang. \"A survey on transfer learning.\" IEEE Transactions on knowledge  and data engineering 22.10 (2009): 1345-1359. [10] Torrey, Lisa, and Jude Shavlik. \"Transfer learning.\" Handbook of research on machine learning  applications and trends: algorithms, methods, and techniques. IGI Global, 2010. 242-264. [11] Xiao, Jin, Changzheng He, and Shouyang Wang. \"Crude oil price forecasting: a transfer learning based  analog complexing model.\" 2012 Fifth International Conference on Business Intelligence and Financial  Engineering. IEEE, 2012.",
+    "token_count": 477,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_31",
+    "paper_id": "2502.01654v1",
+    "page": 20,
+    "text": "[References] [11] Xiao, Jin, Changzheng He, and Shouyang Wang. \"Crude oil price forecasting: a transfer learning based  analog complexing model.\" 2012 Fifth International Conference on Business Intelligence and Financial  Engineering. IEEE, 2012. [12] Dai, Peng, Shen-Shyang Ho, and Frank Rudzicz. \"Sequential behavior prediction based on hybrid  similarity and cross-user activity transfer.\" Knowledge-Based Systems 77 (2015): 29-39. [13] Weiss, Karl, Taghi M. Khoshgoftaar, and DingDing Wang. \"A survey of transfer learning.\" Journal of  Big data 3.1 (2016): 9. [14] Spiegel, Stephan. \"Transfer learning for time series classification in dissimilarity spaces.\" Proceedings  of AALTD 2016: Second ECML/PKDD International Workshop on Advanced Analytics and Learning on  Temporal Data. Vol. 78. 2016. [15] Lemley, Joseph, Shabab Bazrafkan, and Peter Corcoran. \"Transfer Learning of Temporal Information  for Driver Action Classification.\" MAICS. 2017. [16] Zhang, Ran, et al. \"Transfer learning with neural networks for bearing fault diagnosis in changing  working conditions.\" IEEE Access 5 (2017): 14347-14357. [17] Laptev, Nikolay, Jiafan Yu, and Ram Rajagopal. \"Reconstruction and regression loss for time-series  transfer learning.\" Proc. SIGKDD MiLeTS. 2018. [18] Ye, Rui, and Qun Dai. \"A novel transfer learning framework for time series forecasting.\" Knowledge- Based Systems 156 (2018): 74-99. 22 [19] Zhang, Jiangshe, and Weifu Ding. \"Prediction of air pollutants concentration based on an extreme  learning machine: the case of Hong Kong.\" International journal of environmental research and public  health 14.2 (2017): 114. [20] Huang, Guang-Bin, Qin-Yu Zhu, and Chee-Kheong Siew. \"Extreme learning machine: theory and  applications.\" Neurocomputing 70.1-3 (2006): 489-501.",
+    "token_count": 480,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_32",
+    "paper_id": "2502.01654v1",
+    "page": 21,
+    "text": "[References] [20] Huang, Guang-Bin, Qin-Yu Zhu, and Chee-Kheong Siew. \"Extreme learning machine: theory and  applications.\" Neurocomputing 70.1-3 (2006): 489-501. [21] Cai, Ming, Yafeng Yin, and Min Xie. \"Prediction of hourly air pollutant concentrations near urban  arterials using artificial neural network approach.\" Transportation Research Part D: Transport and  Environment 14.1 (2009): 32-41. [22] Grivas, G., and A. Chaloulakou. \"Artificial neural network models for prediction of PM10 hourly  concentrations, in the Greater Area of Athens, Greece.\" Atmospheric environment 40.7 (2006): 1216-1229. [23] Sousa, S. I. V., et al. \"Multiple linear regression and artificial neural networks based on principal  components to predict ozone concentrations.\" Environmental Modelling & Software 22.1 (2007): 97-103. [24] Wold, Svante, Kim Esbensen, and Paul Geladi. \"Principal component analysis.\" Chemometrics and  intelligent laboratory systems 2.1-3 (1987): 37-52. [25] Feng, Xiao, et al. \"Artificial neural networks forecasting of PM2. 5 pollution using air mass trajectory  based geographic model and wavelet transformation.\" Atmospheric Environment 107 (2015): 118-128. [26] Stein, A. F., et al. \"NOAA\u2019s HYSPLIT atmospheric transport and dispersion modeling system.\" Bulletin  of the American Meteorological Society 96.12 (2015): 2059-2077. [27] Pathak, R. S. \"The Wavelet Transform. Atlantis studies in mathematics for engineering and science.\"  Atlantis Press 63 (2009): 64-65. [28] Zheng, Yu, Furui Liu, and Hsun-Ping Hsieh. \"U-air: When urban air quality inference meets big data.\"  Proceedings of the 19th ACM SIGKDD international conference on Knowledge discovery and data mining.  2013.",
+    "token_count": 461,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2502.01654v1_chunk_33",
+    "paper_id": "2502.01654v1",
+    "page": 21,
+    "text": "[References] [28] Zheng, Yu, Furui Liu, and Hsun-Ping Hsieh. \"U-air: When urban air quality inference meets big data.\"  Proceedings of the 19th ACM SIGKDD international conference on Knowledge discovery and data mining.  2013. [29] Ong, Bun Theang, Komei Sugiura, and Koji Zettsu. \"Dynamically pre-trained deep recurrent neural  networks using environmental monitoring data for predicting PM 2.5.\" Neural Computing and Applications  27.6 (2016): 1553-1566. [30] Chelani, Asha B., et al. \"Prediction of sulphur dioxide concentration using artificial neural networks.\"  Environmental Modelling & Software 17.2 (2002): 159-166. [31] Olivas, Emilio Soria, ed. Handbook of Research on Machine Learning Applications and Trends:  Algorithms, Methods, and Techniques: Algorithms, Methods, and Techniques. IGI Global, 2009. [32]  Macao  Meteorological  and  Geophysical  Bureau,  Pedido  de dados, http://www.smg.gov.mo/www/ccaa/applyform/fc_infreq.htm",
+    "token_count": 259,
+    "type": "text",
+    "section": "References"
+  }
+]

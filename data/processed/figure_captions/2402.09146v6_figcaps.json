@@ -1,0 +1,132 @@
+[
+  {
+    "chunk_id": "2402.09146v6_figcap_p1_1",
+    "paper_id": "2402.09146v6",
+    "page": 1,
+    "text": "Figure 1. (a) A typical Illustration of Quanvolutional Neural Network Architecture, (b) Simplified Workflow of Quanvolutional Layer in QuNNs",
+    "token_count": 24,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page1_img0.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p1_0"
+  },
+  {
+    "chunk_id": "2402.09146v6_tabcap_p1_1",
+    "paper_id": "2402.09146v6",
+    "page": 1,
+    "text": "Table 1. Recent State-of-the-art QuNNs employing trainable and untrainable quanvolution layers",
+    "token_count": 14,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2402.09146v6_figcap_p2_2",
+    "paper_id": "2402.09146v6",
+    "page": 2,
+    "text": "Figure 2. Motivational analysis showing the impact Trainable quanvolutional layers. When the quantunvolutional layer is untrainable (UT) and only the\nclassical linear layer is trained (T), the QuNN yields suboptimal performance. When the quanvolutional layer is made trainable, it significantly enhanced the\ntraining performance. Quanv = Quanvolutional layer, Linear = fully connected layer at the end.",
+    "token_count": 72,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page2_img0.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p2_0"
+  },
+  {
+    "chunk_id": "2402.09146v6_figcap_p2_3",
+    "paper_id": "2402.09146v6",
+    "page": 2,
+    "text": "Figure 3. Gradients Propagation in multi-layered QuNNs with Two (upper pannel) and Three (lower panel) Quanvolutional Layers.",
+    "token_count": 22,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page2_img1.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p2_1"
+  },
+  {
+    "chunk_id": "2402.09146v6_figcap_p3_4",
+    "paper_id": "2402.09146v6",
+    "page": 3,
+    "text": "Figure 4. Overview of our contributions",
+    "token_count": 7,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page3_img4.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p3_4"
+  },
+  {
+    "chunk_id": "2402.09146v6_figcap_p4_5",
+    "paper_id": "2402.09146v6",
+    "page": 4,
+    "text": "Figure 5. Detailed Methodology. A comprehensive overview of steps involved in the analysis of trainable QuNNs and proposed ResQuNNs. The results of\nquanvolutional layers are postprocess using both classical layer and quantum circuit. Zero Padding is performed to match the dimensions of input and output\nbefore passing it to residual block. The gradients accesibility through all the layers and trainaing and validation accuracy are used as eveluation metrics. QCL =\nQuanvolutional Layer",
+    "token_count": 93,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page4_img3.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p4_3"
+  },
+  {
+    "chunk_id": "2402.09146v6_tabcap_p6_2",
+    "paper_id": "2402.09146v6",
+    "page": 6,
+    "text": "Table 2. Output Feature Sizes for Two Quanvolutional Layer",
+    "token_count": 11,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2402.09146v6_tabcap_p8_3",
+    "paper_id": "2402.09146v6",
+    "page": 8,
+    "text": "Table 3. Dataset and Hyperparemeters Specifications. BS = batch size, Opt = optimizer and LR = learning rate",
+    "token_count": 23,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2402.09146v6_figcap_p9_7",
+    "paper_id": "2402.09146v6",
+    "page": 9,
+    "text": "Figure 7. Gradients Propagation Through the Network for Two Quanvolutional Layers for Different Residual Configurations. X=Input, O1, O2=Output of\nfirst and second quanvolutional layer respectively.",
+    "token_count": 32,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page9_img3.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p9_3"
+  },
+  {
+    "chunk_id": "2402.09146v6_figcap_p10_8",
+    "paper_id": "2402.09146v6",
+    "page": 10,
+    "text": "Figure 8. Two Quanvolutional Layers - Training results of all residual configurations with classical postprocessing and 2\u00d72 Kernel. No Residual setting\nrefers to multi-layered QuNNs without any residual block",
+    "token_count": 37,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page10_img0.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p10_0"
+  },
+  {
+    "chunk_id": "2402.09146v6_figcap_p11_9",
+    "paper_id": "2402.09146v6",
+    "page": 11,
+    "text": "Figure 9. Two Quanvolutional Layers - Comparison of ResQuNNs with benchmark models for 2\u00d72 Kernel. No Residual setting refers to multi-layered\nQuNNs without any residual block",
+    "token_count": 33,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page11_img5.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p11_5"
+  },
+  {
+    "chunk_id": "2402.09146v6_figcap_p12_10",
+    "paper_id": "2402.09146v6",
+    "page": 12,
+    "text": "Figure 10. Two Quanvolutional Layers - Training results of all residual configurations with quantum postprocessing \u00d72 Kernel. No Residual setting refers\nto multi-layered QuNNs without any residual block",
+    "token_count": 36,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page12_img0.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p12_0"
+  },
+  {
+    "chunk_id": "2402.09146v6_figcap_p13_11",
+    "paper_id": "2402.09146v6",
+    "page": 13,
+    "text": "Figure 11. Gradients Propagation Through the Network for Three Quanvolutional Layers for (O1+O2)+O3 (left) and ((X+O1)+O2)+O3 (right)",
+    "token_count": 22,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2402.09146v6_page13_img0.png",
+    "linked_image_chunk_id": "2402.09146v6_img_p13_0"
+  }
+]

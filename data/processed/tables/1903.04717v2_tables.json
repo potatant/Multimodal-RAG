@@ -1,0 +1,10 @@
+[
+  {
+    "chunk_id": "1903.04717v2_table_p5_t0",
+    "paper_id": "1903.04717v2",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| Malicious\nChecks\nImageBasea\nSectionAlignm\nWell-fo\nTimeDate\nContains\nBenign Dire\nFig. 5: Distribut\nfeatures. The lar | Malicious\num Set to 0 Missing sta\n.text Section Name, (no certifica\n.rdataSection Name\nnd\nent Checks\nOffset\nrmed\nStamp\nContains\nReso R u i r c c h e Header Conta\nctory D\nBenign\nion of SHAP values for the WannaCry w\ngest malicious and benign SHAP values a | ndard direc\nte, no excep\num Set to 0\nins Resource\nirectory\norm.\nre ann | Malicious\ntories\ntions) .data Section Information\n(Virtual Size more than x10\nlarger than Physical Size)\nOffset\nExport and Import Table\nfor Embedded PE File C o n t a i n s I AT ,\nCont a in s R i c h H e ader\nBenign\nSHAP values greater than zero indicate m\notated with their underlying semantics in t | Imports:\nInternetCloseHandle,\nInternetOpenURLA,\nCreateServiceA\nOffset\n.data Section Information\n(Virtual Size more than x10\nlarger than Physical Size)\naliciously-oriented\nhe disassembly. |\n| --- | --- | --- | --- | --- |",
+    "token_count": 231,
+    "type": "table"
+  }
+]

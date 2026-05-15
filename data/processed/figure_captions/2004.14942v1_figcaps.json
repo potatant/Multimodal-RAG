@@ -1,0 +1,112 @@
+[
+  {
+    "chunk_id": "2004.14942v1_figcap_p4_1",
+    "paper_id": "2004.14942v1",
+    "page": 4,
+    "text": "Figure 1. The landscape of memristor-based systems for Artificial Intelligence. In-memory \ncomputing aims to eliminate the von-Neumann bottleneck by implementing compute directly \nwithin the memory. Deep learning accelerators based on memristive crossbars are used to \nimplement vector-matrix multiplication directly using Ohm\u2019s and Kirchhoff\u2019s laws. Spiking \nneural networks, a type of artificial neural networks, are biologically more plausible and do \nnot operate with continuous signals, but use spikes to process and transfer data. Memristor \nsystems could provide a hardware platform to implement spike-based learning and inference. \nMore complex functionalities (neuromorphic), beyond simple digital switching CMOS \nparadigm, directly implemented in memristive hardware primitives, might fuel the next wave \nof higher cognitive systems.",
+    "token_count": 143,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page4_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p4_0"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p5_2",
+    "paper_id": "2004.14942v1",
+    "page": 5,
+    "text": "Figure 2. In-memory computing. In a conventional computing system, when an operation f is \nperformed on data D, D has to be moved into a processing unit. This incurs significant \nlatency and energy cost and creates the well-known von Neumann bottleneck. With in-memory \ncomputing, f(D) is performed within a computational memory unit by exploiting the physical \nattributes of the memory devices. This obviates the need to move D to the processing unit. \n(Adapted and reproduced with permission [14], Copyright 2017, Nature Research)",
+    "token_count": 106,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page5_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p5_0"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p6_3",
+    "paper_id": "2004.14942v1",
+    "page": 6,
+    "text": "Figure 3. The key physical attributes of memristive devices that facilitate in- memory \ncomputing. a) Binary storage capability whereby the devices can be switched between high \nand low resistance values in a repeatable manner (Adapted and reproduced with permission",
+    "token_count": 50,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page6_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p6_0"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p7_4",
+    "paper_id": "2004.14942v1",
+    "page": 7,
+    "text": "Figure 4. a) Compressed sensing involves one matrix-vector multiplication. Data recovery is \nperformed via an iterative scheme, using several matrix-vector multiplications on the very \nsame measurement matrix and its transpose. b) An experimental illustration of compressed \nsensing recovery in the context of image compression is presented, showing 50% compression \nof a 128x128 pixel image. The normalized mean square error (NMSE) associated with the \nreconstructed signal is plotted against the number of iterations. Adapted and reproduced with \npermission [35], Copyright 2018, IEEE. \n \nA very useful in-memory computing primitive enabled by the binary and analog nonvolatile \nstorage capability is matrix-vector multiplication (MVM) [36, 37]. The physical laws that are \nexploited to perform this operation are Ohm\u2019s law and Kirchhoff\u2019s current summation laws. \nFor example, to perform the operation Ax = b, the elements of A are mapped linearly to the \nconductance values of memristive devices organized in a crossbar configuration. The x values \nare mapped linearly to the amplitudes of read voltages and are applied to the crossbar along \nthe rows. The result of the computation, b, will be proportional to the resulting current \nmeasured along the columns of the array. Compressed sensing and recovery are one of the \napplications that could benefit from an in-memory computing unit that performs matrix-vector \nmultiplications. The objective behind compressed sensing is to acquire a large signal at sub-\nNyquist sampling rate and to subsequently reconstruct that signal accurately. Unlike most \nother compression schemes, sampling and compression are done simultaneously, with the \nsignal getting compressed as it is sampled. Such techniques have widespread applications in \nthe domain of medical imaging, security systems, and camera sensors. The compressed \nmeasurements can be thought of as a mapping of a signal x of length N to a measurement \nvector y of length M < N. If this process is linear, then it can be modeled by an M N \nmeasurement matrix M. The idea is to store this measurement matrix in the in-memory \ncomputing unit, with memristive devices organized in a cross-bar configuration (see Figure \n4(a)). In this manner the compression operation can be performed in O(1) time complexity.",
+    "token_count": 455,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page7_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p7_0"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p8_5",
+    "paper_id": "2004.14942v1",
+    "page": 8,
+    "text": "Figure 5. Deep learning based on in-memory computing. The various layers of a neural \nnetwork are mapped to a computational memory unit where memristive devices are organized \nin a crossbar configuration. The synaptic weights are stored in the conductance state of the \nmemristive devices. A global communication network is used to send data from one array to \nanother. Adapted and reproduced with permission [17], Copyright 2020, Nature Research. \n \n \nDeep neural networks (DNNs), loosely inspired by biological neural networks, consist of \nparallel processing units called neurons interconnected by plastic synapses. By tuning the \nweights of these interconnections using millions of labelled examples, these networks are able \nto perform certain supervised learning tasks remarkably well. These networks are typically \ntrained via a supervised learning algorithm based on gradient descent. During the training \nphase, the input data is forward propagated through the neuron layers with the synaptic \nnetworks performing multiply-accumulate operations. The final layer responses are compared \nwith input data labels and the errors are back-propagated. Both steps involve sequences of \nmatrix-vector multiplications. Subsequently, the synaptic weights are updated to reduce the \nerror. This optimization approach can take multiple days or weeks to train state-of-the-art \nnetworks on conventional computers. Hence, there is a significant effort towards the design of \ncustom ASICs based on reduced precision arithmetic and highly optimized dataflow [13, 38]. \nHowever, the need to shuttle millions of synaptic weight values between the memory and \nprocessing unit remains a key performance bottleneck and hence in-memory computing is",
+    "token_count": 318,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page8_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p8_0"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p9_6",
+    "paper_id": "2004.14942v1",
+    "page": 9,
+    "text": "Figure 6. Deep learning inference.  Experimental results on ResNet-32 using the CIFAR-10 \ndataset. The classification accuracies obtained via the direct mapping and custom training \napproaches are compared to the floating-point baseline. Adapted and reproduced with \npermission [40], Copyright 2019, IEEE. \n \n \nDeep learning inference refers to just the forward propagation in a DNN once the weights \nhave been learned. Both binary and analogue storage capability of memristive devices can be \nexploited for the MVM operations associated with the inference operation. The key \nchallenges are the inaccuracies associated with programming the devices to a specified \nsynaptic weight as well as drift, noise etc. associated with the conductance values[41]. Due to \nthese reasons, the synaptic weights that are obtained by training in high precision arithmetic \n(e.g. 32-bit floating point) cannot be mapped directly to computational memory. However, it \ncan be shown that by customizing the training procedure to make it aware of these device-\nlevel nonidealities, it is possible to obtain synaptic weights that are suitable for being mapped \nto an in-memory computing unit [42,40]. A more recent approach is to use the committee \nmachines of multiple smaller neural networks. The approach shows the promise of increasing \ninference accuracy without increasing the number of devices by using a committee of smaller \nneural networks [43]. Figure 6 shows mixed hardware/software experimental results using a \nprototype multi-level PCM chip. The synaptic weights are mapped to PCM devices organized \nin a 2-PCM differential configuration (723,444 PCM devices in total). It can be seen that the \ncustom training scheme approaches the floating-point base-line, whereas the direct mapping \napproach fails to deliver sufficient accuracy. The slight temporal decline in accuracy is \nattributed to the conductance drift exhibited by PCM devices [44]. However, in spite of the \ndrift, a classification accuracy of close to 90% is maintained over a significant duration of \ntime.",
+    "token_count": 395,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page9_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p9_0"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p10_7",
+    "paper_id": "2004.14942v1",
+    "page": 10,
+    "text": "Figure 7. Deep learning training. a) Schematic illustration of the mixed-precision \narchitecture for training DNNs. b) The synaptic weight distributions and classification \naccuracies are compared between the experiments and floating point baseline[45]. \n \nIn-memory computing can also be used in the context of supervised training of DNNs with \nbackpropagation. When performing training of a DNN encoded in crossbar arrays, forward \npropagation is performed in the same way as inference described above. Next, backward \npropagation is performed by inputting the error gradient from the subsequent layer onto the \ncolumns of the current layer and deciphering the result from the rows. Subsequently the error \ngradient is computed. Finally, the weight update is performed based on the outer product of \nactivations and error gradients of each layer. This weight update relies on the accumulative \nbehaviour of memristive devices. Recent deep learning research shows that when training \nDNNs, it is possible to perform the forward and backward propagations rather imprecisely \nwhile the gradients need to be accumulated in high precision [46]. This observation makes the \nDL training problem amenable to the mixed-precision in-memory computing approach that \nwas recently proposed [47]. The in-memory compute unit is used to store the synaptic weights \nand to perform the forward and backward passes, while the weight changes are accumulated \nin high precision (Figure 7(a)) [48, 49]. When the accumulated weight exceeds a certain \nthreshold, pulses are applied to the corresponding memory devices to alter the synaptic \nweights. This approach was tested using the handwritten digit classification problem based on \nthe MNIST data set. A two-layered neural network was employed with 2-PCM devices in \ndifferential configuration (approx. 400,000 devices) representing the synaptic weights. \nResulting test accuracy after 20 epochs of training was approx. 98% (Figure 7(b)). After \ntraining, inference on this network was performed for over a year with marginal reduction in \nthe test accuracy. The crossbar topology also facilitates the estimation of the gradient and the \nin-place update of the resulting synaptic weight all in O(1) time complexity [50, 39]. By \nobviating the need to perform gradient accumulation externally, this approach could yield \nbetter performance than the mixed-precision approach. However, significant improvements \nto the memristive technology, in particular the accumulative behavior, is needed to \napply this to a wide range of DNNs [51, 52]. \n \nCompared to the charge-based memory devices that are also used for in-memory computing \n[53, 54, 55], a key advantage of memristive devices is the potential to be scaled to dimensions of \na few nanometers [56, 57, 58, 59,60]. Most of the memristive devices are also suitable for back end \nof line integration, thus enabling their integration with a wide range of front-end CMOS \ntechnologies. Another key advantage is the non-volatility of these devices that would obviate \nthe need for computing systems to be constantly connected to a power supply. However, there \nare also challenges that need to be overcome. The significant intra-device and intra-device \nvariability associated with the SET and RESET states is a key challenge for applications \nwhere memristive devices are used for logical operations. For applications that rely on",
+    "token_count": 657,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page10_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p10_0"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p12_8",
+    "paper_id": "2004.14942v1",
+    "page": 12,
+    "text": "Figure 8. A cross-bar array based representation of an SNN. Each synaptic weight is \nrepresented by the differential conductance of two nanoscale devices in the crossbar.  \n \nMemristive devices can be integrated at the junctions of crossbar arrays to represent the \nweights of synapses, and CMOS circuits at the periphery can be designed to implement the \nneuronal integration and learning logic. As mentioned above, this architecture enables the \ncomputation of spike propagation operation in an efficient manner based on Kirchhoff\u2019s law \nas:",
+    "token_count": 105,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page12_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p12_0"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p15_9",
+    "paper_id": "2004.14942v1",
+    "page": 15,
+    "text": "Figure 9. a) Unsupervised learning demonstration using multi-memristive PCM architecture. \nThe network consists of an integrate and fire neuron receiving inputs from 1000 multi-PCM \nsynapses, with each synapse being excited by Poisson generated binary spike streams. 10% of \nthe synapses receive correlated inputs, while the rest receive uncorrelated inputs. The weights \nevolve based on the simplified STDP rule shown. b) With N=7 PCM device per synapse, the \ncorrelated and uncorrelated synaptic weights evolve to well-separated values, while with \nN=1, the separation is corrupted due to programming noise. Adapted with permission [86], \nCopyright 2018, Nature Research. \n \n4.3. Memristive SNNs for supervised learning. Compared to the previous two approaches, \nimplementing supervised learning in SNNs is a more challenging tasks, as the algorithm and \nthe network must generate spikes at precise time instants based on the input excitation. As \nopposed to the backpropagation algorithm that is highly successful in training ANNs, \nsupervised learning algorithms for SNNs are not well developed yet, due to the inherent \ndifficulty in applying gradient descent methods for spiking neuron models with infinite \ndiscontinuities at the instants of spikes. Nevertheless, there have been several demonstrations \nof supervised learning algorithms for SNNs based on approximate forms of gradient descent \nfor simple fully-connected networks [89,90,91].",
+    "token_count": 265,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page15_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p15_0"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p15_10",
+    "paper_id": "2004.14942v1",
+    "page": 15,
+    "text": "Figure 10. a) SNN supervised learning experiment. A two-layer network is tasked with \ngenerating 1000ms long spike streams from the 168 neurons at the output corresponding to \nthe images of the spoken characters. The inputs to the network are 132 spike streams \nrepresenting the characters subsampled from the output of a Silicon cochlea chip. The \nweights are modified based on the NormAD learning rule. b) Using multi-PCM synapses, the \naccuracy of spike placement at the output is about 80%, compared to the FP64 accuracy of \nclose to 98%. [92]",
+    "token_count": 115,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page15_img1.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p15_1"
+  },
+  {
+    "chunk_id": "2004.14942v1_figcap_p20_11",
+    "paper_id": "2004.14942v1",
+    "page": 20,
+    "text": "Figure 11. Test error and number of spikes as a function of the time expansion parameter \ndefining source encoding from natural signals to spikes. Reproduced with permission [111], \nCopyright 2019, IEEE. \n \nIn order to first illustrate the potential of probabilistic SNNs trained to process time-encoded \ninformation, in Figure 11, we consider an online sequence prediction problem in which \nsamples of a discrete-time source are converted into spiking signals with \u2206\ud835\udc47 time instants for \neach sample of the input source. We consider two types of encoding, one based on standard \nquantization and rate encoding, and one based on the time encoding via Gaussian receptive \nfields. The figures, fully detailed in [111], demonstrate that time encoding can vastly \noutperform rate encoding both in terms of accuracy and in terms of number of spikes, which \nis a proxy for energy consumption. \n \nSecond, we consider a standard reinforcement learning task, in which a probabilistic SNN is \nused as a stochastic policy. Figure 12 compares the performance as a function of the \nresolution of the input grid representation for a policy directly trained with a first-to-spike \ndecoder and one that is instead converted using state-of-the-art methods from a pre-trained \nANN. The results clearly validate the intuition that directly training the stochastic policy as an \nSNN is more efficient than using ANN-to-SNN conversion.",
+    "token_count": 282,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.14942v1_page20_img0.png",
+    "linked_image_chunk_id": "2004.14942v1_img_p20_0"
+  }
+]

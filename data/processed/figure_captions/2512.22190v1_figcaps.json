@@ -1,0 +1,62 @@
+[
+  {
+    "chunk_id": "2512.22190v1_figcap_p4_2",
+    "paper_id": "2512.22190v1",
+    "page": 4,
+    "text": "Fig. 2.\nSchematics of the CNN architecture. The numbers\na \u00d7 b \u00d7 c inside the Conv2D boxes indicate the kernel size and\nthe number of filters [11].",
+    "token_count": 36,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.22190v1_page4_img0.png",
+    "linked_image_chunk_id": "2512.22190v1_img_p4_0"
+  },
+  {
+    "chunk_id": "2512.22190v1_figcap_p5_3",
+    "paper_id": "2512.22190v1",
+    "page": 5,
+    "text": "Fig. 3. (a) ELIN test environment (b) control scheme with acoustic sources; (c) segmented audio signal [11].",
+    "token_count": 22,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.22190v1_page5_img0.png",
+    "linked_image_chunk_id": "2512.22190v1_img_p5_0"
+  },
+  {
+    "chunk_id": "2512.22190v1_figcap_p5_4",
+    "paper_id": "2512.22190v1",
+    "page": 5,
+    "text": "Fig. 4. Agent\u2013environment interaction in reinforcement learn-\ning. The agent learns an optimal policy through repeated\ninteraction with the environment.",
+    "token_count": 26,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2512.22190v1_figcap_p5_5",
+    "paper_id": "2512.22190v1",
+    "page": 5,
+    "text": "Fig. 5. Transformer simulation environment. Inputs: remanent\nfluxes and closing angle. Output: peak inrush current [10].",
+    "token_count": 20,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2512.22190v1_figcap_p6_6",
+    "paper_id": "2512.22190v1",
+    "page": 6,
+    "text": "Fig. 6. Evaluation stage: trained policy maps state to closing\nangle. Simulation outputs inrush current [10].",
+    "token_count": 20,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.22190v1_page6_img0.png",
+    "linked_image_chunk_id": "2512.22190v1_img_p6_0"
+  },
+  {
+    "chunk_id": "2512.22190v1_figcap_p6_7",
+    "paper_id": "2512.22190v1",
+    "page": 6,
+    "text": "Fig. 7.\nDistribution of peak inrush currents for different\nRL algorithms. PPO yields the lowest mean and variance,\nachieving safer energization behavior [10].",
+    "token_count": 29,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.22190v1_page6_img1.png",
+    "linked_image_chunk_id": "2512.22190v1_img_p6_1"
+  }
+]

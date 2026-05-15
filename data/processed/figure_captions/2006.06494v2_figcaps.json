@@ -1,0 +1,142 @@
+[
+  {
+    "chunk_id": "2006.06494v2_figcap_p5_1",
+    "paper_id": "2006.06494v2",
+    "page": 5,
+    "text": "Figure 1: Block diagram of a CNN network with anti-transfer learning applied to a clas-\nsi\ufb01cation task. We use spectrograms of audio signals as the input, but anti-transfer is not\nspeci\ufb01c to the audio domain or spectrogram representations.",
+    "token_count": 49,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.06494v2_page5_img0.png",
+    "linked_image_chunk_id": "2006.06494v2_img_p5_0"
+  },
+  {
+    "chunk_id": "2006.06494v2_tabcap_p6_1",
+    "paper_id": "2006.06494v2",
+    "page": 6,
+    "text": "Table 1: The VGG16 architecture. In this example con\ufb01guration the network has an input\ndimension of 244x244x1 and 1000 output classes.",
+    "token_count": 27,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2006.06494v2_figcap_p8_2",
+    "paper_id": "2006.06494v2",
+    "page": 8,
+    "text": "Figure 2: Block diagram of our training strategies. The color coding re\ufb02ects 3 consecutive\ntemporal stages. Stage 1: pre-training of the orthogonal models (yellow and, only for dual AT,\norange). Stage 2: only for dual AT, training of the intermediate model applying AT (green).\nStage 3: training of the \ufb01nal models (blue) applying di\ufb00erent transfer learning strategies: no\ntransfer (baseline), weigh-initialization of the convolution layers, anti-transfer and dual anti-\ntransfer. Di\ufb00erent information \ufb02ows are represented with di\ufb00erently colored arrows: the data\n\ufb02ow is shown in black, the weight-initialization \ufb02ow in red and the AT loss \ufb02ow in magenta.",
+    "token_count": 127,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.06494v2_page8_img0.png",
+    "linked_image_chunk_id": "2006.06494v2_img_p8_0"
+  },
+  {
+    "chunk_id": "2006.06494v2_tabcap_p11_2",
+    "paper_id": "2006.06494v2",
+    "page": 11,
+    "text": "Table 2: Results of the pre-training in terms of classi\ufb01cation accuracy. Classes is the number\nof di\ufb00erent class labels. Hours describes the amount of recorded material in the subset that\nwe used. The Train and Test columns contain the accuracy on the train and test sets.",
+    "token_count": 59,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2006.06494v2_tabcap_p12_3",
+    "paper_id": "2006.06494v2",
+    "page": 12,
+    "text": "Table 3: Accuracy results for the word recognition (WR) target task pm the Google Speech\nCommands (GSC) dataset with 3 levels of background noise added: None, Low and High. We\npre-train on noise type recognition (Nse) with MS-SNDS dataset (MSS) and speech emotion\nrecognition (Emo) with IEMOCAP dataset (IEC). We compare between no transfer learning\n(None), regular transfer learning by weight initialization (WI), anti-transfer (AT) and dual\nanti-transfer (Dual AT, using two pre-training tasks). The order of the pre-training tasks is\nshown in the second column. The best results per column are highlighted in bold font.",
+    "token_count": 124,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2006.06494v2_tabcap_p13_4",
+    "paper_id": "2006.06494v2",
+    "page": 13,
+    "text": "Table 4: Accuracy results for the speech emotion recognition (SER) target task on the\nIEMOCAP dataset. Comparison between no transfer learning (None), weight initialization\n(WI) and anti-transfer (AT) with pre-training on di\ufb00erent datasets. In particular, we com-\npared anti-transfer with pre-training on the same dataset (IEMOCAP) but on an orthogonal\ntask (speaker recognition) and on a bigger dataset (Librispeech) on a di\ufb00erent orthogonal\ntask (word regognition). We test 2 di\ufb00erent train/validation/test split: random (Rand) and\nspeaker-wise (Speaker). The best results per column are highlighted in bold font.",
+    "token_count": 113,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2006.06494v2_tabcap_p13_5",
+    "paper_id": "2006.06494v2",
+    "page": 13,
+    "text": "Table 5: Accuracy results for sound goodness estimation (SGE). For the target task we\nuse the Good-Sounds dataset. We compare no transfer learning (None), weight initialization\n(WI) and anti-transfer (AT). In particular, we compare anti-transfer with pre-training on\nthe same dataset (Good-Sounds) and on a bigger dataset (Nsynth).\nWe test 2 di\ufb00erent\ntrain/validation/test splits: random (Rand) and instrument-wise (Instr).\nThe best results\nper column are highlighted in bold font.",
+    "token_count": 89,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2006.06494v2_figcap_p14_3",
+    "paper_id": "2006.06494v2",
+    "page": 14,
+    "text": "Figure 3: Average improvement by applying anti-transfer learning on di\ufb00erent applications\nand di\ufb00erent settings compared to the baseline (no transfer learning). The overall and the task-\nspeci\ufb01c measures (word recognition, speech emotion recognition, sound goodness estimation,\nin green) show the average over the best improvements on each task/split or task/noise level\ncon\ufb01guration. The other measures show the average improvement over all experiments of a\nmodality. The pre-training on bigger/same dataset modality (orange lines) is computed for\nGood-Sounds per-trained on NSynth and itself and for IEMOCAP pre-trained on Librispeech\nand itself.\nThe single/dual AT modality (blue lines) is computed for the Google Speech\nCommands dataset pre-trained on MS-SNSD and IEMOCAP.",
+    "token_count": 141,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.06494v2_page14_img0.png",
+    "linked_image_chunk_id": "2006.06494v2_img_p14_0"
+  },
+  {
+    "chunk_id": "2006.06494v2_figcap_p15_4",
+    "paper_id": "2006.06494v2",
+    "page": 15,
+    "text": "Figure 4: Comparison of regular AT (encouraging feature dissimilarity with the orthogonal\ntask, green columns), inverse-beta AT (encouraging feature similarity, orange columns) and\nweight initialization with frozen convolution layers (until the same layer where we apply\nAT, blue columns) on all target tasks: word recognition, speech emotion recognition and\nsound goodness sstimation. The improvement in the test accuracy is shown, comparing to the\nbaseline results (no AT nor WI applied, black segmented line: 95.3% for word recognition,\n63.7% for speech emotion recognition, 83.8% for sound goodness estimation).",
+    "token_count": 113,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.06494v2_page15_img0.png",
+    "linked_image_chunk_id": "2006.06494v2_img_p15_0"
+  },
+  {
+    "chunk_id": "2006.06494v2_figcap_p16_5",
+    "paper_id": "2006.06494v2",
+    "page": 16,
+    "text": "Figure 5: Grad-CAM convolutional feature activations of di\ufb00erent models for the same\ninput data-point from the test set of the GSC with low noise added (word recognition target\ntask). The activations have been computed in the last (13th) convolution layer, where we\napplied anti-transfer for this experiment. In all plots, the magnitude spectra are shown in\nblack. The top row shows: the activation of the model trained for the \ufb01rst orthogonal task\n(noise type recognition, left), the activation of the model trained for the second orthogonal\ntask (emotion recognition, right). The bottom row shows: the activation of the baseline model\n(no transfer or anti-transfer, left), the activation of the dual anti-transfer model (pre-trained\non noise type and emotion recognition, right)",
+    "token_count": 156,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.06494v2_page16_img0.png",
+    "linked_image_chunk_id": "2006.06494v2_img_p16_0"
+  },
+  {
+    "chunk_id": "2006.06494v2_figcap_p17_6",
+    "paper_id": "2006.06494v2",
+    "page": 17,
+    "text": "Figure 6: Mean per-layer improvement on speech emotion recognition (IEMOCAP random\nsplit) with pre-training on word recognition (Librispeech). The improvement refers to the\nbaseline with no weight initialization.",
+    "token_count": 36,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.06494v2_page17_img0.png",
+    "linked_image_chunk_id": "2006.06494v2_img_p17_0"
+  },
+  {
+    "chunk_id": "2006.06494v2_figcap_p18_7",
+    "paper_id": "2006.06494v2",
+    "page": 18,
+    "text": "Figure 7: Evolution of the train and validation cross-entropy loss and train and validation\nanti-transfer loss during the training.\nThis example refers to training on speech emotion\nrecognition as target task (IEMOCAP random-split) and pre-training on word recognition\n(Librispeech) and anti-transfer applied to the 5th convolution layer.",
+    "token_count": 61,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.06494v2_page18_img0.png",
+    "linked_image_chunk_id": "2006.06494v2_img_p18_0"
+  },
+  {
+    "chunk_id": "2006.06494v2_tabcap_p19_6",
+    "paper_id": "2006.06494v2",
+    "page": 19,
+    "text": "Table 6: Accuracy results for di\ufb00erent channel aggregation methods and di\ufb00erent similar-\nity functions. All results are computed for speech emotion recognition as target task (IEMO-\nCAP random-split) with pre-training on word recognition (Librispeech) and anti-transfer on\nthe 5th convolution layer. The best training, validation and test accuracy results overall are\nhighlighted in bold font.",
+    "token_count": 71,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2006.06494v2_figcap_p20_8",
+    "paper_id": "2006.06494v2",
+    "page": 20,
+    "text": "Figure 8: Variation of the test accuracy for di\ufb00erent \u03b2 parameters (weight of the AT\nloss) using Gram aggregation with the squared cosine similarity (solid line) and the sigmoid\nMSE (dash-dotted line). This example refers to training on speech emotion recognition as\ntarget task (IEMOCAP random-split), with pre-training on word recognition (Librispeech)\nand anti-transfer applied to the 5th convolution layer (the one yielding the best result).",
+    "token_count": 85,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.06494v2_page20_img0.png",
+    "linked_image_chunk_id": "2006.06494v2_img_p20_0"
+  }
+]

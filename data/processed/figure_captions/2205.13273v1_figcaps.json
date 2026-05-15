@@ -1,0 +1,12 @@
+[
+  {
+    "chunk_id": "2205.13273v1_figcap_p5_1",
+    "paper_id": "2205.13273v1",
+    "page": 5,
+    "text": "Fig. 1. Examples of candidate cells for the classi\ufb01cation task. Images from\nthe ALL-IDB dataset [35].",
+    "token_count": 20,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2205.13273v1_page5_img0.png",
+    "linked_image_chunk_id": "2205.13273v1_img_p5_0"
+  }
+]

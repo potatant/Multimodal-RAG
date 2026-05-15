@@ -1,0 +1,32 @@
+[
+  {
+    "chunk_id": "1901.06610v2_figcap_p2_1",
+    "paper_id": "1901.06610v2",
+    "page": 2,
+    "text": "Fig. 1: Our HAHNN Architecture include an CNN layer after the embedding\nlayer. In addition, we have created a variant which includes a temporal convo-\nlutional layer [2] after the embedding layer.",
+    "token_count": 41,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1901.06610v2_page2_img0.png",
+    "linked_image_chunk_id": "1901.06610v2_img_p2_0"
+  },
+  {
+    "chunk_id": "1901.06610v2_tabcap_p4_1",
+    "paper_id": "1901.06610v2",
+    "page": 4,
+    "text": "Table 1: Results in classi\ufb01cation accuracies.",
+    "token_count": 7,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1901.06610v2_figcap_p5_2",
+    "paper_id": "1901.06610v2",
+    "page": 5,
+    "text": "Fig. 2: Visualization of attention weights computed by the proposed model",
+    "token_count": 14,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1901.06610v2_page5_img1.png",
+    "linked_image_chunk_id": "1901.06610v2_img_p5_1"
+  }
+]

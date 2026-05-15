@@ -1,0 +1,26 @@
+[
+  {
+    "chunk_id": "2512.22190v1_table_p2_t0",
+    "paper_id": "2512.22190v1",
+    "page": 2,
+    "text": "[TABLE from page 3]\n| Source | Format | Patterns |\n| --- | --- | --- |\n| DGA\nLoad,temperature\nOLTCacoustics,vibration\nIR/thermalimaging | Low-dimensionalvectors\n1Dtimeseries\nWaveforms(20kHz\u20131MHz)\n2Dimages | Gasratios\nTrends,seasonaleffects\nTime-frequencybursts\nSpatialhot-spots |",
+    "token_count": 39,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.22190v1_table_p5_t0",
+    "paper_id": "2512.22190v1",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| s\nt+1 | Environment |\n| --- | --- |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.22190v1_table_p6_t0",
+    "paper_id": "2512.22190v1",
+    "page": 6,
+    "text": "[TABLE from page 7]\n|  |  |  |  |\n| --- | --- | --- | --- |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |",
+    "token_count": 63,
+    "type": "table"
+  }
+]

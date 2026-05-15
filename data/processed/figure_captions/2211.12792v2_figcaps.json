@@ -1,0 +1,122 @@
+[
+  {
+    "chunk_id": "2211.12792v2_figcap_p0_1",
+    "paper_id": "2211.12792v2",
+    "page": 0,
+    "text": "Figure 1: An illustration of the heterogeneous graph and related concepts.",
+    "token_count": 14,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2211.12792v2_figcap_p2_2",
+    "paper_id": "2211.12792v2",
+    "page": 2,
+    "text": "Figure 2: An illustration of the terminologies defined in Section 3.",
+    "token_count": 14,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2211.12792v2_page2_img2.png",
+    "linked_image_chunk_id": "2211.12792v2_img_p2_2"
+  },
+  {
+    "chunk_id": "2211.12792v2_tabcap_p2_1",
+    "paper_id": "2211.12792v2",
+    "page": 2,
+    "text": "Table 1: Notations used in this paper.",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2211.12792v2_tabcap_p3_2",
+    "paper_id": "2211.12792v2",
+    "page": 3,
+    "text": "Table 2: A summary of metapath-based HGNNs following our framework.",
+    "token_count": 13,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2211.12792v2_figcap_p3_3",
+    "paper_id": "2211.12792v2",
+    "page": 3,
+    "text": "Figure 3: HGNN aggregation for the blue target node using Blue-Red-Green\nmetapath. Numbers indicate how many times the nodes are aggregated. (a) A\nsample heterogeneous graph. (b) HAN & GTN: metapath-guided neighbors.\n(c) MAGNN: metapath instances. (d) MECCH (ours): metapath context.",
+    "token_count": 53,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2211.12792v2_page3_img0.png",
+    "linked_image_chunk_id": "2211.12792v2_img_p3_0"
+  },
+  {
+    "chunk_id": "2211.12792v2_tabcap_p6_3",
+    "paper_id": "2211.12792v2",
+    "page": 6,
+    "text": "Table 3: Statistics of datasets.",
+    "token_count": 6,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2211.12792v2_tabcap_p7_4",
+    "paper_id": "2211.12792v2",
+    "page": 7,
+    "text": "Table 4: Experiment results (%) of the node classification task on the IMDB, ACM, and DBLP datasets. \u2191(\u2193) indicates the higher (lower), the better. For each\ncolumn, the best result is in bold font, and the second-best result is underlined.",
+    "token_count": 52,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2211.12792v2_tabcap_p7_5",
+    "paper_id": "2211.12792v2",
+    "page": 7,
+    "text": "Table 5: Experiment results (%) of the link prediction task on the LastFM and\nPubMed datasets.",
+    "token_count": 20,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2211.12792v2_tabcap_p7_6",
+    "paper_id": "2211.12792v2",
+    "page": 7,
+    "text": "Table 6: Efficiency comparisons of metapath-based HGNNs on ACM and\nDBLP. TPE: time per epoch (s); #E: number of epochs; RAM: CPU memory\nusage (GiB); VRAM: GPU memory usage (GiB).",
+    "token_count": 39,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2211.12792v2_tabcap_p8_7",
+    "paper_id": "2211.12792v2",
+    "page": 8,
+    "text": "Table 7: Ablation study for node classification (IMDB, ACM, and DBLP) and link prediction (LastFM and PubMed).",
+    "token_count": 22,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2211.12792v2_figcap_p9_6",
+    "paper_id": "2211.12792v2",
+    "page": 9,
+    "text": "Figure 6: Embedding visualization on DBLP. Each point is an author where color indicates the class label.",
+    "token_count": 22,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2211.12792v2_page9_img4.png",
+    "linked_image_chunk_id": "2211.12792v2_img_p9_4"
+  },
+  {
+    "chunk_id": "2211.12792v2_figcap_p9_7",
+    "paper_id": "2211.12792v2",
+    "page": 9,
+    "text": "Figure 7: Embedding visualization on LastFM. Blue and green points are users and artists, respectively.",
+    "token_count": 19,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2211.12792v2_page9_img4.png",
+    "linked_image_chunk_id": "2211.12792v2_img_p9_4"
+  }
+]

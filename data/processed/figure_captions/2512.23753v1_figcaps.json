@@ -1,0 +1,202 @@
+[
+  {
+    "chunk_id": "2512.23753v1_figcap_p0_1",
+    "paper_id": "2512.23753v1",
+    "page": 0,
+    "text": "Fig. 1: Cifar-100 Result",
+    "token_count": 5,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page0_img0.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p0_0"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p1_2",
+    "paper_id": "2512.23753v1",
+    "page": 1,
+    "text": "Fig. 2: Intuitive visualization of a zero-evidence region for\nevidential models in the evidence space for binary classifica-\ntion. Samples mapped into such regions have extremely small\ngradients, leading to limited model update during training.\nGRED encourages larger gradients for \u2018zero-evidence\u2019\nsamples, enabling consistent learning across samples.",
+    "token_count": 61,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page1_img0.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p1_0"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p2_3",
+    "paper_id": "2512.23753v1",
+    "page": 2,
+    "text": "Fig. 3: Graphical model for Evidential Models",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page2_img0.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p2_0"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p6_4",
+    "paper_id": "2512.23753v1",
+    "page": 6,
+    "text": "Fig. 4: Output Evidence and Gradient plot of different eviden-\ntial activations for different Logit values",
+    "token_count": 20,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page6_img0.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p6_0"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p7_5",
+    "paper_id": "2512.23753v1",
+    "page": 7,
+    "text": "Fig. 5: Toy dataset with 4 data points",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page7_img0.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p7_0"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p7_6",
+    "paper_id": "2512.23753v1",
+    "page": 7,
+    "text": "Fig. 6: Training of standard and evidential models",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p8_7",
+    "paper_id": "2512.23753v1",
+    "page": 8,
+    "text": "Fig. 7: Zero evidence trend during model training",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page8_img1.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p8_1"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p8_8",
+    "paper_id": "2512.23753v1",
+    "page": 8,
+    "text": "Fig. 8: Impact of different incorrect evidence regularization\nstrengths to the test set accuracy on CIFAR-100",
+    "token_count": 20,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page8_img0.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p8_0"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p8_9",
+    "paper_id": "2512.23753v1",
+    "page": 8,
+    "text": "Fig. 9: Learning trends in CIFAR-100 for standard and evi-\ndential models with different evidential losses",
+    "token_count": 20,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page8_img1.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p8_1"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p9_10",
+    "paper_id": "2512.23753v1",
+    "page": 9,
+    "text": "Fig. 10: Adversarial attack trends for different incorrect evi-\ndence regularization strengths",
+    "token_count": 15,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page9_img0.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p9_0"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p9_11",
+    "paper_id": "2512.23753v1",
+    "page": 9,
+    "text": "Fig. 11: (a) Without Incorrect Evidence Regularization (b)\nWith Incorrect Evidence Regularization of \u03bb1=0.01",
+    "token_count": 18,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page9_img1.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p9_1"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p9_12",
+    "paper_id": "2512.23753v1",
+    "page": 9,
+    "text": "Fig. 12: Results for different regularization strengths for model\ntrained with evidential log loss in Eq. 30 on CIFAR-100",
+    "token_count": 24,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p10_13",
+    "paper_id": "2512.23753v1",
+    "page": 10,
+    "text": "Fig. 13: Test accuracy with correct evidence regularization",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page10_img4.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p10_4"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p10_14",
+    "paper_id": "2512.23753v1",
+    "page": 10,
+    "text": "Fig. 14: Impact of correct evidence regularization to test\naccuracy for different evidential models",
+    "token_count": 18,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page10_img7.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p10_7"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p10_15",
+    "paper_id": "2512.23753v1",
+    "page": 10,
+    "text": "Fig. 15: Impact of proposed regularization Lcor to Adversarial\nTraining of evidential models",
+    "token_count": 16,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page10_img6.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p10_6"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p11_16",
+    "paper_id": "2512.23753v1",
+    "page": 11,
+    "text": "Fig. 16: Impact of evidential losses on test set accuracy",
+    "token_count": 13,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page11_img0.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p11_0"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p11_17",
+    "paper_id": "2512.23753v1",
+    "page": 11,
+    "text": "Fig. 17: Accuracy-Vacuity curve",
+    "token_count": 5,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page11_img2.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p11_2"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p11_18",
+    "paper_id": "2512.23753v1",
+    "page": 11,
+    "text": "Fig. 18: Calibration analysis with log loss. (a) ECE trends\n(b)-(d) Reliability diagrams comparing GRED with EDL for\ndifferent KL regularization values",
+    "token_count": 28,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page11_img2.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p11_2"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p13_19",
+    "paper_id": "2512.23753v1",
+    "page": 13,
+    "text": "Fig. 19: Few-Shot CIFAR-100 Accuracy-Vacuity curves",
+    "token_count": 7,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page13_img0.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p13_0"
+  },
+  {
+    "chunk_id": "2512.23753v1_figcap_p13_20",
+    "paper_id": "2512.23753v1",
+    "page": 13,
+    "text": "Fig. 20: AUROC-OOD detection trends. GRED consistently\nimproves OOD separability across KL strengths.",
+    "token_count": 16,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.23753v1_page13_img2.png",
+    "linked_image_chunk_id": "2512.23753v1_img_p13_2"
+  }
+]

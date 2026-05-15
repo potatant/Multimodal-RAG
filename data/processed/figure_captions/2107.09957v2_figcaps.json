@@ -1,0 +1,52 @@
+[
+  {
+    "chunk_id": "2107.09957v2_figcap_p4_1",
+    "paper_id": "2107.09957v2",
+    "page": 4,
+    "text": "Fig. 1: Training set accuracies for ResNet-32 ((a) & (b)) & Inception-Lite ((c) &\n(d)) trained on CIFAR-10 with CCE and MSE losses for for \u03b7 \u2208{0., 0.2, 0.4, 0.6}",
+    "token_count": 39,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2107.09957v2_page4_img0.png",
+    "linked_image_chunk_id": "2107.09957v2_img_p4_0"
+  },
+  {
+    "chunk_id": "2107.09957v2_figcap_p5_2",
+    "paper_id": "2107.09957v2",
+    "page": 5,
+    "text": "Fig. 2: Training set accuracies for ResNet-18 trained on MNIST with CCE and\nMSE losses for di\ufb00erent levels of label noise",
+    "token_count": 27,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2107.09957v2_page5_img0.png",
+    "linked_image_chunk_id": "2107.09957v2_img_p5_0"
+  },
+  {
+    "chunk_id": "2107.09957v2_figcap_p5_3",
+    "paper_id": "2107.09957v2",
+    "page": 5,
+    "text": "Fig. 3: Training set accuracies for networks trained on CIFAR-10 ((a) & (c)) &\nMNIST ((b)) with RLL for \u03b7 \u2208{0., 0.2, 0.4, 0.6}",
+    "token_count": 31,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2107.09957v2_page5_img2.png",
+    "linked_image_chunk_id": "2107.09957v2_img_p5_2"
+  },
+  {
+    "chunk_id": "2107.09957v2_figcap_p7_4",
+    "paper_id": "2107.09957v2",
+    "page": 7,
+    "text": "Fig. 4: J1 and J2 accuracies for Inception-Lite ((a) & (b)) & ResNet-18 ((c) &\n(d)) trained on CIFAR-10 and MNIST resp. for \u03b7 \u2208{0., 0.2, 0.4, 0.6} (Solid lines\nshow J1 accuracy; dashed lines show J2 accuracy)",
+    "token_count": 49,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2107.09957v2_page7_img0.png",
+    "linked_image_chunk_id": "2107.09957v2_img_p7_0"
+  },
+  {
+    "chunk_id": "2107.09957v2_figcap_p7_5",
+    "paper_id": "2107.09957v2",
+    "page": 7,
+    "text": "Fig. 5: Train. accuracy and J1 & J2 accuracies for Inception-Lite ((a) & (c))\n& ResNet-18 ((b) & (d)) trained on CIFAR-10 and MNIST resp. for \u03b7 \u2208\n{0., 0.2, 0.4, 0.6} (Solid lines show J1 accuracy; dashed lines show J2 accuracy)",
+    "token_count": 54,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2107.09957v2_page7_img4.png",
+    "linked_image_chunk_id": "2107.09957v2_img_p7_4"
+  }
+]

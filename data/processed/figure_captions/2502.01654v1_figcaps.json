@@ -1,0 +1,62 @@
+[
+  {
+    "chunk_id": "2502.01654v1_figcap_p3_1",
+    "paper_id": "2502.01654v1",
+    "page": 3,
+    "text": "Figure 1. (a",
+    "token_count": 3,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2502.01654v1_page3_img1.png",
+    "linked_image_chunk_id": "2502.01654v1_img_p3_1"
+  },
+  {
+    "chunk_id": "2502.01654v1_figcap_p9_5",
+    "paper_id": "2502.01654v1",
+    "page": 9,
+    "text": "Figure 5. T",
+    "token_count": 3,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2502.01654v1_page9_img16.png",
+    "linked_image_chunk_id": "2502.01654v1_img_p9_16"
+  },
+  {
+    "chunk_id": "2502.01654v1_tabcap_p12_2",
+    "paper_id": "2502.01654v1",
+    "page": 12,
+    "text": "Table 2. Comparison of experimental results using training and validation data for randomly \ninitialized networks and pre-trained networks (PM2.5).",
+    "token_count": 24,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2502.01654v1_figcap_p16_13",
+    "paper_id": "2502.01654v1",
+    "page": 16,
+    "text": "Figure 13. \nfrom AQMS",
+    "token_count": 5,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2502.01654v1_figcap_p17_14",
+    "paper_id": "2502.01654v1",
+    "page": 17,
+    "text": "Figure 14. C",
+    "token_count": 3,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2502.01654v1_tabcap_p18_3",
+    "paper_id": "2502.01654v1",
+    "page": 18,
+    "text": "Table 3. Comparison of experimental results for PM2.5 using training and validation data for \nrandomly initialized networks and pre-trained LSTM in two ways: trainable and untrainble.",
+    "token_count": 33,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

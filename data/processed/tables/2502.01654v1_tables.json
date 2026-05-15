@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "2502.01654v1_table_p2_t0",
+    "paper_id": "2502.01654v1",
+    "page": 2,
+    "text": "[TABLE from page 3]\n| name of features | units |\n| --- | --- |\n| air quality monitoring station |  |\n| inhalable particles (PM10) | \u03bcg/m3 |\n| fine inhalable particles (PM2.5) | \u03bcg/m3 |\n| nitrogen monoxide (NO) | ppb |\n| Nitrogen dioxide (NO2) | ppb |\n| carbon monoxide (CO) | ppm |\n| automatic weather station |  |\n| wind speed | km/h |\n| wind run | km |\n| station atmospheric pressure | hPa |\n| air temperature | \ue78eC |\n| relative humidity | % |",
+    "token_count": 119,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2502.01654v1_table_p3_t0",
+    "paper_id": "2502.01654v1",
+    "page": 3,
+    "text": "[TABLE from page 4]\n| preccipitation | mmm |\n| --- | --- |\n| deww point | \ue78e\ue78eC |",
+    "token_count": 20,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2502.01654v1_table_p6_t0",
+    "paper_id": "2502.01654v1",
+    "page": 6,
+    "text": "[TABLE from page 7]\n|  |  |\n| --- | --- |",
+    "token_count": 10,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2502.01654v1_table_p8_t0",
+    "paper_id": "2502.01654v1",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| timestamp | x | y |  | timestamp | x | y | timestamp | x | y | timestamp | x | y |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 2003-01-01 | x\n1 | y\n1 |  | 2003-01-01 | x\n1 | y\n1 | 2003-01-01 | x\n1 | y\n1 | 2003-01-01 | x\n1 | y\n1 |  |\n| 2003-01-02 | x\n2 | y\n2 |  | 2003-01-02 | x\n2 | y\n2 | 2003-01-02 | x\n2 | y\n2 | 2003-01-02 | x\n2 | y\n2 |  |\n| 2003-01-03 | x\n3 | y\n3 |  | 2003-01-03 | x\n3 | y\n3 | 2003-01-03 | x\n3 | y\n3 | 2003-01-03 | x\n3 | y\n3 |  |\n| 2003-01-04 | x\n4 | y\n4 |  | 2003-01-04 | x\n4 | y\n4 | 2003-01-04 | x\n4 | y\n4 | 2003-01-04 | x\n4 | y\n4 |  |\n| 2003-01-05 | x\n5 | y\n5 |  | 2003-01-05 | x\n5 | y\n5 | 2003-01-05 | x\n5 | y\n5 | 2003-01-05 | x\n5 | y\n5 |  |\n| 2003-01-06 | x\n6 | y\n6 |  | 2003-01-06 | x\n6 | y\n6 | 2003-01-06 | x\n6 | y\n6 | 2003-01-06 | x\n6 | y\n6 |  |\n| 2003-01-07 | x\n7 | y\n7 |  | 2003-01-07 | x\n7 | y\n7 | 2003-01-07 | x\n7 | y\n7 | 2003-01-07 | x\n7 | y\n7 |  |\n| 2003-01-08 | x\n8 | y\n8 |  | 2003-01-08 | x\n8 | y\n8 | 2003-01-08 | x\n8 | y\n8 | 2003-01-08 | x\n8 | y\n8 |  |\n| 2003-01-09 | x\n9 | y\n9 |  | 2003-01-09 | x\n9 | y\n9 | 2003-01-09 | x\n9 | y\n9 | 2003-01-09 | x\n9 | y\n9 |  |\n| 2003-01-10 | x\n10 | y\n10 |  | 2003-01-10 | x\n10 | y\n10 | 2003-01-10 | x\n10 | y\n10 | 2003-01-10 | x\n10 | y\n10 |  |\n| ... | ... | ... |  | ... | ... | ... | ... | ... | ... | ... | ... | ... | \u2026 |\n| t\nn-2 | x\nn-2 | y\nn-2 |  | t\nn-2 | x\nn-2 | y\nn-2 | t\nn-2 | x\nn-2 | y\nn-2 | t\nn-2 | x\nn-2 | y\nn-2 |  |\n| t\nn-1 | x\nn-1 | y\nn-1 |  | t\nn-1 | x\nn-1 | y\nn-1 | t\nn-1 | x\nn-1 | y\nn-1 | t\nn-1 | x\nn-1 | y\nn-1 |  |\n| t\nn | x\nn | y\nn |  | t\nn | x\nn | y\nn | t\nn | x\nn | y\nn | t\nn | x\nn | y\nn |  |",
+    "token_count": 716,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2502.01654v1_table_p11_t0",
+    "paper_id": "2502.01654v1",
+    "page": 11,
+    "text": "[TABLE from page 12]\n| source domain | target domain | training data |  |  | validation data |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  | Best MSE | Best\nepoch | Initial MSE | Best MSE | Best\nepoch | Initial MSE |",
+    "token_count": 71,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2502.01654v1_table_p12_t0",
+    "paper_id": "2502.01654v1",
+    "page": 12,
+    "text": "[TABLE from page 13]\n| N/A | Roadside (Macau)\nPM2.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Roadside (Macau) PM10 |  |  | 0.005730863 |  |  | 242 |  |  | 0.025669344 |  |  | 0.003596468 |  |  | 92 |  | 0.049579145 |  |  |\n| High density residential area\n(Macau) PM10 |  | 0.005546452 |  |  | 261 |  |  | 0.024579911 |  |  | 0.003505309 |  |  | 117 |  |  | 0.043278625 |  |  |\n| Ambient (Taipa) PM10 |  |  | 0.005549194 |  |  | 245 |  |  | 0.025933107 |  |  | 0.003466034 |  |  | 95 |  |  | 0.043425080 |  |\n| N/A | High density residential\narea (Macau)\nPM2.5 | 0.006227937 |  |  | 303 |  |  | 0.055660227 |  |  | 0.002996397 |  |  | 153 |  |  | 0.028110390 |  |  |\n| Roadside (Macau) PM10 |  |  | 0.004939886 |  |  | 168 |  |  | 0.021892348 |  | 0.003607673 |  |  |  | 18 |  | 0.031786795 |  |  |\n| High density residential area\n(Macau) PM10 |  | 0.004480842 |  |  | 188 |  |  | 0.021647959 |  |  | 0.003216892 |  |  | 38 |  |  | 0.026681633 |  |  |\n| Ambient (Taipa) PM10 |  |  | 0.004656768 |  |  | 171 |  |  | 0.021687523 |  | 0.003423001 |  |  |  | 21 |  |  | 0.027333746 |  |\n| N/A | Ambient (Taipa)\nPM 2.5 | 0.007895702 |  |  | 368 |  |  | 0.059606799 |  |  | 0.007581763 |  |  | 197 |  |  | 0.045722324 |  |  |\n| Roadside (Macau) PM10 |  |  | 0.006281779 |  |  | 197 |  |  | 0.027147979 |  |  | 0.005756136 |  |  | 47 |  | 0.051130223 |  |  |\n| High density residential area\n(Macau) PM10 |  | 0.005962373 |  |  | 186 |  |  | 0.027097617 |  |  | 0.005709018 |  |  | 36 |  |  | 0.040284840 |  |  |\n| Ambient (Taipa) PM10 |  |  | 0.005713619 |  |  | 253 |  |  | 0.026958865 |  |  | 0.005752293 |  |  | 103 |  | 0.048785915 |  |  |",
+    "token_count": 534,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2502.01654v1_table_p17_t0",
+    "paper_id": "2502.01654v1",
+    "page": 17,
+    "text": "[TABLE from page 18]\n|  |  |  |  |\n| --- | --- | --- | --- |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |",
+    "token_count": 50,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2502.01654v1_table_p17_t1",
+    "paper_id": "2502.01654v1",
+    "page": 17,
+    "text": "[TABLE from page 18]\n|  |  |  |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |",
+    "token_count": 50,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2502.01654v1_table_p17_t2",
+    "paper_id": "2502.01654v1",
+    "page": 17,
+    "text": "[TABLE from page 18]\n| sourrce domain | targett domain | trainning data |  |  | validation ddata |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  | Best MSE | Best\nepoch | Initial MSE | Best MMSE | Best\nepoch | Initial MSE |",
+    "token_count": 71,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2502.01654v1_table_p18_t0",
+    "paper_id": "2502.01654v1",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| N/A | Roadside (Macau)\nPM 2.5 | 0.007266084 | 400 | 0.061714470 | 0.004698436 | 242 | 0.045378533 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Roadside (Macau) PM10, pre-trained\nLSTM is trainable |  | 0.005182960193 | 227 | 0.02527686319 | 0.00358629241 | 77 | 0.04863139938 |\n| Roadside (Macau) PM10, pre-trained\nLSTM is untrainable |  | 0.005598728544 | 208 | 0.02950307199 | 0.004178910752 | 60 | 0.02185823754 |\n| High density residential area (Macau)\nPM10, pre-trained LSTM is trainable |  | 0.004859869157 | 256 | 0.02420120651 | 0.003472965484 | 106 | 0.04286825121 |\n| High density residential area (Macau)\nPM10, pre-trained LSTM is\nuntrainable |  | 0.005239599353 |  | 0.0265777999 | 0.003741108357 |  | 0.01998857462 |\n|  |  |  | 239 |  |  | 89 |  |\n| Ambient (Taipa) PM10, pre-trained\nLSTM is trainable |  | 0.005092177982 | 225 | 0.02558391114 | 0.003491097135 | 75 | 0.04165692058 |\n| Ambient (Taipa) PM10, pre-trained\nLSTM is untrainable |  | 0.00530908497 | 260 | 0.02893763905 | 0.003937646276 | 110 | 0.02238395186 |\n| N/A | High density residential\narea (Macau) PM2.5 | 0.006227937 | 303 | 0.055660227 | 0.002996397 | 153 | 0.028110390 |\n| Roadside (Macau) PM10, pre-trained\nLSTM is trainable |  | 0.004569249764 | 167 | 0.02211847892 | 0.003569208331 | 18 | 0.03125582054 |\n| Roadside (Macau) PM10, pre-trained\nLSTM is untrainable |  | 0.00499207167 | 160 | 0.02538478752 | 0.004096408385 | 10 | 0.01251311171 |\n| High density residential area (Macau)\nPM10, pre-trained LSTM is trainable |  | 0.004235766168 | 166 | 0.02143066662 | 0.003448928911 | 16 | 0.02638574313 |\n| High density residential area (Macau)\nPM10, pre-trained LSTM is\nuntrainable |  | 0.004730619973 |  | 0.02372692178 | 0.003976781423 |  | 0.01128700101 |\n|  |  |  | 156 |  |  | 6 |  |\n| Ambient (Taipa) PM10, pre-trained\nLSTM is trainable |  | 0.003870524781 | 282 | 0.03535970361 | 0.005476613939 | 132 | 0.01998347242 |\n| Ambient (Taipa) PM10, pre-trained\nLSTM is untrainable |  | 0.00464007655 | 313 | 0.04280769982 | 0.005482501299 | 164 | 0.02113966902 |\n| N/A | Ambient (Taipa)\nPM 2.5 | 0.007895702 | 368 | 0.059606799 | 0.007581763 | 197 | 0.045722324 |\n| Roadside (Macau) PM10, pre-trained\nLSTM is trainable |  | 0.005870847587 | 187 | 0.02695635663 | 0.005757841261 | 37 | 0.03692072487 |\n| Roadside (Macau) PM10, pre-trained\nLSTM is untrainable |  | 0.005667415343 | 204 | 0.03032668894 | 0.005965355129 | 54 | 0.02517349517 |\n| High density residential area (Macau)\nPM10, pre-trained LSTM is trainable |  | 0.005870847587 | 187 | 0.02695635663 | 0.005757841261 | 37 | 0.03692072487 |\n| High density residential area (Macau)\nPM10, pre-trained LSTM is\nuntrainable |  | 0.005667415343 |  | 0.03032668894 | 0.005965355129 |  | 0.02517349517 |\n|  |  |  | 204 |  |  | 54 |  |\n| Ambient (Taipa) PM10, pre-trained\nLSTM is trainable |  | 0.005138671779 | 230 | 0.02699790372 | 0.005343422969 | 124 | 0.02564689896 |\n| Ambient (Taipa) PM10, pre-trained\nLSTM is untrainable |  | 0.005666261346 | 273 | 0.03044375491 | 0.005228251649 | 80 | 0.04519483775 |",
+    "token_count": 676,
+    "type": "table"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "chunk_id": "2110.03861v3_table_p1_t0",
+    "paper_id": "2110.03861v3",
+    "page": 1,
+    "text": "[TABLE from page 2]\n| Input y Input y\nDense TTN\nx x |\n| --- |\n| |0\u27e9 |0\u27e9\nQuantum Quantum\n|0\u27e9 |0\u27e9\nUx|0\u27e9\u2a02S = |\u03c8x\u27e9 Embedding Ux|0\u27e9\u2a02S = |\u03c8x\u27e9 Embedding\n|0\u27e9 |0\u27e9\n(a) A dense layer for dimension reduction (b) A Tensor-Train layer for dimension reduction\nferentparadigmsforquantumembedding. (a)adenselayerisusedtogeneratelow-dime\n-dimensionaloney;(b)aTTNisusedfordimensionreduction. |",
+    "token_count": 62,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p5_t0",
+    "paper_id": "2110.03861v3",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| \u00b7\n\u2a01 |\n| --- |\n| \u00b7\n\u2a01 |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p5_t1",
+    "paper_id": "2110.03861v3",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| (b) Matrix representation for the Quantum gates applied in the VQC\nFigure4: Aframeworkofvariationalquantumcircuit. |\n| --- |\n| |0\u27e9|0\u27e9|0\u27e9|0\u27e9|0\u27e9|0\u27e9\nDimension Reduction Tensor Product Encoder Variational Quantum Circuit\n(TTN / Dense) Hx H \u03b8\nFigure5: AnillustrationofanalyzingtherepresentationpowerofQTN-VQC.\ncterizingRepresentationPowerofQTN-VQC\nfocuses on analyzing the representation power of QTN-VQC. As shown in Figure 5, given |",
+    "token_count": 67,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p7_t0",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Models | Params | CE | Acc(%). |\n| --- | --- | --- | --- |\n| PCA-VQC | 144 | 0.5877 | 82.48\u00b11.02 |\n| Dense-VQC | 6416 | 0.4132 | 88.54\u00b10.73 |\n| AlexNet-VQC | 3.25\u00d7106 | 0.2562 | 92.81\u00b10.47 |\n| QTN-VQC | 328 | 0.3090 | 91.43\u00b10.51 |",
+    "token_count": 70,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p7_t1",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Models | Params | Acc (%)\nq20 | Acc (%)\ndepo |\n| --- | --- | --- | --- |\n| PCA-VQC | 144 | 81.23\u00b11.34 | 81.98\u00b11.17 |\n| Dense-VQC | 6416 | 84.55\u00b11.22 | 86.09\u00b11.04 |\n| AlexNet-VQC | 3.25\u00d7106 | 87.46\u00b11.34 | 87.86\u00b11.08 |\n| QTN-VQC | 328 | 88.12\u00b11.09 | 89.32\u00b11.07 |",
+    "token_count": 75,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p7_t2",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Models | CE | Acc(%). |\n| --- | --- | --- |\n| QTN-VQC(Linear) | 0.4958 | 86.16\u00b10.65 |\n| QTN-VQC(Tanh) | 0.4792 | 87.12\u00b10.51 |\n| QTN-VQC(ReLU) | 0.3764 | 89.56\u00b10.49 |\n| QTN-VQC(Sigmoid) | 0.3090 | 91.43\u00b10.54 |",
+    "token_count": 54,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p8_t0",
+    "paper_id": "2110.03861v3",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| Models | Params | CE | Acc(%) |\n| --- | --- | --- | --- |\n| QTN-VQC(8qubits) | 328 | 0.3090 | 91.43\u00b10.51 |\n| QTN-VQC(12qubits) | 464 | 0.2679 | 92.36\u00b10.62 |\n| QTN-VQC(16qubits) | 600 | 0.2355 | 92.98\u00b10.52 |",
+    "token_count": 58,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p12_t0",
+    "paper_id": "2110.03861v3",
+    "page": 12,
+    "text": "[TABLE from page 13]\n| TT-ranks | Params | CE | Acc(%) |\n| --- | --- | --- | --- |\n| {1,2,2,1} | 328 | 0.3090 | 91.43\u00b10.51 |\n| {1,4,4,1} | 768 | 0.3082 | 91.46\u00b10.53 |\n| {1,6,6,1} | 1464 | 0.3079 | 91.47\u00b10.52 |",
+    "token_count": 58,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p12_t1",
+    "paper_id": "2110.03861v3",
+    "page": 12,
+    "text": "[TABLE from page 13]\n| Models | Dense-VQC | AlexNet-VQC | QTN-VQC |\n| --- | --- | --- | --- |\n| Time/epochs(mins) | 58 | 75 | 61 |",
+    "token_count": 35,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p13_t0",
+    "paper_id": "2110.03861v3",
+    "page": 13,
+    "text": "[TABLE from page 14]\n| Models | Params | CE | Acc(%) |\n| --- | --- | --- | --- |\n| Dense-VQC | 1.1\u00d7106 | 0.3011 | 91.27\u00b10.25 |\n| AlexNet-VQC | 2.3\u00d7107 | 0.2875 | 93.21\u00b10.36 |\n| QTN-VQC | 2816 | 0.2910 | 92.15\u00b10.43 |",
+    "token_count": 58,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2110.03861v3_table_p13_t1",
+    "paper_id": "2110.03861v3",
+    "page": 13,
+    "text": "[TABLE from page 14]\n| Models | Params | Acc (%)\nq20 | Acc (%)\ndepo |\n| --- | --- | --- | --- |\n| Dense-VQC | 1.1\u00d7106 | 88.65\u00b11.22 | 87.23\u00b11.04 |\n| AlexNet-VQC | 2.3\u00d7107 | 89.76\u00b11.34 | 88.66\u00b11.08 |\n| QTN-VQC | 2816 | 89.93\u00b11.09 | 89.64\u00b11.07 |",
+    "token_count": 63,
+    "type": "table"
+  }
+]

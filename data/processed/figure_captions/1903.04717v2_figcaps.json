@@ -1,0 +1,42 @@
+[
+  {
+    "chunk_id": "1903.04717v2_figcap_p2_2",
+    "paper_id": "1903.04717v2",
+    "page": 2,
+    "text": "Fig. 2: Visualization of embedding layers for byte-based malware classi\ufb01ers using MDS. Colored dots represent outliers\ndiscovered using HDBSCAN. Outliers not shown for Baseline+Dropout due to space restrictions.",
+    "token_count": 36,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.04717v2_page2_img1.png",
+    "linked_image_chunk_id": "1903.04717v2_img_p2_1"
+  },
+  {
+    "chunk_id": "1903.04717v2_figcap_p3_3",
+    "paper_id": "1903.04717v2",
+    "page": 3,
+    "text": "Fig. 3: Distribution of top-100 activations across 96 \ufb01rst-level \ufb01lters.",
+    "token_count": 13,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.04717v2_page3_img1.png",
+    "linked_image_chunk_id": "1903.04717v2_img_p3_1"
+  },
+  {
+    "chunk_id": "1903.04717v2_figcap_p3_4",
+    "paper_id": "1903.04717v2",
+    "page": 3,
+    "text": "Fig. 4: Distribution of top-100 activation locations across \ufb01le offsets.",
+    "token_count": 13,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.04717v2_page3_img0.png",
+    "linked_image_chunk_id": "1903.04717v2_img_p3_0"
+  },
+  {
+    "chunk_id": "1903.04717v2_figcap_p5_5",
+    "paper_id": "1903.04717v2",
+    "page": 5,
+    "text": "Fig. 5: Distribution of SHAP values for the WannaCry worm. SHAP values greater than zero indicate maliciously-oriented\nfeatures. The largest malicious and benign SHAP values are annotated with their underlying semantics in the disassembly.",
+    "token_count": 44,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.04717v2_page5_img1.png",
+    "linked_image_chunk_id": "1903.04717v2_img_p5_1"
+  }
+]

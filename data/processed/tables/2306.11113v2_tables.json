@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "2306.11113v2_table_p6_t0",
+    "paper_id": "2306.11113v2",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| Model | MNIST | Cifar10 | Cifar100 |\n| --- | --- | --- | --- |\n| ReLU\nSoftPlus\nexp\nRED(Ours) | 98.19\n\u00b10.08\n98.21\n\u00b10.05\n98.79\n\u00b10.02\n99.10\n\u00b10.02 | 41.43\n\u00b119.60\n95.18\n\u00b10.11\n95.11\n\u00b10.10\n95.24\n\u00b10.06 | 61.27\n\u00b13.79\n74.48\n\u00b10.17\n76.12\n\u00b10.04\n76.43\n\u00b10.21 |",
+    "token_count": 66,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.11113v2_table_p7_t0",
+    "paper_id": "2306.11113v2",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Model | E \u2264.01 | E \u22640.1 | E \u22641.0 | E >1.0 |\n| --- | --- | --- | --- | --- |\n| ReLU\nSoftPlus\nExp\nRED | 50000\n29483\n48318\n30 | 50000\n32006\n49881\n16322 | 50000\n49938\n49949\n25154 | 0\n62\n51\n24846 |",
+    "token_count": 67,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.11113v2_table_p8_t0",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| Model | 10% | 20% | 30% | 50% | 80% | 100% |\n| --- | --- | --- | --- | --- | --- | --- |\n| ReLU\nSoftPlus\nexp\nRED | 98.50\n99.10\n99.40\n99.60 | 98.30\n98.75\n98.95\n99.35 | 97.27\n98.30\n98.50\n98.83 | 90.60\n95.86\n96.52\n96.24 | 71.54\n85.56\n86.46\n86.38 | 61.27\n74.48\n76.12\n76.43 |",
+    "token_count": 85,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.11113v2_table_p8_t1",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| Loss | ReLU | SoftPlus | exp | RED(Ours) |\n| --- | --- | --- | --- | --- |\n| MSE(21)\nCE(22)\nLog(23) | 31.49\n\u00b10.3\n68.62\n\u00b12.4\n61.27\n\u00b13.8 | 15.74\n\u00b10.5\n74.44\n\u00b10.1\n74.48\n\u00b10.1 | 42.95\n\u00b10.7\n76.23\n\u00b10.1\n76.12\n\u00b10.1 | 75.73\n\u00b10.3\n76.35\n\u00b10.1\n76.43\n\u00b10.2 |",
+    "token_count": 71,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.11113v2_table_p8_t2",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| Model | InDVacuity | OODVacuity(SVHN) |\n| --- | --- | --- |\n| exp\nRED(Ours) | 0.3227\n0.2729 | 0.7681\n0.7552 |",
+    "token_count": 31,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.11113v2_table_p8_t3",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| Model | ReLU | SoftPlus | Standard | exp | RED |\n| --- | --- | --- | --- | --- | --- |\n| AUROC | 0.7430 | 0.8058 | 0.8669 | 0.8804 | 0.8833 |",
+    "token_count": 50,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.11113v2_table_p24_t0",
+    "paper_id": "2306.11113v2",
+    "page": 24,
+    "text": "[TABLE from page 25]\n| StandardCEModel:1Shot:57.9 %;5-Shot:76.9 %\n\u00b10.2 \u00b10.2 |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| 1-ShotExperiments |  |  |  |  |\n| Regularization | ReLU | SoftPlus | exp | RED(Ours) |\n| \u03bb =0.000\n1\n\u03bb =0.100\n1\n\u03bb =1.000\n1 | 38.78\n\u00b13.75\n31.15\n\u00b11.69\n20.00\n\u00b10.00 | 51.60\n\u00b10.40\n48.87\n\u00b10.21\n43.81\n\u00b10.56 | 57.11\n\u00b10.09\n56.43\n\u00b10.03\n27.43\n\u00b10.88 | 56.27\n\u00b10.15\n58.03\n\u00b10.39\n54.68\n\u00b10.45 |\n| 5-ShotExperiments |  |  |  |  |\n| Regularization | ReLU | SoftPlus | exp | Ours |\n| \u03bb =0.000\n1\n\u03bb =0.100\n1\n\u03bb =1.000\n1 | 52.66\n\u00b15.32\n43.95\n\u00b13.72\n20.00\n\u00b10.00 | 67.22\n\u00b10.17\n66.14\n\u00b10.05\n61.96\n\u00b10.61 | 75.87\n\u00b10.09\n74.08\n\u00b10.13\n34.01\n\u00b11.46 | 75.31\n\u00b10.13\n76.05\n\u00b10.17\n72.32\n\u00b10.20 |",
+    "token_count": 176,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.11113v2_table_p25_t0",
+    "paper_id": "2306.11113v2",
+    "page": 25,
+    "text": "[TABLE from page 26]\n| StandardCEModel:99.21 %\n\u00b10.03 |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| Logloss |  |  |  |  |\n| Regularization | ReLU | SoftPlus | exp | RED(Ours) |\n| \u03bb =0.000\n1\n\u03bb =1.000\n1\n\u03bb =10.000\n1 | 97.06\n\u00b10.19\n98.19\n\u00b10.08\n83.17\n\u00b14.54 | 97.07\n\u00b10.24\n98.21\n\u00b10.05\n80.37\n\u00b118.70 | 98.85\n\u00b10.03\n98.79\n\u00b10.02\n98.14\n\u00b10.07 | 98.82\n\u00b10.04\n99.10\n\u00b10.02\n98.84\n\u00b10.03 |\n| EvidentialCEloss |  |  |  |  |\n| \u03bb =0.000\n1\n\u03bb =1.000\n1\n\u03bb =10.000\n1 | 97.03\n\u00b10.21\n98.27\n\u00b10.02\n97.46\n\u00b11.02 | 97.09\n\u00b10.21\n98.36\n\u00b10.02\n97.14\n\u00b11.42 | 98.84\n\u00b10.02\n98.87\n\u00b10.03\n98.31\n\u00b10.07 | 98.81\n\u00b10.01\n99.12\n\u00b10.02\n98.84\n\u00b10.04 |\n| EvidentialMSEloss |  |  |  |  |\n| \u03bb =0.000\n1\n\u03bb =1.000\n1\n\u03bb =10.000\n1 | 96.18\n\u00b10.02\n97.41\n\u00b10.22\n19.93\n\u00b16.98 | 96.20\n\u00b10.03\n97.45\n\u00b10.16\n27.14\n\u00b16.37 | 98.42\n\u00b10.03\n98.35\n\u00b10.05\n27.17\n\u00b13.72 | 98.41\n\u00b10.06\n99.02\n\u00b10.00\n98.76\n\u00b10.03 |",
+    "token_count": 219,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.11113v2_table_p25_t1",
+    "paper_id": "2306.11113v2",
+    "page": 25,
+    "text": "[TABLE from page 26]\n| StandardCEModel:95.43 %\n\u00b10.02 |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| Logloss |  |  |  |  |\n| Regularization | ReLU | SoftPlus | exp | RED(Ours) |\n| \u03bb =0.000\n1\n\u03bb =0.100\n1\n\u03bb =1.000\n1\n\u03bb =10.000\n1\n\u03bb =50.000\n1 | 43.83\n\u00b114.60\n41.43\n\u00b119.60\n38.42\n\u00b115.64\n10.00\n\u00b10.00\n10.00\n\u00b10.00 | 95.19\n\u00b10.10\n95.18\n\u00b10.11\n94.94\n\u00b10.22\n32.42\n\u00b16.99\n10.00\n\u00b10.00 | 95.35\n\u00b10.02\n95.11\n\u00b10.10\n93.95\n\u00b10.06\n23.29\n\u00b15.24\n12.47\n\u00b13.49 | 95.03\n\u00b10.14\n95.24\n\u00b10.06\n94.78\n\u00b10.17\n90.96\n\u00b10.35\n65.09\n\u00b10.74 |\n| EvidentialCEloss |  |  |  |  |\n| \u03bb =0.000\n1\n\u03bb =0.100\n1\n\u03bb =1.000\n1\n\u03bb =10.000\n1\n\u03bb =50.000\n1 | 79.19\n\u00b116.06\n75.97\n\u00b120.56\n75.83\n\u00b120.74\n10.00\n\u00b10.00\n10.00\n\u00b10.00 | 95.32\n\u00b10.17\n95.12\n\u00b10.05\n94.99\n\u00b10.08\n89.63\n\u00b10.38\n27.03\n\u00b12.62 | 95.38\n\u00b10.10\n95.33\n\u00b10.03\n94.65\n\u00b10.04\n56.54\n\u00b14.80\n25.33\n\u00b16.66 | 95.40\n\u00b10.14\n95.08\n\u00b10.07\n94.74\n\u00b10.11\n91.71\n\u00b10.23\n62.98\n\u00b10.84 |\n| EvidentialMSEloss |  |  |  |  |\n| \u03bb =0.000\n1\n\u03bb =0.100\n1\n\u03bb =1.000\n1\n\u03bb =10.000\n1\n\u03bb =50.000\n1 | 95.43\n\u00b10.05\n95.15\n\u00b10.10\n49.68\n\u00b129.48\n10.00\n\u00b10.00\n10.00\n\u00b10.00 | 95.35\n\u00b10.15\n95.04\n\u00b10.05\n93.51\n\u00b10.03\n10.00\n\u00b10.00\n10.00\n\u00b10.00 | 95.10\n\u00b10.04\n95.14\n\u00b10.03\n18.98\n\u00b11.82\n10.00\n\u00b10.00\n10.00\n\u00b10.00 | 94.92\n\u00b10.12\n95.03\n\u00b10.13\n94.90\n\u00b10.20\n90.15\n\u00b10.71\n27.11\n\u00b124.20 |",
+    "token_count": 305,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.11113v2_table_p26_t0",
+    "paper_id": "2306.11113v2",
+    "page": 26,
+    "text": "[TABLE from page 27]\n| StandardCEModel:75.67\u00b10.11 |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| Logloss |  |  |  |  |\n| Regularization | ReLU | SoftPlus | exp | RED(Ours) |\n| \u03bb =0.000\n1\n\u03bb =0.001\n1\n\u03bb =0.010\n1\n\u03bb =0.100\n1\n\u03bb =1.000\n1\n\u03bb =2.000\n1 | 56.69\n\u00b15.83\n61.27\n\u00b13.79\n54.20\n\u00b15.93\n20.29\n\u00b14.54\n1.00\n\u00b10.00\n1.00\n\u00b10.00 | 73.85\n\u00b10.20\n74.48\n\u00b10.17\n75.56\n\u00b10.43\n75.67\n\u00b10.22\n37.60\n\u00b10.82\n1.57\n\u00b10.35 | 76.25\n\u00b10.16\n76.12\n\u00b10.04\n76.02\n\u00b10.16\n72.72\n\u00b10.26\n2.59\n\u00b10.52\n0.97\n\u00b10.06 | 76.26\n\u00b10.27\n76.43\n\u00b10.21\n76.14\n\u00b10.09\n74.62\n\u00b10.21\n68.62\n\u00b10.03\n62.33\n\u00b10.52 |\n| EvidentialCEloss |  |  |  |  |\n| \u03bb =0.000\n1\n\u03bb =0.001\n1\n\u03bb =0.010\n1\n\u03bb =0.100\n1\n\u03bb =1.000\n1\n\u03bb =2.000\n1 | 66.37\n\u00b13.47\n68.62\n\u00b12.41\n71.94\n\u00b10.66\n67.25\n\u00b11.84\n1.00\n\u00b10.00\n1.00\n\u00b10.00 | 73.73\n\u00b10.38\n74.44\n\u00b10.08\n75.45\n\u00b10.12\n75.75\n\u00b10.21\n73.10\n\u00b10.20\n52.99\n\u00b10.56 | 75.91\n\u00b10.20\n76.23\n\u00b10.09\n75.95\n\u00b10.14\n74.02\n\u00b10.09\n37.36\n\u00b10.73\n12.94\n\u00b11.11 | 76.19\n\u00b10.22\n76.35\n\u00b10.06\n76.13\n\u00b10.24\n74.69\n\u00b10.13\n69.40\n\u00b10.16\n63.93\n\u00b10.34 |\n| EvidentialMSEloss |  |  |  |  |\n| \u03bb =0.000\n1\n\u03bb =0.001\n1\n\u03bb =0.010\n1\n\u03bb =0.100\n1\n\u03bb =1.000\n1\n\u03bb =2.000\n1 | 35.76\n\u00b12.81\n31.49\n\u00b10.31\n13.60\n\u00b12.44\n1.00\n\u00b10.00\n1.00\n\u00b10.00\n1.00\n\u00b10.00 | 20.45\n\u00b11.41\n15.74\n\u00b10.47\n1.00\n\u00b10.00\n1.00\n\u00b10.00\n1.00\n\u00b10.00\n1.00\n\u00b10.00 | 75.70\n\u00b10.47\n42.95\n\u00b10.76\n1.00\n\u00b10.00\n1.00\n\u00b10.00\n1.00\n\u00b10.00\n1.00\n\u00b10.00 | 75.55\n\u00b10.24\n75.73\n\u00b10.27\n75.35\n\u00b10.16\n74.00\n\u00b10.13\n66.61\n\u00b10.46\n63.01\n\u00b10.83 |",
+    "token_count": 345,
+    "type": "table"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "chunk_id": "2006.06494v2_table_p6_t0",
+    "paper_id": "2006.06494v2",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| 1\n64\n64\n128\n128\n256\n256\n512\n512\n512\n512\n-\n-\n-\n- | 244x244\n224x224\n128x128\n224x224\n56x56\n56x56\n28x28\n28x28\n14x14\n14x14\n7x7\n25088\n4096\n4096\n1000 | -\n3x3\n3x3\n3x3\n3x3\n3x3\n3x3\n3x3\n3x3\n3x3\n3x3\n-\n-\n-\n- | -\n1\n2\n1\n2\n1\n2\n1\n2\n1\n2\n-\n-\n-\n- |\n| --- | --- | --- | --- |",
+    "token_count": 96,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.06494v2_table_p11_t0",
+    "paper_id": "2006.06494v2",
+    "page": 11,
+    "text": "[TABLE from page 12]\n| Speech\nSpeech Emotion\nSpeaker\nInstrument\nInstrument\nNoise Type | 1000\n4\n5\n12\n11\n11 | 100\n7.3\n7.3\n14\n66\n20 | 97.6\n85.6\n99.8\n100.0\n98.1\n100.0 |\n| --- | --- | --- | --- |",
+    "token_count": 52,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.06494v2_table_p12_t0",
+    "paper_id": "2006.06494v2",
+    "page": 12,
+    "text": "[TABLE from page 13]\n| n/a | n/a | 98.45 | 97.94 | 97.23 | 95.32 | 93.67 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Noise\nEmo | MSS\nIEC | 98.33\n98.67 | 97.85\n97.69 | 96.34\n97.36 | 94.83\n95.40 | 93.97\n93.51 |\n| Noise\nEmo | MSS\nIEC | 99.57\n99.02 | 99.11\n99.09 | 98.42\n98.36 | 95.70\n95.57 | 94.81\n94.91 |\n| Emo +\nNse\nNse +\nEmo | IEC +\nMSS\nMSS +\nIEC | 99.84\n99.31 | 99.49\n99.17 | 98.29\n98.89 | 96.60\n95.64 | 94.91\n95.20 |",
+    "token_count": 135,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.06494v2_table_p13_t0",
+    "paper_id": "2006.06494v2",
+    "page": 13,
+    "text": "[TABLE from page 14]\n| n/a | n/a | 69.0 | 67.8 | 63.7 |\n| --- | --- | --- | --- | --- |\n| Word\nSpeaker | Librispeech\nIEMOCAP | 66.9\n70.7 | 66.9\n66.9 | 63.4\n64.8 |\n| Word\nSpeaker | Librispeech\nIEMOCAP | 72.0\n75.5 | 68.6\n74.5 | 66.9\n66.5 |",
+    "token_count": 70,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.06494v2_table_p13_t1",
+    "paper_id": "2006.06494v2",
+    "page": 13,
+    "text": "[TABLE from page 14]\n| n/a | n/a | 91.8 | 42.2 | 83.8 |\n| --- | --- | --- | --- | --- |\n| Instrument\nInstrument | Nsynth\nGood-Sounds | 93.4\n93.3 | 40.5\n42.3 | 84.7\n84.9 |\n| Instrument\nInstrument | Nsynth\nGood-Sounds | 96.8\n93.9 | 41.0\n36.4 | 86.3\n85.7 |",
+    "token_count": 70,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.06494v2_table_p19_t0",
+    "paper_id": "2006.06494v2",
+    "page": 19,
+    "text": "[TABLE from page 20]\n| 68.2\n68.4\n71.0\n68.3\n76.3 | 68.3\n68.2\n67.5\n66.3\n65.9 | 63.9\n63.8\n63.9\n65.0\n65.8 | 68.7\n69.5\n70.4\n76.7\n72.5 | 66.1\n66.0\n67.0\n66.2\n68.7 |\n| --- | --- | --- | --- | --- |",
+    "token_count": 54,
+    "type": "table"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "chunk_id": "2003.09671v3_figcap_p0_1",
+    "paper_id": "2003.09671v3",
+    "page": 0,
+    "text": "Fig. 1. Faux information plane for one NN layer. Two phases are visible: a\n\ufb01tting phase during which the mutual information estimate \u02c6I(Y ; L) increases,\nand a subsequent phase of compression (decrease of \u02c6I(X; L)) and over\ufb01tting\n(small decrease of \u02c6I(Y ; L)). See text for details.",
+    "token_count": 62,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

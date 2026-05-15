@@ -1,0 +1,72 @@
+[
+  {
+    "chunk_id": "2512.22189v1_figcap_p2_2",
+    "paper_id": "2512.22189v1",
+    "page": 2,
+    "text": "Fig. 2.\nSchematic of the transformer heat diffusion model,\nincluding heat sources and boundary conditions.",
+    "token_count": 19,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.22189v1_page2_img1.png",
+    "linked_image_chunk_id": "2512.22189v1_img_p2_1"
+  },
+  {
+    "chunk_id": "2512.22189v1_figcap_p2_3",
+    "paper_id": "2512.22189v1",
+    "page": 2,
+    "text": "Fig. 3. Reference temperature distribution obtained via FEM\nsimulation.",
+    "token_count": 11,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.22189v1_page2_img1.png",
+    "linked_image_chunk_id": "2512.22189v1_img_p2_1"
+  },
+  {
+    "chunk_id": "2512.22189v1_figcap_p3_4",
+    "paper_id": "2512.22189v1",
+    "page": 3,
+    "text": "Fig. 4. Prediction error of the PINN model compared to FEM.",
+    "token_count": 14,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.22189v1_page3_img1.png",
+    "linked_image_chunk_id": "2512.22189v1_img_p3_1"
+  },
+  {
+    "chunk_id": "2512.22189v1_figcap_p3_5",
+    "paper_id": "2512.22189v1",
+    "page": 3,
+    "text": "Fig. 5.\nInstantaneous transformer insulation spatial ageing,\nV (x, t).",
+    "token_count": 13,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.22189v1_page3_img2.png",
+    "linked_image_chunk_id": "2512.22189v1_img_p3_2"
+  },
+  {
+    "chunk_id": "2512.22189v1_figcap_p4_6",
+    "paper_id": "2512.22189v1",
+    "page": 4,
+    "text": "Fig. 6. Proposed Bayesian-PINN approach for the probabilistic spatiotemporal transformer thermal model.",
+    "token_count": 15,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2512.22189v1_page4_img1.png",
+    "linked_image_chunk_id": "2512.22189v1_img_p4_1"
+  },
+  {
+    "chunk_id": "2512.22189v1_figcap_p5_7",
+    "paper_id": "2512.22189v1",
+    "page": 5,
+    "text": "Fig. 7. B-PINN posterior predictions: (a) mean oil tempera-\nture; (b) associated uncertainty (standard deviation).",
+    "token_count": 19,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2512.22189v1_figcap_p5_8",
+    "paper_id": "2512.22189v1",
+    "page": 5,
+    "text": "Fig. 8.\nError analysis of B-PINN predictions compared to\nFEM: (a) mean error; (b) uncertainty of error.",
+    "token_count": 22,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

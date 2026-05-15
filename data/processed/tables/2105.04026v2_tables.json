@@ -1,0 +1,42 @@
+[
+  {
+    "chunk_id": "2105.04026v2_table_p6_t0",
+    "paper_id": "2105.04026v2",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| Name | Given as a function of x\u2208R by | Plot |\n| --- | --- | --- |\n| linear | x |  |\n| Heaviside / step function | 1 (x)\n(0,\u221e) |  |\n| logistic / sigmoid | 1\n1+e\u2212x |  |\n| rectified linear unit (ReLU) | max{0,x} |  |\n| power rectified linear unit | max{0,x}k for k \u2208N |  |\n| parametric ReLU (PReLU) | max{ax,x} for a\u22650, a(cid:54)=1 |  |\n| exponential linear unit (ELU) | x\u00b71 (x)+(ex\u22121)\u00b71 (x)\n[0,\u221e) (\u2212\u221e,0) |  |\n| softsign | x\n1+|x| |  |\n| inverse square root linear unit | x\u00b71 (x)+ \u221a x \u00b71 (x) for a>0\n[0,\u221e) 1+ax2 (\u2212\u221e,0) |  |\n| inverse square root unit | \u221a x for a>0\n1+ax2 |  |\n| tanh | ex\u2212e\u2212x\nex+e\u2212x |  |\n| arctan | arctan(x) |  |\n| softplus | ln(1+ex) |  |\n| Gaussian | e\u2212x2/2 |  |",
+    "token_count": 202,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2105.04026v2_table_p17_t0",
+    "paper_id": "2105.04026v2",
+    "page": 17,
+    "text": "[TABLE from page 18]\n|  |  | =0\n=0.\nf*\ntrainin |  |  |  | ta |\n| --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | =0\n=0.\nf*\ntrainin | 0\ng | 01\nda | ta |\n|  |  |  |  |  |  |  |",
+    "token_count": 68,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2105.04026v2_table_p29_t0",
+    "paper_id": "2105.04026v2",
+    "page": 29,
+    "text": "[TABLE from page 30]\n| (cid:13) (cid:13)2\n=(cid:13)\u03a6(cid:99)\u03d5\u2212g \u03d5(cid:13) .\n2(Rd) (cid:99) L2(Rd)\n, which implies that for every j\nthe activation function (cid:37), the no\non in the hidden layer) such tha\n.\nj-th neuron\n(x) = 1,\nRd\u22121\n\u2208 SO(d)\nwj\nRd. Noting |  | ry j | \u2208 [n |  |\n| --- | --- | --- | --- | --- |\n|  | ation function (cid:37), the no\nhidden layer) such tha\nron\n= 1,\n(d)\ning |  | rm of w , and the\nj\nt \u03a6 is of the form |  |\n| \u2208 SO\nwj\nRd. Not |  |  |  |  |\n| , and ten | sor\nthe\nw },\nj Figure 3.1: This\nthe largest possibl |  | illustration shows\ne support (blue) of |  |\n|  |  | =\nl net\n4,1) | 1\nBr(0\nwork\nand |  |",
+    "token_count": 188,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2105.04026v2_table_p45_t0",
+    "paper_id": "2105.04026v2",
+    "page": 45,
+    "text": "[TABLE from page 46]\n|  |  |\n| --- | --- |\n|  |  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2105.04026v2_table_p49_t0",
+    "paper_id": "2105.04026v2",
+    "page": 49,
+    "text": "[TABLE from page 50]\n|  | y = y\u2212\u00b5b\n(cid:98) \u03c3b\nz =\u03b3y+\u03b2\n(cid:98) |\n| --- | --- |\n|  |  |\n|  |  |",
+    "token_count": 28,
+    "type": "table"
+  }
+]

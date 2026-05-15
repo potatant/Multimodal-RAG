@@ -1,0 +1,32 @@
+[
+  {
+    "chunk_id": "1905.01924v1_figcap_p1_1",
+    "paper_id": "1905.01924v1",
+    "page": 1,
+    "text": "Fig. 1: Block diagram describing the proposed heuristic.",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.01924v1_page1_img0.png",
+    "linked_image_chunk_id": "1905.01924v1_img_p1_0"
+  },
+  {
+    "chunk_id": "1905.01924v1_tabcap_p3_1",
+    "paper_id": "1905.01924v1",
+    "page": 3,
+    "text": "Table 1: Datasets used for the experiments, including the resulting correlations\nbetween the results obtained with our heuristic and the mean value (Corr. Mean-\nBest) as well as the best value (Corr. Best-Best) of the normal training results.",
+    "token_count": 49,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.01924v1_figcap_p4_2",
+    "paper_id": "1905.01924v1",
+    "page": 4,
+    "text": "Fig. 2: Graph of the experimental correlation of our proposed heuristic and\nnormal training on MNIST (left) and AHC (right).",
+    "token_count": 26,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.01924v1_page4_img0.png",
+    "linked_image_chunk_id": "1905.01924v1_img_p4_0"
+  }
+]

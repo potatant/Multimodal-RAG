@@ -1,0 +1,26 @@
+[
+  {
+    "chunk_id": "1807.02477v1_table_p5_t0",
+    "paper_id": "1807.02477v1",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| A(d)\nL(d)\n< A >\n<A>+(A)\n<A>+2(A) |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |",
+    "token_count": 78,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1807.02477v1_table_p5_t1",
+    "paper_id": "1807.02477v1",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| A(d)\nL(d) |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| < A >\n<A>+(A)\n<A>+2(A) |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 85,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1807.02477v1_table_p5_t3",
+    "paper_id": "1807.02477v1",
+    "page": 5,
+    "text": "[TABLE from page 6]\n|  | A(d)\nL(d) |\n| --- | --- |\n|  |  |\n| < A >\n<A>+(A) |  |",
+    "token_count": 26,
+    "type": "table"
+  }
+]

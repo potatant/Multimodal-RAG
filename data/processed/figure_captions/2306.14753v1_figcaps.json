@@ -1,0 +1,42 @@
+[
+  {
+    "chunk_id": "2306.14753v1_tabcap_p14_1",
+    "paper_id": "2306.14753v1",
+    "page": 14,
+    "text": "Table 1: Architectures of aPC, DANN and DaPC NN for Ishigami test case.",
+    "token_count": 16,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.14753v1_tabcap_p16_2",
+    "paper_id": "2306.14753v1",
+    "page": 16,
+    "text": "Table 2: Architectures of aPC, DANN and DaPC NN for ON-10 test case.",
+    "token_count": 16,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.14753v1_tabcap_p19_3",
+    "paper_id": "2306.14753v1",
+    "page": 19,
+    "text": "Table 3: Architectures of aPC, DANN and DaPC NN for CO2 benchmark problem employing Sobol sequences.",
+    "token_count": 20,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.14753v1_tabcap_p20_4",
+    "paper_id": "2306.14753v1",
+    "page": 20,
+    "text": "Table 4: Architectures of aPC, DANN and DaPC NN for CO2 benchmark problem employing Gaussian integration\npoints.",
+    "token_count": 22,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "chunk_id": "1903.03178v4_figcap_p2_1",
+    "paper_id": "1903.03178v4",
+    "page": 2,
+    "text": "Fig. 1.\nPhoto-electricity generation in a bulk heterojunction Organic pho-\ntovoltaic cell [20]. When the photons from the sun hit the surface of the\nOPV device, an electron from the donor is excited and combines with the\ncorresponding hole at the acceptor layer to form an exciton. Electricity is\ngenerated when the exciton splits at the interface, and electrons move from\nthe cathode to the anode.",
+    "token_count": 85,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03178v4_page2_img0.png",
+    "linked_image_chunk_id": "1903.03178v4_img_p2_0"
+  }
+]

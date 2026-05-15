@@ -1,0 +1,74 @@
+[
+  {
+    "chunk_id": "2512.23753v1_table_p6_t0",
+    "paper_id": "2512.23753v1",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| Regularization (Lcor) |\n| --- |\n| N/A |\n| \u2212I\u03bb log(exp(e )\u22121)\ncor gt |\n| \u2212I\u03bb log(e )\ncor gt |\n| \u2212I\u03bb log(e )\ncor gt |",
+    "token_count": 40,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.23753v1_table_p7_t0",
+    "paper_id": "2512.23753v1",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Standard model\nEvidential model |  |\n| --- | --- |\n|  | Standard model\nEvidential model |",
+    "token_count": 24,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.23753v1_table_p7_t1",
+    "paper_id": "2512.23753v1",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Standard Model\nEvidential Model | Standard Model\nEvidential Model |\n| --- | --- |",
+    "token_count": 20,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.23753v1_table_p9_t0",
+    "paper_id": "2512.23753v1",
+    "page": 9,
+    "text": "[TABLE from page 10]\n| SoftPlus SELU exp ReLU\nGRED-SoftPlus GRED-SELU GRED-exp |\n| --- |\n|  |",
+    "token_count": 18,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.23753v1_table_p10_t0",
+    "paper_id": "2512.23753v1",
+    "page": 10,
+    "text": "[TABLE from page 11]\n| 98.61\u00b10.07 |\n| --- |\n| 95.28\u00b10.10 |\n| 76.09\u00b10.25 |\n| 90.63\u00b10.06 |",
+    "token_count": 19,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.23753v1_table_p10_t1",
+    "paper_id": "2512.23753v1",
+    "page": 10,
+    "text": "[TABLE from page 11]\n| 98.68\u00b10.12 |\n| --- |\n| 95.32\u00b10.02 |\n| 75.86\u00b10.12 |\n| 90.58\u00b10.03 |",
+    "token_count": 19,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.23753v1_table_p10_t2",
+    "paper_id": "2512.23753v1",
+    "page": 10,
+    "text": "[TABLE from page 11]\n| 98.97\u00b10.08 |\n| --- |\n| 95.44\u00b10.26 |\n| 76.00\u00b10.09 |\n| 90.63\u00b10.05 |",
+    "token_count": 19,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.23753v1_table_p11_t0",
+    "paper_id": "2512.23753v1",
+    "page": 11,
+    "text": "[TABLE from page 12]\n| GRED-Exp | 99.60 | 99.40 | 96.40 | 90.46 | 86.26 | 76.00 |\n| --- | --- | --- | --- | --- | --- | --- |",
+    "token_count": 39,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2512.23753v1_table_p12_t0",
+    "paper_id": "2512.23753v1",
+    "page": 12,
+    "text": "[TABLE from page 13]\n| GRED-Exp(t=5) | 22.27 | 409.64 | 12.93 |\n| --- | --- | --- | --- |\n| GRED-Exp(t=10) | 22.33 | 403.69 | 12.86 |",
+    "token_count": 35,
+    "type": "table"
+  }
+]

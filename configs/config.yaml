@@ -1,0 +1,67 @@
+paths:
+  raw_data: data/raw
+  processed_text: data/processed/text_chunks
+  processed_tables: data/processed/tables
+  processed_images: data/processed/images
+  qa_pairs: data/qa_pairs
+  chroma_db: data/chroma_db
+  bm25_index: data/chroma_db/bm25_index.pkl
+
+arxiv:
+  query: "deep learning neural networks transformers"
+  max_results: 50
+  categories:
+    - cs.LG
+    - cs.CV
+    - cs.AI
+
+chunking:
+  chunk_size: 512
+  overlap: 64
+  min_chunk_size: 100
+
+embeddings:
+  backend: local                        # "local" (free) or "openai" (requires credits)
+  text_model: text-embedding-3-small    # used only when backend=openai
+  local_model: BAAI/bge-base-en-v1.5   # used when backend=local (768-dim, free)
+  text_dim: 768                         # 768 for local, 1536 for openai
+  clip_model: ViT-B-32
+  clip_pretrained: openai
+  clip_dim: 512
+  batch_size: 64                        # larger batch is fine for local CPU inference
+  max_images_per_paper: 10             # cap to keep Phase 2 indexing fast (~10×50=500 images)
+
+chroma:
+  text_collection: text_chunks
+  image_collection: image_chunks
+  distance_metric: cosine
+
+retrieval:
+  text_top_k: 10
+  image_top_k: 4
+  image_distance_threshold: 0.95   # raised from 0.6 — CLIP cosine dist is often 0.7-0.95 for relevant images
+  bm25_top_k: 10
+  final_top_k: 5
+
+reranker:
+  # L-2 (~17 MB, ~3× faster on CPU) is the default for production on CPU.
+  # Swap to ms-marco-MiniLM-L-6-v2 for higher quality if you have GPU or
+  # are willing to spend ~15-20s per query on CPU rerank.
+  model: cross-encoder/ms-marco-MiniLM-L-2-v2
+  top_n: 5
+
+generation:
+  backend: ollama               # "ollama" (free/local) or "openai" (requires credits)
+  model: gpt-4o-mini            # used when backend=openai
+  ollama_text_model: llama3.2:1b     # 1b = 3× faster than 3b on CPU, still accurate
+  ollama_vision_model: llava:latest  # used when backend=ollama, queries with images
+  max_tokens: 1024
+  temperature: 0.1
+  max_images_in_context: 3
+  max_image_size_px: 1024
+
+evaluation:
+  qa_pairs_per_paper: 5
+  ragas_metrics:
+    - faithfulness
+    - answer_relevancy

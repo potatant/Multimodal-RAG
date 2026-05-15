@@ -1,0 +1,74 @@
+[
+  {
+    "topic": "Attention",
+    "query": "How does the self-attention mechanism work in transformers?",
+    "text_dist": 0.2757,
+    "image_dist": 0.7291,
+    "images_found": 4,
+    "p1_latency_ms": 7474.8,
+    "p2_retrieval_ms": 309.4
+  },
+  {
+    "topic": "Normalization",
+    "query": "What is batch normalization and when should it be used?",
+    "text_dist": 0.2464,
+    "image_dist": 0.6869,
+    "images_found": 4,
+    "p1_latency_ms": 8033.1,
+    "p2_retrieval_ms": 157.7
+  },
+  {
+    "topic": "Gradients",
+    "query": "Explain the vanishing gradient problem in deep networks.",
+    "text_dist": 0.1546,
+    "image_dist": 0.6841,
+    "images_found": 4,
+    "p1_latency_ms": 9873.0,
+    "p2_retrieval_ms": 158.9
+  },
+  {
+    "topic": "Architecture",
+    "query": "How do residual skip connections improve training?",
+    "text_dist": 0.2712,
+    "image_dist": 0.6982,
+    "images_found": 4,
+    "p1_latency_ms": 8382.7,
+    "p2_retrieval_ms": 159.6
+  },
+  {
+    "topic": "Regularization",
+    "query": "What is the purpose of dropout regularization?",
+    "text_dist": 0.2775,
+    "image_dist": 0.7259,
+    "images_found": 4,
+    "p1_latency_ms": 5098.1,
+    "p2_retrieval_ms": 143.8
+  },
+  {
+    "topic": "Optimization",
+    "query": "How does Adam optimizer work compared to SGD?",
+    "text_dist": 0.2831,
+    "image_dist": 0.7153,
+    "images_found": 4,
+    "p1_latency_ms": 13249.3,
+    "p2_retrieval_ms": 161.4
+  },
+  {
+    "topic": "CNNs",
+    "query": "Describe convolutional neural network layers and their roles.",
+    "text_dist": 0.2959,
+    "image_dist": 0.663,
+    "images_found": 4,
+    "p1_latency_ms": 11089.0,
+    "p2_retrieval_ms": 164.5
+  },
+  {
+    "topic": "Compression",
+    "query": "What is knowledge distillation in deep learning?",
+    "text_dist": 0.3203,
+    "image_dist": 0.6678,
+    "images_found": 4,
+    "p1_latency_ms": 8039.3,
+    "p2_retrieval_ms": 148.1
+  }
+]

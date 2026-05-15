@@ -1,0 +1,92 @@
+[
+  {
+    "chunk_id": "1912.06732v2_tabcap_p20_1",
+    "paper_id": "1912.06732v2",
+    "page": 20,
+    "text": "Table 1. Shape of DeLENO-p and DeLENO-SR networks with\ntheir accuracies for the interpolation and reconstruction problem.",
+    "token_count": 22,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1912.06732v2_figcap_p20_8",
+    "paper_id": "1912.06732v2",
+    "page": 20,
+    "text": "Figure 8. Plots of the approximation error of the DeLENO-SR-2\nregression network for the piecewise smooth function f1 and the\nsmooth sine function f2. The approximation errors of ENO-SR-2\nand (DeL)ENO-3 are shown for comparison.",
+    "token_count": 45,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1912.06732v2_page20_img0.png",
+    "linked_image_chunk_id": "1912.06732v2_img_p20_0"
+  },
+  {
+    "chunk_id": "1912.06732v2_tabcap_p22_2",
+    "paper_id": "1912.06732v2",
+    "page": 22,
+    "text": "Table 2. 1D compression errors for (6.8).",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1912.06732v2_tabcap_p24_3",
+    "paper_id": "1912.06732v2",
+    "page": 24,
+    "text": "Table 3. Image compression errors.",
+    "token_count": 6,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1912.06732v2_figcap_p24_11",
+    "paper_id": "1912.06732v2",
+    "page": 24,
+    "text": "Figure 11. Image compression.",
+    "token_count": 5,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1912.06732v2_page24_img1.png",
+    "linked_image_chunk_id": "1912.06732v2_img_p24_1"
+  },
+  {
+    "chunk_id": "1912.06732v2_tabcap_p24_4",
+    "paper_id": "1912.06732v2",
+    "page": 24,
+    "text": "Table 4. 2D compression errors for (6.10).",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1912.06732v2_tabcap_p30_5",
+    "paper_id": "1912.06732v2",
+    "page": 30,
+    "text": "Table 5. Coe\ufb03cients for ENO interpolation for p > 2 used in\n(3.2).",
+    "token_count": 16,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1912.06732v2_tabcap_p30_6",
+    "paper_id": "1912.06732v2",
+    "page": 30,
+    "text": "Table 6. Coe\ufb03cients for ENO reconstruction used in (A.2).",
+    "token_count": 11,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1912.06732v2_tabcap_p36_7",
+    "paper_id": "1912.06732v2",
+    "page": 36,
+    "text": "Table 7. Calculation of b\nX2\ns\u22121, b\nX2\ns, and b\nX2\ns+1.",
+    "token_count": 18,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "chunk_id": "2006.03243v3_chunk_0",
+    "paper_id": "2006.03243v3",
+    "page": 0,
+    "text": "[Body] mFI-PSO: A Flexible and Effective Method in Adversarial Image Generation for Deep Neural Networks Hai Shu*, Ronghua Shi\u2020, Qiran Jia*, Hongtu Zhu\u2021, Ziqi Chen\u00a7 *Department of Biostatistics, School of Global Public Health, New York University, New York, NY, USA \u2020School of Mathematics and Statistics, Central South University, Changsha, China \u2021Departments of Biostatistics, Statistics, Computer Science, and Genetics, The University of North Carolina at Chapel Hill, Chapel Hill, NC, USA \u00a7Key Laboratory of Advanced Theory and Application in Statistics and Data Science-MOE, School of Statistics, East China Normal University, Shanghai, China Email: zqchen@fem.ecnu.edu.cn \u00a92022 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works. Abstract\u2014Deep neural networks (DNNs) have achieved great success in image classi\ufb01cation, but can be very vulnerable to adversarial attacks with small perturbations to images. To improve adversarial image generation for DNNs, we develop a novel method, called mFI-PSO, which utilizes a Manifold- based First-order In\ufb02uence measure for vulnerable image and pixel selection and the Particle Swarm Optimization for various objective functions. Our mFI-PSO can thus effectively design adversarial images with \ufb02exible, customized options on the number of perturbed pixels, the misclassi\ufb01cation probability, and the targeted incorrect class. Experiments demonstrate the \ufb02exibility and effectiveness of our mFI-PSO in adversarial attacks and its appealing advantages over some popular methods. Index Terms\u2014adversarial attack, in\ufb02uence measure, particle swarm optimization, perturbation manifold. I. INTRODUCTION Deep neural networks (DNNs) have exhibited exceptional performance in image classi\ufb01cation [1]\u2013[3] and thus are widely used in various real-world applications including face recognition [4], self-driving cars [5], biomedical image pro- cessing [6], among many others [7].",
+    "token_count": 496,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_1",
+    "paper_id": "2006.03243v3",
+    "page": 0,
+    "text": "[Body] Deep neural networks (DNNs) have exhibited exceptional performance in image classi\ufb01cation [1]\u2013[3] and thus are widely used in various real-world applications including face recognition [4], self-driving cars [5], biomedical image pro- cessing [6], among many others [7]. Despite these successes, DNN classi\ufb01ers can be easily attacked by adversarial examples with perturbations imperceptible to human vision [8]\u2013[10]. This motivates the hot research in adversarial attacks and defenses of DNNs [11, 12]. Existing adversarial attacks can be categorized into white- box, gray-box, and black-box attacks. Adversaries in white- box attacks have the full information of their targeted DNN model, whereas their knowledge is limited to model structure in gray-box attacks and only to model\u2019s input and output in black-box attacks. For instance, popular algorithms for white- box attacks include the fast gradient sign method (FGSM) [9], the projected gradient descent (PGD) method [13], the Dr. Ziqi Chen\u2019s work is partially supported by National Natural Science Foundation of China (Grant No. 11871477) and Natural Science Foundation of Shanghai (Grant No. 21ZR1418800). Dr. Hai Shu\u2019s work is partially supported by a startup fund from New York University. Carlini and Wagner (CW) attack [14], the Jacobian-based saliency map attack (JSMA) [15], DeepFool [16], among many others [8, 17]. In this paper, we propose a simple yet ef\ufb01cient method for white-box adversarial image generation for DNN classi\ufb01ers. For generating an adversarial example of a given image, our method provides user-customized options on the number of perturbed pixels, misclassi\ufb01cation probability, and targeted incorrect class. To the best of our knowledge, this is the \ufb01rst approach rendering all the three desirable options. The freedom to specify the number of perturbed pixels allows users to conduct attacks at various pixel levels such as one-pixel [10], few-pixel [15], and all-pixel [18] attacks. In particular, we adopt a recent manifold-based \ufb01rst-order in\ufb02uence (mFI) measure [19] to ef\ufb01ciently locate the most vulnerable pixels to increase the attack success rate.",
+    "token_count": 505,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_2",
+    "paper_id": "2006.03243v3",
+    "page": 1,
+    "text": "[Body] In particular, we adopt a recent manifold-based \ufb01rst-order in\ufb02uence (mFI) measure [19] to ef\ufb01ciently locate the most vulnerable pixels to increase the attack success rate. Besides, to generate a high-quality adversarial image set, our method also utilizes the mFI measure to identify vulnerable images in a given dataset. In contrast with traditional Euclidean- space based measures such as Jacobian norm [20] and Cook\u2019s local in\ufb02uence measure [21], the mFI measure captures the \u201cintrinsic\u201d change of the perturbed objective function [22, 23] and shows better performance in detecting vulnerable images and pixels. Our method allows users to specify the misclassi\ufb01cation probability for a targeted or nontargeted attack. The prespec- i\ufb01ed misclassi\ufb01cation probability is rarely seen in existing approaches, which produce an adversarial example either near the model\u2019s decision boundary [16, 24] or with unclear con\ufb01dence [25]. For instance, the CW attack [14] uses a \u03ba parameter to control the con\ufb01dence of an adversarial example, but the parameter is not the misclassi\ufb01cation probability that is more user-friendly. In addition, the CW method does not provide the option to control the number of perturbed pixels. Moreover, we tailor different loss functions accordingly to the above three desirable options and their combinations, and apply the particle swarm optimization (PSO) [26] to obtain arXiv:2006.03243v3  [cs.LG]  8 May 2022 Image-level mFI (a) Vulnerable Image Selection Pixel-level mFI map (c) Vulnerable Pixel Selection + = (d) Particle Swarm Optimization m: # of perturbed pixels Perr: misclassification prob. ytarget: targeted wrong class (b) User-customized Options (e) Adversarial Perturbation Class 6 Class 2 Original Perturbation Adversarial Original dataset Adversarial dataset Pretrained network (f) Attack/defense Fig. 1. Flowchart of our mFI-PSO method. the optimal perturbation. The PSO is a widely-used gradient- free method that is preferred over gradient-based methods in solving nonconvex or nondifferentiable problems [27, 28], and thus provides us much freedom to design various loss functions to meet users\u2019 needs.",
+    "token_count": 498,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_3",
+    "paper_id": "2006.03243v3",
+    "page": 1,
+    "text": "[Body] the optimal perturbation. The PSO is a widely-used gradient- free method that is preferred over gradient-based methods in solving nonconvex or nondifferentiable problems [27, 28], and thus provides us much freedom to design various loss functions to meet users\u2019 needs. Our proposed method is named as mFI-PSO, based on its combination nature of the mFI measure and the PSO algorithm. Figure 1 illustrates the \ufb02owchart of our method. We notice that two recent papers [29, 30] also applied PSO to craft adversarial images. However, we have intrinsic distinctions. First, the two papers focus on black-box attacks, but ours is white-box. Article [29] only studied all-pixel attacks; although article [30] considered few-pixel attacks but searched in random chunks to locate the vulnerable pixels, we use the mFI measure to directly discover those pixels. Moreover, targeted attacks are not considered in [30], and both papers cannot prespecify a misclassi\ufb01cation probability for the generated adversarial example. Our mFI-PSO method is able to design arbitrary-pixel-level, con\ufb01dence-speci\ufb01ed, and/or targeted/nontargeted attacks. Our contributions are summarized as follows: \u2022 We propose a novel white-box method for adversarial image generation for DNN classi\ufb01ers. It provides users with multiple options on pixel levels, con\ufb01dence levels, and targeted classes for adversarial attacks. \u2022 We innovatively adopt a mFI measure based on an \u201cintrinsic\u201d perturbation manifold to ef\ufb01ciently identify vulnerable images and pixels for adversarial perturba- tions. \u2022 We design various different loss functions adaptive to user-customized speci\ufb01cations and apply the PSO, a gradient-free optimization, to obtain optimal perturba- tions. \u2022 We demonstrate the \ufb02exibility and effectiveness of our mFI-PSO method in adversarial attacks via experiments on benchmark datasets and show its winning advantages over some commonly-used methods. The Python code to implement the proposed mFI-PSO is available at https://github.com/BruceResearch/mFI-PSO. II. METHOD A. Manifold-based In\ufb02uence Measure",
+    "token_count": 473,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_4",
+    "paper_id": "2006.03243v3",
+    "page": 1,
+    "text": "[Body] The Python code to implement the proposed mFI-PSO is available at https://github.com/BruceResearch/mFI-PSO. II. METHOD A. Manifold-based In\ufb02uence Measure Given an input image x and a DNN classi\ufb01er N with pa- rameters \u03b8, the prediction probability for class y \u2208{1, . . . , K} is denoted by P(y|x, \u03b8) = N\u03b8(y, x). Let \u03c9 = (\u03c91, . . . , \u03c9m)T be a perturbation vector in an open set \u2126\u2286Rm, which can be imposed on any subvector of (xT , \u03b8T )T . Let the prediction probability under perturbation \u03c9 be P(y|x, \u03b8, \u03c9) with P(y|x, \u03b8, \u03c90) = P(y|x, \u03b8) and \u03c90 \u2208\u2126. For sensitivity analysis of DNNs, article [19] recently has proposed a mFI measure to delineate the intrinsic perturbed change of the objective function on a Riemannian manifold. In contrast with traditional Euclidean-space based measures such as Jacobian norm [20] and Cook\u2019s local in\ufb02uence measure [21], this perturbation-manifold based measure enjoys the de- sirable invariance property under diffeomorphic (e.g., scaling) reparameterizations of perturbations and has better numerical performance in detecting vulnerable images and pixels. Let f(\u03c9) be an objective function of interest, for example, the cross-entropy f(\u03c9) = \u2212log P(y = ytrue|x, \u03b8, \u03c9). The mFI measure at \u03c9 = \u03c90 is de\ufb01ned by mFI\u03c9(\u03c90) = [\u2202\u03c9f(\u03c90)]G\u2020 \u03c9(\u03c90)[\u2202\u03c9f(\u03c90)]T , (1)",
+    "token_count": 412,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_5",
+    "paper_id": "2006.03243v3",
+    "page": 1,
+    "text": "[Body] The mFI measure at \u03c9 = \u03c90 is de\ufb01ned by mFI\u03c9(\u03c90) = [\u2202\u03c9f(\u03c90)]G\u2020 \u03c9(\u03c90)[\u2202\u03c9f(\u03c90)]T , (1) where \u2202\u03c9 = (\u2202/\u2202\u03c91, . . . , \u2202/\u2202\u03c9m), G\u03c9(\u03c9) = PK y=1 \u2202T \u03c9\u2113(\u03c9|y, x, \u03b8)\u2202\u03c9\u2113(\u03c9|y, x, \u03b8)P(y|x, \u03b8, \u03c9) with \u2113(\u03c9|y, x, \u03b8) = log P(y|x, \u03b8, \u03c9), and G\u2020 \u03c9(\u03c90) is the pseudoinverse of G\u03c9(\u03c90). A larger value of mFI\u03c9(\u03c90) indicates that the DNN model is more sensitive in f(\u03c9) to local perturbation \u03c9 around \u03c90. In (1), we can see that mFI\u03c9(\u03c90) is an extension of the squared Jacobian norm \u2225J\u03c9(\u03c90)\u22252 F = \u2202\u03c9f(\u03c90)[\u2202\u03c9f(\u03c90)]T that is corrected with G\u2020 \u03c9(\u03c90). When G\u03c9(\u03c90) = I, mFI\u03c9(\u03c90) reduces to \u2225J\u03c9(\u03c90)\u22252 F . Note that G\u03c9(\u03c9) is the metric tensor of the pseudo-Riemannian manifold M = {P(y|x, \u03b8, \u03c9) : \u03c9 \u2208 \u2126}. If G\u03c9(\u03c9) is positive def- inite, then it can de\ufb01ne an inner product on T\u03c9 = span({\u2202\u2113(\u03c9|y, x, \u03b8)/\u2202\u03c9i}m i=1) which is the tangent space of M at point \u03c9, and thus can measure the distance of two points on M. However, G\u03c9(\u03c9) is a singular matrix when the dimension of \u03c9 is larger than the number of classes, i.e., m > K.",
+    "token_count": 460,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_6",
+    "paper_id": "2006.03243v3",
+    "page": 2,
+    "text": "[Body] However, G\u03c9(\u03c9) is a singular matrix when the dimension of \u03c9 is larger than the number of classes, i.e., m > K. The singularity of G\u03c9(\u03c9) indicates that \u2202\u2113/\u2202\u03c91, . . . , \u2202\u2113/\u2202\u03c9m, which span T\u03c9, are linearly de- pendent and thus some components of \u03c9 are redundant. Therefore, \u03c9 is transformed to a low-dimensional vector \u03bd by \u03bd = \u039b1/2 0 UT 0 \u03c9, where U0 \u2208Rm\u00d7r0, with r0 = rank(G\u03c9(\u03c90)), and the diagonal matrix \u039b0 form the compact singular value decomposition G\u03c9(\u03c90) = U0\u039b0UT 0 . Then, M\u03bd0 = {P(y|x, \u03b8, \u03bd) : \u03bd \u2208B\u03bd0} is a Riemannian man- ifold with a positive-de\ufb01nite metric tensor G\u03bd(\u03bd) in some open ball B\u03bd0 centered at \u03bd0 = \u039b1/2 0 UT 0 \u03c90, and moreover, G\u03bd(\u03bd0) = I. This indicates that \u2202\u2113/\u2202\u03bd1, . . . , \u2202\u2113/\u2202\u03bdr0 are a basis of the tangent space, T\u03bd, of M\u03bd0 at \u03bd, and are an orthonormal basis of T\u03bd at \u03bd = \u03bd0. We can thus view \u03bd as the intrinsic representation of perturbation \u03c9. Furthermore, we have that mFI\u03c9(\u03c90) = [\u2202\u03c9f(\u03c90)]G\u2020 \u03c9(\u03c90)[\u2202\u03c9f(\u03c90)]T = [\u2202\u03bdf(\u03bd0)]G\u22121 \u03bd (\u03bd0)[\u2202\u03bdf(\u03bd0)]T = \u2202\u03bdf(\u03bd0)[\u2202\u03bdf(\u03bd0)]T = \u2225J\u03bd(\u03bd0)\u22252 F , i.e., the measure mFI\u03c9(\u03c90) is equal to the squared Jacobian norm \u2225J\u03bd(\u03bd0)\u22252 F using the intrinsic pertur- bation \u03bd. See [19] for the detailed derivation of the de\ufb01nition of mFI\u03c9(\u03c90) in (1) from the Riemannian manifold M\u03bd0.",
+    "token_count": 506,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_7",
+    "paper_id": "2006.03243v3",
+    "page": 2,
+    "text": "[Body] See [19] for the detailed derivation of the de\ufb01nition of mFI\u03c9(\u03c90) in (1) from the Riemannian manifold M\u03bd0. We shall apply the mFI measure to discover vulnerable images or pixels for adversarial perturbations. It is worth mentioning that [19] did not develop an optimization algorithm for adversarial attacks that incorporates their proposed mFI measure. We will connect the mFI measure to adversarial attacks by our devised optimizations that can be solved by the PSO algorithm. B. Particle Swarm Optimization Since introduced by [26], the PSO algorithm has been successfully used in solving complex optimization problems in various \ufb01elds of engineering and science [31]\u2013[33]. Let fA be an objective function, which will be speci\ufb01ed in Section II-C for adversarial scenarios. The PSO algorithm performs searching via a population (called swarm) of can- didate solutions (called particles) by iterations to optimize the objective function fA. Speci\ufb01cally, let pt i,best = arg min k=1,...,t fA(\u03c9k i ), i \u2208{1, 2, . . . , Np}, (2) gt best = arg min i=1,...,Np fA(pt i,best), (3) where \u03c9k i = (\u03c9k i1, . . . , \u03c9k im)T is the position of particle i in an m-dimensional space at iteration k, Np is the total number of particles, and t is the current iteration. The position, \u03c9t+1 i , of particle i at iteration (t + 1) is updated with a velocity vt+1 i = (vt+1 i1 , . . . , vt+1 im ) by vt+1 i = wvt i + c1r1(pt i,best \u2212\u03c9t i) + c2r2(gt best \u2212\u03c9t i), \u03c9t+1 i = \u03c9t i + vt+1 i , (4) where w is the inertia weight, c1 and c2 are acceleration coef\ufb01cients, and r1 and r2 are uniformly distributed random variables in the range [0, 1]. Following [34], we \ufb01x w = 0.6 and c1 = c2 = 2.",
+    "token_count": 494,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_8",
+    "paper_id": "2006.03243v3",
+    "page": 2,
+    "text": "[Body] where w is the inertia weight, c1 and c2 are acceleration coef\ufb01cients, and r1 and r2 are uniformly distributed random variables in the range [0, 1]. Following [34], we \ufb01x w = 0.6 and c1 = c2 = 2. The movement of each particle is guided by its individual best known position and the entire swarm\u2019s best known position. The PSO is a widely-used gradient-free method that is more stable and ef\ufb01cient than gradient-based methods to solve nonconvex or nondifferentiable problems [27, 28]. This moti- vates us to adopt the PSO to optimize our various objective functions (in Section II-C), designed to meet different user\u2019s requirements on adversarial images, which may not be convex or differentiable. C. Adversarial Image Generation Given an image x, we innovatively combine the mFI mea- sure and the PSO to generate its adversarial image with user- customized options on the number of pixels for perturbation, the misclassi\ufb01cation probability, and the targeted class to which the image is misclassi\ufb01ed, denoted by m, Perr, and ytarget, respectively. Denote image x = (x1, . . . , xp)T . For an RGB image of q pixels, we view the three channel components of a pixel as three separate pixels, so p = 3q here. We let the default value of m = p. We \ufb01rst locate m vulnerable pixels in x for perturbation, if m is speci\ufb01ed but the targeted pixels are not given by the user. We compute the mFI measure in (1) for each pixel i \u2208 {1, . . . , p} based on the objective function f(\u03c9) = ( \u2212log P(ytrue|x, \u03b8, \u03c9), if ytarget is not given, \u2212log P(ytarget|x, \u03b8, \u03c9), otherwise, (5) where \u03c9 = \u2206xi. Denote x(i) to be the pixel with the i-th largest mFI value. We use x(1), . . . , x(m) as the m pixels for adversarial attack and let perturbation \u03c9 = (\u03c91, . . . , \u03c9m)T = (\u2206x(1), . . . , \u2206x(m))T .",
+    "token_count": 503,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_9",
+    "paper_id": "2006.03243v3",
+    "page": 2,
+    "text": "[Body] We use x(1), . . . , x(m) as the m pixels for adversarial attack and let perturbation \u03c9 = (\u03c91, . . . , \u03c9m)T = (\u2206x(1), . . . , \u2206x(m))T . We then apply the PSO in (2)\u2013(4) to obtain an optimal value of \u03c9 that minimizes the adversarial objective function fA(\u03c9) = af0(\u03c9) + b\u2225\u03c9\u22252, \u03c9i \u2208\u03f5 \u00b7 [0 \u2212x(i), 1 \u2212x(i)], where we assume x(i) \u2208[0, 1], \u03f5 constrains the range of perturbation to guarantee the visual quality of the generated adversarial image compared to the original, f0(\u03c9) is a mis- classi\ufb01cation loss function, \u2225\u03c9\u22252 represents the magnitude of perturbation, and a and b are prespeci\ufb01ed weights. To ensure the misleading nature of the generated adversarial sample, a \u226bb is set to prioritize f0(\u03c9) over \u2225\u03c9\u22252. We design different f0(\u03c9) functions to meet different user- customized requirements on {m, Perr, ytarget}. If only m is known, inspired by [35] and [36], we let the misclassi\ufb01cation loss function be f0(\u03c9) = ( |P(y1|x, \u03b8, \u03c9) \u2212P(y2|x, \u03b8, \u03c9)| , if y1 = ytrue, 0, if y1 \u0338= ytrue, where yk is the label with the k-th largest prediction proba- bility P(y = yk|x, \u03b8, \u03c9) from the trained DNN for the input image x added with perturbation \u03c9. Since y1 \u0338= ytrue results in the minimum of f0(\u03c9), this loss function encourages PSO to yield a valid perturbation. If the \u03c9-perturbed x is prespeci\ufb01ed with a misclassi\ufb01cation probability Perr \u22650.5, we use the misclassi\ufb01cation loss function f0(\u03c9) =",
+    "token_count": 472,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_10",
+    "paper_id": "2006.03243v3",
+    "page": 3,
+    "text": "[Body] If the \u03c9-perturbed x is prespeci\ufb01ed with a misclassi\ufb01cation probability Perr \u22650.5, we use the misclassi\ufb01cation loss function f0(\u03c9) = ( |P(y2|x, \u03b8, \u03c9) \u2212Perr| , if y1 = ytrue, |P(y1|x, \u03b8, \u03c9) \u2212Perr| , if y1 \u0338= ytrue. If a targeted class ytarget is given, we choose the misclassi\ufb01ca- tion loss function f0(\u03c9)= ( |P(y1|x, \u03b8, \u03c9)\u2212P(ytarget|x, \u03b8, \u03c9)| , if y1 \u0338= ytarget, 0, if y1 = ytarget. Furthermore, if both Perr and ytarget are provided, we use f0(\u03c9)= ( |P(y1|x, \u03b8, \u03c9)\u2212P(ytarget|x, \u03b8, \u03c9)| , if y1 \u0338= ytarget, |P(y1|x, \u03b8, \u03c9) \u2212Perr| , if y1 = ytarget. or equivalently f0(\u03c9) = |P(ytarget|x, \u03b8, \u03c9) \u2212Perr|. Our procedure for generating a customized adversarial im- age is illustrated in Figure 1 (b)-(e) and also summarized in Algorithm 1. Algorithm 1 Adversarial image generation Input: Image and label {x, ytrue}, number of perturbed pixels m, (optional) indices of perturbed pixels, (optional) mis- classi\ufb01cation probability Perr, (optional) targeted incorrect label ytarget, hyperparameters {Np, a, b, \u03f5} in PSO, and maximum iteration number T 1: If perturbed pixels are not speci\ufb01ed, compute mFI by (1) and (5) for all pixels to locate the m pixels for perturbation \u03c9; 2: Initialize Np particles in PSO with positions {{p0 i,best = \u03c90 i }Np i=1, g0 best} and velocities {v0 i }Np i=1; 3: Repeat 4: for particle i = 1, . . . , Np do",
+    "token_count": 492,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_11",
+    "paper_id": "2006.03243v3",
+    "page": 3,
+    "text": "[Body] 5: Update vt i and \u03c9t i by (4); 6: Update pt i,best by (2); 7: end for 8: Update gt best by (3); 9: Until convergence or iteration t = T Output: Adversarial image (x+zero-padded \u03c9), where \u03c9 = gt best. We now aim to create a set of adversarial images for a given trained DNN model. To include as many adversarial images as possible, one may not need to specify a value to Perr in Algorithm 1. Note that Algorithm 1 may not have a feasible solution when given with restrictive parameters such as small \u03f5 or small Np. To ef\ufb01ciently generate a batch of adversarial images, we \ufb01rst select a set of potentially vulnerable images by some modi\ufb01cations to Algorithm 1. Speci\ufb01cally, given an image dataset X = {xi}n i=1, thresh- olds {mFIimg, Ptarget, mFIpixel}, optional {m, Perr}, and targeted incorrect labels {yi,target}n i=1 (if not given, yi,target = yi,2 the label with the second largest prediction probability), we \ufb01rst \ufb01nd e X, the set of all correctly classi\ufb01ed images that have image-level mFI (with \u03c9 = \u2206xi) \u2265mFIimg and prediction probability P(yi,target|xi, \u03b8) \u2265Ptarget. For each image in set e X, we generate its adversarial image by Algorithm 1 with m, if not speci\ufb01ed, being the number of pixels with mFI \u2265mFIpixel, optional misclassi\ufb01cation probability Perr, and ytarget = yi,target. These generated adversarial images form an adversarial dataset. The algorithm to generate such an adversarial dataset is detailed in Algorithm 2.",
+    "token_count": 398,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_12",
+    "paper_id": "2006.03243v3",
+    "page": 3,
+    "text": "[Body] These generated adversarial images form an adversarial dataset. The algorithm to generate such an adversarial dataset is detailed in Algorithm 2. Algorithm 2 Adversarial dataset generation Input: Image set X = {xi}n i=1 and labels {yi,true}n i=1, thresholds {mFIimg, Ptarget, mFIpixel}, optional {m, Perr}, targeted incorrect labels {yi,target}n i=1 (if not given, let yi,target = yi,2), and hyperparameters {Np, a, b, \u03f5, T} in Algorithm 1 1: For each correctly classi\ufb01ed xi \u2208X, compute the image- level mFI (denoted by mFIi) by (1) with \u03c9 = \u2206xi and f(\u03c9) = \u2212log P(y = yi,true|xi, \u03b8, \u03c9); 2: Determine e X = {xi \u2208 X : mFIi \u2265 mFIimg, P(yi,target|xi, \u03b8) \u2265Ptarget}; 3: For each xi \u2208e X, generate its adversarial image xa i by Algorithm 1 with m, if not given, being # of pixels with mFI \u2265mFIpixel, optional Perr, and ytarget = yi,target. Output: Adversarial dataset e Xa = {xa i }| e X| i=1 III. EXPERIMENTS We conduct experiments on the two benchmark datasets MNIST and CIFAR10 using the ResNet32 model [2]. Data augmentation is used, including random horizontal and vertical shifts up to 12.5% of image height and width for both datasets, and additionally random horizontal \ufb02ip for CIFAR10. We train the ResNet32 on MNIST and CIFAR10 for 80 and 200 epochs, respectively. For each dataset, we randomly select 1/5 of training images as the validation set to monitor the training process. Table I shows the prediction accuracy of our trained ResNet32 for the two datasets. We \ufb01rst showcase the proposed mFI-PSO method in Sec- tion III-A and then compare it with some widely used methods in Section III-B. TABLE I CLASSIFICATION ACCURACY (IN %) OF ORIGINALLY TRAINED RESNET32. MNIST/CIFAR10 Training (n=60k/50k) Test (n=10k/10k)",
+    "token_count": 501,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_13",
+    "paper_id": "2006.03243v3",
+    "page": 4,
+    "text": "[Body] TABLE I CLASSIFICATION ACCURACY (IN %) OF ORIGINALLY TRAINED RESNET32. MNIST/CIFAR10 Training (n=60k/50k) Test (n=10k/10k) 99.76/98.82 99.25/91.28 A. Illustration of the proposed mFI-PSO We \ufb01rst consider two images with easy visual detection and large image-level mFI in MNIST and CIFAR10, shown in Figures 2-3 with predictive probability graphs and pixel-level mFI maps. The probability bar graphs imply candidate mis- classi\ufb01cation classes that can be used as ytarget. The mFI maps indicate the vulnerability of each pixel to local perturbation and are useful to locate pixels for attack. (a) Original (b) Prob. bar (c) mFI (y=6) (d) mFI (y=0) (e) mFI (y=2) (f) mFI (y=4) Fig. 2. Pixel-level mFI maps of an MNIST image for different target classes. 3 1 4 2 8 0.8 0.6 0.4 0.2 0.0 1.0 5 7 6 9 (b) Prob. bar (c) Original RGB (d) FI (y=2) (e) FI (y=0) (f) FI (y=4) (g) FI (y=5) 3 1 4 2 8 0.8 0.6 0.4 0.2 0.0 1.0 5 7 6 9 (a) Original (c) Original RGB (d) mFI (y=2) (e) mFI (y=0) (f) mFI (y=4) (g) mFI (y=5) Fig. 3. Pixel-level mFI maps of a CIFAR10 image\u2019s RGB channels for different target classes. Class labels: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) = (plane, car, bird, cat, deer, dog, frog, horse, ship, truck). We evaluate the performance of Algorithm 1 (see Fig- ure 1 (b)-(e)) in generating adversarial examples of the two images according to different requirements on m, Perr and ytarget.",
+    "token_count": 511,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_14",
+    "paper_id": "2006.03243v3",
+    "page": 4,
+    "text": "[Body] We evaluate the performance of Algorithm 1 (see Fig- ure 1 (b)-(e)) in generating adversarial examples of the two images according to different requirements on m, Perr and ytarget. Figures 4-5 show the generated adversarial images with corresponding perturbation maps. Perturbations 1-3 consider the settings with m = 1, 3, 7, respectively, and with no speci\ufb01cations to Perr and ytarget. For Perturbations 4-6, we only specify Perr = 0.5, 0.75, 0.99, respectively, assign no value to ytarget, and tune m being the number of pixels with mFI \u2265mFIpixel \u2208{0.1, 1} and Np \u2208{200, 500, 1000} to obtain feasible solutions from PSO. Perturbations 7-9 are prespeci\ufb01ed with ytarget = 0, 2, 4 for MNIST, and 0, 4, 5 for CIFAR10, respectively, m being the number of pixels with mFI \u22650.1, and no value for Perr. The generated adversarial images have visually negligible differences from the originals and satisfy the prespeci\ufb01ed requirements. We now consider using Algorithm 2 to generate adversarial datasets. Figure 6 shows the Manhattan plots of image-level mFIs for correctly classi\ufb01ed images. Based on the \ufb01gure, for both MNIST and CIFAR10, we generate three adversar- ial datasets by selecting vulnerable images with image-level mFI \u2265mFIimg = 0.2, 0.1, 0.01, respectively (see Figure 1(a)). For all the sets, we set Ptarget = 0.2 and mFIpixel = 0.01 in Algorithm 2; following [37] we set the bound of the max absolute value (i.e., the \u2113\u221enorm) of perturbations \u03f5 = 0.15 for pixel values converted onto [0, 1].",
+    "token_count": 445,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_15",
+    "paper_id": "2006.03243v3",
+    "page": 4,
+    "text": "[Body] Table II shows that the success rate of our mFI-PSO attack is enhanced as the threshold mFIimg increases, and it is 100% when mFIimg = 0.2 and is above 96.5% for MNIST and 92.5% for CIFAR10 even when mFIimg is small as 0.01. B. Comparison with Related Methods We compare the proposed mFI-PSO with \ufb01ve commonly- used methods, including FGSM [9], PGD [13], JSMA [15], \u2113\u221e-norm CW (CW\u221e) [14], and DeepFool [16]. A brief summary of the \ufb01ve existing methods can be found in [12]. None of the \ufb01ve methods can include all of the aforementioned three desirable user-customized options for crafting adversarial images. Moreover, none of them consider the perturbation intrinsically from the Riemannian manifold. In particular, similar to our pixel-level mFI map, a saliency map but based on the Jacobian matrix is utilized in the JSMA. However, as shown in [19], the mFI measure outperforms the Jacobian information in detecting vulnerable images and pixels. We implement the \ufb01ve previous methods in Python using the Adversarial Robustness Toolbox (ART) from https://github.com/Trusted-AI/adversarial-robustness-toolbox. Letting pixel values transform onto [0, 1], following [37] we set the bound of the \u2113\u221enorm of perturbations \u03f5 = 0.15 for FGSM, PGD, CW\u221e, and our mFI-PSO, but JSMA and DeepFool do not have a similar parameter to bound the magnitude of perturbations. Our mFI-PSO (Algorithm 2) is set with the same parameters as in Section III-A and the other methods are based on the default settings of the ART package. All methods are not speci\ufb01ed with targeted classes. We \ufb01rst investigate the success rates of the six attack methods. We compare their attacks on the three subsets of MNIST or CIFAR10 consisting of correctly classi\ufb01ed images with mFI \u2265mFIimg = 0.2, 0.1, 0.01, respectively.",
+    "token_count": 489,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_16",
+    "paper_id": "2006.03243v3",
+    "page": 5,
+    "text": "[Body] We \ufb01rst investigate the success rates of the six attack methods. We compare their attacks on the three subsets of MNIST or CIFAR10 consisting of correctly classi\ufb01ed images with mFI \u2265mFIimg = 0.2, 0.1, 0.01, respectively. We consider these vulnerable images rather than all correctly classi\ufb01ed images due to the slow attack speed, e.g., of JSMA. Table II reports the attack results. The mFI measure indeed bene\ufb01ts Class:6 Fig. 4. Adversarial examples of an MNIST image. Perturbations 1-3 are set with m = 1, 3, 7, respectively; Perturbations 4-6 are with Perr = 0.5, 0.75, 0.99, respectively; Perturbations 7-9 are with ytarget = 0, 2, 4, respectively. Perturbation maps are followed by adversarial images. Class:2 Fig. 5. Adversarial examples of a CIFAR10 image. Perturbations 1-3 are set with m=1, 3, 7 attacked pixels (framed in the attacked channel\u2019s color), respectively. Perturbations 4-6 are set with Perr=0.5, 0.75, 0.99, respectively. Perturbations 7-9 are set with ytarget=0, 4, 5, respectively. Perturbation maps are followed by adversarial images. m m m m Fig. 6. Manhattan plots of image-level mFIs for correctly classi\ufb01ed images. the success of our mFI-PSO attack. Moreover, our mFI- PSO achieves the highest attack success rate on the subsets with threshold mFIimg = 0.2, 0.1 for MNIST and those with mFIimg = 0.2, 0.01 for CIFAR10, and also has a high rate comparable to the best on the other two subsets. In particular, our mFI-PSO wins with large margins (\u226524%) on the subset of CIFAR10 with mFIimg = 0.01.",
+    "token_count": 474,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_17",
+    "paper_id": "2006.03243v3",
+    "page": 6,
+    "text": "[Body] In particular, our mFI-PSO wins with large margins (\u226524%) on the subset of CIFAR10 with mFIimg = 0.01. In contrast, CW\u221ehas imbalanced performance on all the three MNIST subsets with low success rates (\u224810%) on training data but high rates (> 97.5%) on test data. Both JSMA and DeepFool have low success rates on these selected images if with the constraint on the magnitude of perturbations. TABLE II ATTACK SUCCESS RATES (IN %) ON CORRECTLY CLASSIFIED IMAGES WITH DIFFERENT IMAGE-LEVEL MFI THRESHOLDS (MFIIMG) FOR ORIGINALLY TRAINED RESNET32. MNIST CIFAR10 mFIimg value 0.2 0.1 0.01 0.2 0.1 0.01 CC\u2019ed Tr./Ts. (n=189/46) (n=413/84) (n=1876/325) (n=356/229) (n=693/385) (n=2562/1008) mFI-PSO 100/100 100/100 96.54/97.54 100/100 97.26/94.81 92.55/92.66 FGSM 77.78/89.13 82.08/91.67 81.82/90.46 100/100 97.40/98.96 53.16/64.19 PGD 99.47/100 99.76/100 98.61/98.38 100/100 97.98/99.74 58.70/68.35 CW\u221e 10.05/100 10.9/100 9.22/97.54 79.21/76.86 65.95/63.64 33.33/42.16 JSMA 0/0 0/0 0.053/1.53 63.20/60.34 65.95/57.92 57.92/64.48 (100)/(100) (100)/(100) (100)/(100) (100)/(100) (100)/(100) (100)/(100)",
+    "token_count": 481,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_18",
+    "paper_id": "2006.03243v3",
+    "page": 6,
+    "text": "[Body] DeepFool 0.53/54.34 1.45/69.04 1.33/32.62 60.34/44.96 23.09/27.79 6.25/10.62 (92.06)/(56.52) (94.19)/(70.24) (95.20)/(90.46) (100)/(100) (100)/(100) (100)/(100) Note: The preset bound of the \u2113\u221enorm of perturbations is \u03f5 = 0.15 for pixel values converted onto [0, 1]. JSMA and DeepFool do not have the parameter \u03f5, and their success rates without the \u2113\u221e-norm bound are given in the parentheses. Tr. = training data, Ts. = test data, CC\u2019ed = correctly classi\ufb01ed. TABLE III CLASSIFICATION RESULTS OF ADVERSARIALLY FINE-TUNED RESNET32. MNIST/CIFAR10 Fine-tuned by Tr. Accuracy in % on Accuracy in % on n of CC\u2019ed Ts. (n=60k/50k)+Adv. Tr. of Ts. (n=10k/10k) Adv. Ts. with mFI\u22650.01 mFI-PSO (n=1811/2371) 99.78/91.63 93.06(n=317)/65.42(n=934) 132/441 FGSM (n=1535/1362) 99.65/91.77 84.69(n=294)/71.72(n=647) 169/570 PGD (n=1850/1504) 99.66/91.43 82.35(n=323)/71.55(n=689) 163/603 CW\u221e(n=173/777) 99.72/91.54 93.38(n=317)/72.24(n=425) 199/615 JSMA (n=1876/2562) 99.68/91.68 91.38(n=325)/75.79(n=1008) 153/551 DeepFool (n=1786/2556) 99.60/91.77 85.03(n=294)/24.80(n=1002) 368/800",
+    "token_count": 498,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_19",
+    "paper_id": "2006.03243v3",
+    "page": 6,
+    "text": "[Body] Note: The adversarial training and test sets for each method are selected with image-level mFI \u22650.01. Adv. = adversarial, Tr. = training data, Ts. = test data, CC\u2019ed = correctly classi\ufb01ed. TABLE IV ATTACK SUCCESS RATE (IN %) ON ADVERSARIALLY FINE-TUNED RESNET32. MNIST/CIFAR10 Correctly classi\ufb01ed test images (with mFI\u22650.01) by the \ufb01ne-tuned network of Attacked mFI-PSO FGSM PGD CW\u221e JSMA DeepFool by (n=132/441) (n=169/570) (n=163/603) (n=199/615) (n=153/551) (n=368/800) mFI-PSO 44.06/98.87 91.72/99.47 90.80/99.50 96.48/99.19 91.50/98.37 90.52/97.75 FGSM 60.61/29.02 81.82/29.47 52.76/29.68 81.91/30.73 56.87/33.21 83.70/35.25 PGD 89.39/32.43 100/30.88 98.16/30.35 94.47/31.38 99.35/32.76 94.57/34.63 CW\u221e 30.30/23.13 38.46/24.91 33.74/25.21 31.66/23.58 37.91/30.13 36.96/32.50 JSMA 0/24.49 0/43.68 0/46.10 0/43.42 0/40.29 0/72.13 (98.48/96.60) (100/96.32) (98.48/98.34) (100/96.91) (100/96.91) (100/97.63)",
+    "token_count": 458,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_20",
+    "paper_id": "2006.03243v3",
+    "page": 6,
+    "text": "[Body] DeepFool 15.91/5.90 10.06/4.91 14.11/5.80 12.27/5.04 10.45/5.63 9.51/8.13 (87.88/88.21) (89.35/91.40) (89.57/89.88) (87.94/91.54) (91.53/88.93) (91.30/90.13) Note: The preset bound of the \u2113\u221enorm of perturbations is \u03f5 = 0.15 for pixel values converted onto [0, 1]. JSMA and DeepFool do not have parameter \u03f5, and their success rates without the \u2113\u221e-norm bound are given in parentheses. We then compare the six methods in adversarially \ufb01ne- tuning the newtork to build more robust classi\ufb01ers. For each method, the originally trained ResNet32 is additionally trained, with 30 epochs for MNIST and 80 epochs for CIFAR10, on the combined set of original training data and its adversar- ial dataset from the subset with mFI \u22650.01. For JSMA and DeepFool, we use their adversarial datasets including the images perturbed over the 0.15 \u2113\u221e-norm bound. We randomly select 1/5 of the original training data and 1/5 of the adversarial dataset as the validation set for the \ufb01ne tuning. Six \ufb01ne-tuned ResNet32 models are obtained for each of MNIST and CIFAR10. Table III shows the classi\ufb01cation results of each method\u2019s \ufb01ne-tuned model on the original test data and on its own adversarial data from test images with mFI \u22650.01. All \ufb01ne-tuned networks perform slightly better than the originally trained network in accuracy on the original test data, and have a large improvement on corresponding adversarial datasets with accuracy over 82% for MNIST and 65% (except DeepFool with 24.8%) for CIFAR10. For more fair comparison, the table lists the sample size of vulnerable test images with mFI \u22650.01 for each \ufb01ne-tuned network.",
+    "token_count": 481,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_21",
+    "paper_id": "2006.03243v3",
+    "page": 7,
+    "text": "[Body] For more fair comparison, the table lists the sample size of vulnerable test images with mFI \u22650.01 for each \ufb01ne-tuned network. Our mFI-PSO dramatically reduces the sample size from 325 and 1008 to 132 and 441 for MNIST and CIFAR10, respectively, ranking the best among the six methods. All adversarially \ufb01ne-tuned networks are further attacked by all the six methods. Table IV shows the attack results for each \ufb01ne-tuned network on its correctly classi\ufb01ed test images that are vulnerable with mFI \u22650.01. The network \ufb01ne-tuned by our mFI-PSO generally exhibits the best defense performance over the other \ufb01ve networks, with most of the lowest success rates of the six attack methods and with comparable results to the best rates on its unwon items. Moreover, for the other \ufb01ve \ufb01ne-tuned networks, our mFI-PSO attack still has high success rates over 90% on both MNIST and CIFAR10, but the other \ufb01ve attacks have poor success rates less than 72.2% (and below 46.2% except JSMA) on CIFAR10, and CW\u221e, JSMA and DeepFool have rates below 38.5% on MNIST. For the network \ufb01ne-tuned by mFI-PSO for CIFAR10, the defense against mFI- PSO is not clearly seen on its test subset of mFI \u22650.01, but it is observed from the aforementioned dramatic reduced sample size (from 1008 to 441) of the vulnerable test images that have mFI \u22650.01. We also use mFI-PSO to attack on the test subsets with mFI \u22650.01 from the original network but correctly classi\ufb01ed by the corresponding \ufb01ne-tuned networks. Enhanced defense against mFI-PSO is observed with an attack success rate 45.51% for the mFI-PSO \ufb01ne-tuned network, in contrast to the worse rates between 60.83% and 65.05% for the other \ufb01ve networks. IV. CONCLUSION",
+    "token_count": 463,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_22",
+    "paper_id": "2006.03243v3",
+    "page": 7,
+    "text": "[Body] IV. CONCLUSION This paper introduced a novel method called mFI-PSO for adversarial image generation for DNN classi\ufb01ers by ac- counting for the user speci\ufb01ed number of perturbed pixels, misclassi\ufb01cation probability, and/or targeted incorrect class. We used a mFI measure based on an \u201cintrinsic\u201d perturbation manifold to ef\ufb01ciently detect the vulnerable images and pixels to increase the attack success rate. We designed different misclassi\ufb01cation loss functions to meet various user\u2019s speci\ufb01- cations and obtained the optimal perturbation by the PSO algo- rithm. Experiments showed good performance of our approach in generating customized adversarial samples and associated adversarial \ufb01ne-tuning for DNNs and its better performance in most studied cases over some widely-used methods.",
+    "token_count": 176,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_23",
+    "paper_id": "2006.03243v3",
+    "page": 7,
+    "text": "[References] [1] A. Krizhevsky, I. Sutskever, and G. E. Hinton, \u201cImagenet classi\ufb01cation with deep convolutional neural networks,\u201d in Conference on Neural Information Processing Systems, 2012, pp. 1097\u20131105. [2] K. He, X. Zhang, S. Ren, and J. Sun, \u201cDeep residual learning for image recognition,\u201d in CVPR, 2016, pp. 770\u2013778. [3] G. Huang, Z. Liu, L. Van Der Maaten, and K. Q. Weinberger, \u201cDensely connected convolutional networks,\u201d in CVPR, 2017, pp. 4700\u20134708. [4] Y. Sun, D. Liang, X. Wang, and X. Tang, \u201cDeepid3: Face recognition with very deep neural networks,\u201d arXiv:1502.00873, 2015. [5] M. Bojarski, D. Del Testa, D. Dworakowski, B. Firner, B. Flepp, P. Goyal, L. D. Jackel, M. Monfort, U. Muller, J. Zhang, X. Zhang, J. Zhao, and K. Zieba, \u201cEnd to end learning for self-driving cars,\u201d arXiv:1604.07316, 2016. [6] C. Lyu and H. Shu, \u201cA two-stage cascade model with variational autoencoders and attention gates for mri brain tumor segmentation,\u201d in International MICCAI Brainlesion Workshop, 2021, pp. 435\u2013447. [7] M. M. Najafabadi, F. Villanustre, T. M. Khoshgoftaar, N. Seliya, R. Wald, and E. Muharemagic, \u201cDeep learning applications and chal- lenges in big data analytics,\u201d J. Big Data, vol. 2, no. 1, pp. 1\u201321, 2015. [8] C. Szegedy, W. Zaremba, I. Sutskever, J. Bruna, D. Erhan, I. Good- fellow, and R.",
+    "token_count": 502,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_24",
+    "paper_id": "2006.03243v3",
+    "page": 7,
+    "text": "[References] [8] C. Szegedy, W. Zaremba, I. Sutskever, J. Bruna, D. Erhan, I. Good- fellow, and R. Fergus, \u201cIntriguing properties of neural networks,\u201d arXiv:1312.6199, 2013. [9] I. J. Goodfellow, J. Shlens, and C. Szegedy, \u201cExplaining and harnessing adversarial examples,\u201d arXiv:1412.6572, 2014. [10] J. Su, D. V. Vargas, and K. Sakurai, \u201cOne pixel attack for fooling deep neural networks,\u201d IEEE TEVC, vol. 23, no. 5, pp. 828\u2013841, 2019. [11] R. R. Wiyatno, A. Xu, O. Dia, and A. de Berker, \u201cAdversarial examples in modern machine learning: A review,\u201d arXiv:1911.05268, 2019. [12] K. Ren, T. Zheng, Z. Qin, and X. Liu, \u201cAdversarial attacks and defenses in deep learning,\u201d Engineering, vol. 6, no. 3, pp. 346\u2013360, 2020. [13] A. Madry, A. Makelov, L. Schmidt, D. Tsipras, and A. Vladu, \u201cTowards deep learning models resistant to adversarial attacks,\u201d arXiv:1706.06083, 2017. [14] N. Carlini and D. Wagner, \u201cTowards evaluating the robustness of neural networks,\u201d in IEEE Symp. Secur. Priv., 2017, pp. 39\u201357. [15] N. Papernot, P. McDaniel, S. Jha, M. Fredrikson, Z. B. Celik, and A. Swami, \u201cThe limitations of deep learning in adversarial settings,\u201d in IEEE European Symposium on Security and Privacy, 2016. [16] S.-M. Moosavi-Dezfooli, A. Fawzi, and P.",
+    "token_count": 477,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_25",
+    "paper_id": "2006.03243v3",
+    "page": 7,
+    "text": "[References] B. Celik, and A. Swami, \u201cThe limitations of deep learning in adversarial settings,\u201d in IEEE European Symposium on Security and Privacy, 2016. [16] S.-M. Moosavi-Dezfooli, A. Fawzi, and P. Frossard, \u201cDeepfool: a simple and accurate method to fool deep neural networks,\u201d in CVPR, 2016, pp. 2574\u20132582. [17] A. Kurakin, I. Goodfellow, and S. Bengio, \u201cAdversarial examples in the physical world,\u201d arXiv:1607.02533, 2016. [18] S.-M. Moosavi-Dezfooli, A. Fawzi, O. Fawzi, and P. Frossard, \u201cUniver- sal adversarial perturbations,\u201d in CVPR, 2017, pp. 1765\u20131773. [19] H. Shu and H. Zhu, \u201cSensitivity analysis of deep neural networks,\u201d in AAAI Conference on Arti\ufb01cial Intelligence, 2019, pp. 4943\u20134950. [20] R. Novak, Y. Bahri, D. A. Abola\ufb01a, J. Pennington, and J. Sohl-Dickstein, \u201cSensitivity and generalization in neural networks: an empirical study,\u201d in International Conference on Learning Representations, 2018. [21] R. D. Cook, \u201cAssessment of local in\ufb02uence,\u201d Journal of the Royal Statistical Society Series B, vol. 48, no. 2, pp. 133\u2013155, 1986. [22] H. Zhu, J. G. Ibrahim, S. Lee, and H. Zhang, \u201cPerturbation selection and in\ufb02uence measures in local in\ufb02uence analysis,\u201d Annals of Statistics, vol. 35, no. 6, pp. 2565\u20132588, 2007. [23] H. Zhu, J. G. Ibrahim, and N. Tang, \u201cBayesian in\ufb02uence analysis: a geometric approach,\u201d Biometrika, vol. 98, no. 2, pp. 307\u2013323, 2011. [24] A.",
+    "token_count": 510,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_26",
+    "paper_id": "2006.03243v3",
+    "page": 7,
+    "text": "[References] Zhu, J. G. Ibrahim, and N. Tang, \u201cBayesian in\ufb02uence analysis: a geometric approach,\u201d Biometrika, vol. 98, no. 2, pp. 307\u2013323, 2011. [24] A. Nazemi and P. Fieguth, \u201cPotential adversarial samples for white-box attacks,\u201d arXiv:1912.06409, 2019. [25] A. Nguyen, J. Yosinski, and J. Clune, \u201cDeep neural networks are easily fooled: High con\ufb01dence predictions for unrecognizable images,\u201d in CVPR, 2015, pp. 427\u2013436. [26] J. Kennedy and R. Eberhart, \u201cParticle swarm optimization,\u201d in Interna- tional Conference on Neural Networks, vol. 4, 1995, pp. 1942\u20131948. [27] V. G. Gudise and G. K. Venayagamoorthy, \u201cComparison of particle swarm optimization and backpropagation as training algorithms for neural networks,\u201d in IEEE Swarm Intell. Symp., 2003, pp. 110\u2013117. [28] B. Warsito, H. Yasin, and A. Prahutama, \u201cParticle swarm optimization versus gradient based methods in optimizing neural network,\u201d Journal of Physics: Conference Series, vol. 1217, no. 1, 2019. [29] Q. Zhang, K. Wang, W. Zhang, and J. Hu, \u201cAttacking black-box image classi\ufb01ers with particle swarm optimization,\u201d IEEE Access, vol. 7, pp. 158 051\u2013158 063, 2019. [30] R. Mosli, M. Wright, B. Yuan, and Y. Pan, \u201cThey might not be giants: Crafting black-box adversarial examples with fewer queries using particle swarm optimization,\u201d arXiv:1909.07490, 2019. [31] R. Poli, \u201cAnalysis of the publications on the applications of particle swarm optimisation,\u201d J. Artif. Evol. Appl., vol. 2008, p. 685175, 2008. [32] R. Eberhart and Y.",
+    "token_count": 492,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2006.03243v3_chunk_27",
+    "paper_id": "2006.03243v3",
+    "page": 7,
+    "text": "[References] [31] R. Poli, \u201cAnalysis of the publications on the applications of particle swarm optimisation,\u201d J. Artif. Evol. Appl., vol. 2008, p. 685175, 2008. [32] R. Eberhart and Y. Shi, \u201cParticle swarm optimization: developments, applications and resources,\u201d in IEEE CEC, vol. 1, 2001, pp. 81\u201386. [33] Y. Zhang, S. Wang, and G. Ji, \u201cA comprehensive survey on particle swarm optimization algorithm and its applications,\u201d Mathematical Prob- lems in Engineering, vol. 2015, p. 931256, 2015. [34] G. Xu, Q. Cui, X. Shi, H. Ge, Z.-H. Zhan, H. P. Lee, Y. Liang, R. Tai, and C. Wu, \u201cParticle swarm optimization based on dimensional learning strategy,\u201d Swarm Evol. Comput., vol. 45, pp. 33\u201351, 2019. [35] D. Meng, \u201cGenerating deep learning adversarial examples in black-box scenario,\u201d Electronic Design Engineering, vol. 26, pp. 164\u2013173, 2018. [36] D. Meng and H. Chen, \u201cMagnet: a two-pronged defense against adver- sarial examples,\u201d in ACM SIGSAC CCS, 2017, pp. 135\u2013147. [37] A. Dabouei, S. Soleymani, F. Taherkhani, J. Dawson, and N. M. Nasrabadi, \u201cExploiting joint robustness to adversarial perturbations,\u201d in CVPR, 2020, pp. 1122\u20131131.",
+    "token_count": 392,
+    "type": "text",
+    "section": "References"
+  }
+]

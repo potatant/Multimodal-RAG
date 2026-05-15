@@ -1,0 +1,785 @@
+[
+  {
+    "chunk_id": "1912.06732v2_chunk_0",
+    "paper_id": "1912.06732v2",
+    "page": 0,
+    "text": "[Body] ON THE APPROXIMATION OF ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS T. DE RYCK, S. MISHRA, AND D. RAY Abstract. The essentially non-oscillatory (ENO) procedure and its variant, the ENO-SR procedure, are very e\ufb03cient algorithms for interpolating (recon- structing) rough functions. We prove that the ENO (and ENO-SR) procedure are equivalent to deep ReLU neural networks. This demonstrates the ability of deep ReLU neural networks to approximate rough functions to high-order of accuracy. Numerical tests for the resulting trained neural networks show excellent performance for interpolating functions, approximating solutions of nonlinear conservation laws and at data compression.",
+    "token_count": 150,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_1",
+    "paper_id": "1912.06732v2",
+    "page": 0,
+    "text": "[1 Introduction] Rough functions i.e, functions which are at most Lipschitz continuous and could even be discontinuous, arise in a wide variety of problems in physics and engineer- ing. Prominent examples include (weak) solutions of nonlinear partial di\ufb00erential equations. For instance, solutions of nonlinear hyperbolic systems of conservation laws such as the compressible Euler equations of gas dynamics, contain shock waves and are in general discontinuous, [9]. Similarly, solutions to the incompressible Eu- ler equations would well be only H\u00a8older continuous in the turbulent regime, [12]. Moreover, solutions of fully non-linear PDEs such as Hamilton-Jacobi equations are in general Lipschitz continuous, [11]. Images constitute another class of rough or rather piecewise smooth functions as they are often assumed to be no more regular than functions of bounded variation on account of their sharp edges, [5]. Given this context, the e\ufb03cient and robust numerical approximation of rough functions is of great importance. However, classical approximation theory has se- vere drawbacks when it comes to the interpolation (or approximation) of such rough functions. In particular, it is well known that standard linear interpolation pro- cedures degrade to at best \ufb01rst-order of accuracy (in terms of the interpolation mesh width) as soon as the derivative of the underlying function has a singularity, [1] and references therein. This order of accuracy degrades further if the underly- ing function is itself discontinuous. Moreover approximating rough functions with polynomials can lead to spurious oscillations at points of singularity. Hence, the approximation of rough functions poses a formidable challenge. Arti\ufb01cial neural networks, formed by concatenating a\ufb03ne transformations with pointwise application of nonlinearities, have been shown to possess universal ap- proximation properties, [18, 6, 8] and references therein. This implies that for any continuous (even for merely measurable) function, there exists a neural network that approximates it accurately. However, the precise architecture of this network is not speci\ufb01ed in these universality results. Recently in [26], Yarotsky was able to construct deep neural networks with ReLU activation functions and very explicit (T. De Ryck and S. Mishra) Seminar for Applied Mathematics, ETH Z\u00a8urich, R\u00a8amistrasse 101, 8092 Z\u00a8urich, Switzerland (D.",
+    "token_count": 505,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_2",
+    "paper_id": "1912.06732v2",
+    "page": 0,
+    "text": "[1 Introduction] (T. De Ryck and S. Mishra) Seminar for Applied Mathematics, ETH Z\u00a8urich, R\u00a8amistrasse 101, 8092 Z\u00a8urich, Switzerland (D. Ray) University of Southern California, Los Angeles, USA E-mail addresses: tim.deryck@sam.math.ethz.ch, siddhartha.mishra@sam.math.ethz.ch, deepray@usc.edu. 1 arXiv:1912.06732v2  [math.NA]  8 Oct 2020",
+    "token_count": 114,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_3",
+    "paper_id": "1912.06732v2",
+    "page": 1,
+    "text": "[2 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] estimates on the size and parameters of the network, that can approximate Lips- chitz functions to second-order accuracy. Even more surprisingly, in a very recent paper [27], the authors were able to construct deep neural networks with alternat- ing ReLU and Sine activation functions that can approximate Lipschitz (or H\u00a8older continuous) functions to exponential accuracy. The afore-mentioned results of Yarotsky clearly illustrate the power of deep neu- ral networks in approximating rough functions. However, there is a practical issue in the use of these deep neural networks as they are mappings from the space coordinate x \u2208D \u2282Rd to the output f \u2217(x) \u2208R, with the neural network f \u2217 approximating the underlying function f : D \u2192R. Hence, for every given function f, the neural network f \u2217has to be trained i.e, its weights and biases determined by minimizing a suitable loss function with respect to some underlying samples of f, [14]. Although it makes sense to train neural networks to approximate individual functions f in high dimensions, for instance in the context of uncertainty quan- ti\ufb01cation of PDEs, [20] and references therein, doing so for every low-dimensional function is unrealistic. Moreover, in a large number of contexts, the goal of ap- proximating a function is to produce an interpolant \u02dcf, given the vector {f(xi)} at sampling points xi \u2208D as input. Hence, one would like to construct neural net- works that map the full input vector into an output interpolant (or its evaluation at certain sampling points). It is unclear if the function approximation results for neural networks are informative in this particular context. On the other hand, data-dependent interpolation procedures have been devel- oped in the last decades to deal with the interpolation of rough functions. A notable example of these data dependent algorithms is provided by the essentially non-oscillatory (ENO) procedure. First developed in the context of reconstruction of non-oscillatory polynomials from cell averages in [16], ENO was also adapted for interpolating rough functions in [23] and references therein. Once augmented with a sub-cell resolution (SR) procedure of [15], it was proved in [1] that the ENO-SR interpolant also approximated (univariate) Lipschitz functions to second-order ac- curacy.",
+    "token_count": 495,
+    "type": "text",
+    "section": "2 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_4",
+    "paper_id": "1912.06732v2",
+    "page": 1,
+    "text": "[2 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Once augmented with a sub-cell resolution (SR) procedure of [15], it was proved in [1] that the ENO-SR interpolant also approximated (univariate) Lipschitz functions to second-order ac- curacy. Moreover, ENO was shown to satisfy a subtle non-linear stability property, the so-called sign property, [13]. Given these desirable properties, it is not sur- prising that the ENO procedure has been very successfully employed in a variety of contexts, ranging from the numerical approximation of hyperbolic systems of conservation laws [16] and Hamilton-Jacobi equations [24] to data compression in image processing, [17, 1, 2] and references therein. Given the ability of neural networks as well as ENO algorithms to approximate rough functions accurately, it is natural to investigate connections between them. This is the central premise of the current paper, where we aim to reinterpret ENO (and ENO-SR) algorithms in terms of deep neural networks. We prove the following results, \u2022 We prove that for any order, the ENO interpolation (and the ENO recon- struction) procedure can be cast as a suitable deep ReLU neural network. \u2022 We prove that a variant of the piecewise linear ENO-SR (sub-cell resolution) procedure of [15] can also be cast as a deep ReLU neural network. Thus, we prove that there exists a deep ReLU neural network that approximates piecewise smooth (say Lipschitz) functions to second-order accuracy. \u2022 The above theorems provide the requisite architecture for the resulting deep neural networks and we train them to obtain what we term as DeLENO (deep learning ENO) approximation procedures for rough functions. We test this procedure in the context of numerical methods for conservation laws and for data and image compression. APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 3 Thus, our results reinforce the enormous abilities of deep ReLU neural networks to approximate functions, in particular rough functions and add a di\ufb00erent perspective to many existing results on approximation with ReLU networks.",
+    "token_count": 435,
+    "type": "text",
+    "section": "2 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_5",
+    "paper_id": "1912.06732v2",
+    "page": 2,
+    "text": "[2 Deep neural networks] In statistics, machine learning, numerical mathematics and many other scienti\ufb01c disciplines, the goal of a certain task can often be reduced to the following. We consider a (usually unknown) function L : D \u2282Rm \u2192Rn and we assume access to a (\ufb01nite) set of labelled data S \u2282{(X, L(X)) : X \u2208D}, using which we wish to select an approximation \u02c6L from a parametrized function class {L\u03b8 : \u03b8 \u2208\u0398} that predicts the outputs of L on D with a high degree of accuracy. One possible function class is that of deep neural networks (DNNs). In particular, we consider multilayer perceptrons (MLPs) in which the basic computing units (neurons) are stacked in multiple layers to form a feedforward network. The input is fed into the source layer and \ufb02ows through a number of hidden layers to the output layer. An example of an MLP with two hidden layers is shown in Figure 1. In our terminology, an MLP of depth L consists of an input layer, L \u22121 hid- den layers and an output layer. We denote the vector fed into the input layer by X = Z0. The l-th layer (with nl neurons) receives an input vector Zl\u22121 \u2208Rnl\u22121 and transforms it into the vector Zl \u2208Rnl by \ufb01rst applying an a\ufb03ne linear trans- formation, followed by a component-wise (non-linear) activation function Al, (2.1) Zl = Al(W lZl\u22121 + bl), W l \u2208Rnl\u00d7nl\u22121, bl \u2208Rnl, 1 \u2a7dl \u2a7dL, with Zl serving as the input for the (l +1)-th layer. For consistency, we set n0 = m and nL = n. In (2.1), W l and bl are respectively known as the weights and biases associated with the l-th layer. The parameter space \u0398 then consists of all possible weights and biases. A neural network is said to be deep if L \u2a7e3 and such a deep neural network (DNN) is denoted as a ReLU DNN if the activation functions are de\ufb01ned by the very popular recti\ufb01ed linear (ReLU) function,",
+    "token_count": 491,
+    "type": "text",
+    "section": "2 Deep neural networks"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_6",
+    "paper_id": "1912.06732v2",
+    "page": 2,
+    "text": "[2 Deep neural networks] A neural network is said to be deep if L \u2a7e3 and such a deep neural network (DNN) is denoted as a ReLU DNN if the activation functions are de\ufb01ned by the very popular recti\ufb01ed linear (ReLU) function, (2.2) Al(Z) = (Z)+ = max(0, Z) for 1 \u2a7dl \u2a7dL \u22121 and AL(Z) = Z. Depending on the nature of the problem, the output of the ANN may have to X = Z0 Z1 Z2 Z3 Act. fn Act. fn Out. fn \u02c6Y Source Layer Hidden Layer 1 Hidden Layer 2 Output Layer Figure 1. An MLP with 2 hidden layers. The source layer trans- mits the signal X to the \ufb01rst hidden layer. The \ufb01nal output of the network is \u02c6Y . pass through an output function S to convert the signal into a meaningful form. In classi\ufb01cation problems, a suitable choice for such an output function would be the softmax function (2.3) S(x) : Rn \u2192Rn : x 7\u2192 ex1 Pn j=1 exj , . . . , exn Pn j=1 exj ! .",
+    "token_count": 270,
+    "type": "text",
+    "section": "2 Deep neural networks"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_7",
+    "paper_id": "1912.06732v2",
+    "page": 3,
+    "text": "[4 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] This choice ensures that the \ufb01nal output vector \u02c6Y = S(ZL) satis\ufb01es Pn j=1 \u02c6Yj = 1 and 0 \u2a7d\u02c6Yj \u2a7d1 for all 1 \u2a7dj \u2a7dn, which allows \u02c6Yj to be viewed as the probability that the input Z0 belongs to the j-th class. Note that the class predicted by the network is arg maxj \u02c6Yj. For regression problems, no additional output function is needed. Remark 2.1. It is possible that multiple classes have the largest probability. In this case, the predicted class can be uniquely de\ufb01ned as min arg maxj{ \u02c6Yj}, following the usual coding conventions. Also note that the softmax function only contributes towards the interpretability of the network output and has no e\ufb00ect on the predicted class, that is, min arg max j { \u02c6Yj} = min arg max j {ZL j }. This observation will be used at a later stage. The expressive power of ReLU neural networks, in particular their capabil- ity of approximating rough functions, has already been demonstrated in litera- ture [22, 27]. In practice however, there is a major issue in this approach when used to approximate an unknown function f : D \u2286R \u2192R based on a \ufb01nite set S \u2282{(x, f(x)) : x \u2208D}, as for each individual function f a new neural network has to be found. This network (or an approximation) is found by the process of training the network. The computational cost is signi\ufb01cantly higher than that of other classical regression methods in low dimensions, which makes this approach rather impractical, at least for functions in low dimensions. This motivates us to investigate how one can obtain a neural network that takes input in D and produces an output interpolant, or rather its evaluation at certain sample points. Such a network primarily depends only on the training data S and can be reused for each individual function, thereby drastically reducing the computational cost. Instead of creating an entirely novel data-dependent interpolation procedure, we base ourselves in this paper on the essentially non-oscillatory (ENO) interpolation framework of [16, 15], which we introduce in the next section.",
+    "token_count": 493,
+    "type": "text",
+    "section": "4 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_8",
+    "paper_id": "1912.06732v2",
+    "page": 3,
+    "text": "[3 ENO framework for interpolating rough functions] In this section, we explore the essentially non-oscillatory (ENO) interpolation framework [16, 15], on which we will base our theoretical results of later sections. Although the ENO procedure has its origins in the context of the numerical approx- imation of solutions of hyperbolic conservation laws, this data-dependent scheme has also proven its use for the interpolation of rough functions [23]. 3.1. ENO interpolation. We \ufb01rst focus on the original ENO procedure, as intro- duced in [16]. This procedure can attain any order of accuracy for smooth functions, but reduces to \ufb01rst-order accuracy for functions that are merely Lipschitz continu- ous. In particular, the ENO-p interpolant is p-th order accurate in smooth regions and suppresses the appearance of spurious oscillations in the vicinity of points of discontinuity. In the following, we describe the main idea behind this algorithm. Let f be a function on \u2126= [c, d] \u2282R that is at least p times continuously di\ufb00erentiable. We de\ufb01ne a sequence of nested uniform grids {T k}K k=0 on \u2126, where (3.1) T k = {xk i }Nk i=0, Ik i = [xk i\u22121, xk i ], xk i = c + ihk, hk = (d \u2212c) Nk , Nk = 2kN0, for 0 \u2a7di \u2a7dNk, 0 \u2a7dk \u2a7dK and some positive integer N0. Furthermore we de\ufb01ne f k = {f(x) : x \u2208T k}, f k i = f(xk i ) and we let f k \u2212p+2, ..., f k \u22121 and f k Nk+1, ...f k Nk+p\u22122 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 5 be suitably prescribed ghost values. We are interested in \ufb01nding an interpolation operator Ihk such that Ihkf(x) = f(x) for x \u2208T k and \r\rIhkf \u2212f \r\r \u221e= O(hp k) for k \u2192\u221e.",
+    "token_count": 476,
+    "type": "text",
+    "section": "3 ENO framework for interpolating rough functions"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_9",
+    "paper_id": "1912.06732v2",
+    "page": 4,
+    "text": "[3 ENO framework for interpolating rough functions] be suitably prescribed ghost values. We are interested in \ufb01nding an interpolation operator Ihk such that Ihkf(x) = f(x) for x \u2208T k and \r\rIhkf \u2212f \r\r \u221e= O(hp k) for k \u2192\u221e. In standard approximation theory, this is achieved by de\ufb01ning Ihkf on Ik i as the unique polynomial pk i of degree p\u22121 that agrees with f on a chosen set of p points, including xk i\u22121 and xk i . The linear interpolant (p = 2) can be uniquely obtained using the stencil {xk i\u22121, xk i }. However, there are several candidate stencils to choose from when p > 2. The ENO interpolation procedure considers the stencil sets Sr i = {xk i\u22121\u2212r+j}p\u22121 j=0, 0 \u2a7dr \u2a7dp \u22122, where r is called the (left) stencil shift. The smoothest stencil is then selected based on the local smoothness of f using Newton\u2019s undivided di\ufb00erences. These are inductively de\ufb01ned in the following way. Let \u22060 j = f k i+j for \u2212p + 1 \u2a7dj \u2a7dp \u22122 and 0 \u2a7di \u2a7dNk. We can then de\ufb01ne \u2206s j = ( \u2206s\u22121 j \u2212\u2206s\u22121 j\u22121 for s odd \u2206s\u22121 j+1 \u2212\u2206s\u22121 j for s even. Algorithm 1 describes how the stencil shift r can be obtained using these undivided di\ufb00erences. Note that r uniquely de\ufb01nes the polynomial pk i . We can then write the \ufb01nal interpolant as Ihkf(x) = Nk X i=1 pk i (x)1[xk i\u22121,xk i )(x). This interpolant can be proven to be total-variation bounded (TVB), which guar- antees the disappearance of spurious oscillations (e.g. near discontinuities) when the grid is re\ufb01ned. This property motivates the use of the ENO framework over standard techniques for the interpolation of rough functions. In many applications, one is only interested in predicting the values of f k+1 given f k.",
+    "token_count": 509,
+    "type": "text",
+    "section": "3 ENO framework for interpolating rough functions"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_10",
+    "paper_id": "1912.06732v2",
+    "page": 4,
+    "text": "[3 ENO framework for interpolating rough functions] This property motivates the use of the ENO framework over standard techniques for the interpolation of rough functions. In many applications, one is only interested in predicting the values of f k+1 given f k. In this case, there is no need to calculate Ihkf and evaluate it on T k+1. Instead, one can use Lagrangian interpolation theory to see that there exist \ufb01xed coe\ufb03cients Cp r,j such that Ihkf(xk+1 2i\u22121) = p\u22121 X j=0 Cp rk i ,jf k i\u2212rk i +j for 1 \u2a7di \u2a7dNk and Ihkf(xk+1 2i ) = f k+1 2i = f k i for 0 \u2a7di \u2a7dNk, (3.2) where rk i is the stencil shift corresponding to the smoothest stencil for interval Ik i . The coe\ufb03cients Cp r,j are listed in Table 5 in Appendix B. Remark 3.1. ENO was initially introduced by [16] for high-order accurate piece- wise polynomial reconstruction, given cell averages of a function. This allows the development of high-order accurate numerical methods for hyperbolic conservation laws, the so-called ENO schemes. ENO reconstruction can be loosely interpreted as ENO interpolation applied to the primitive function and is discussed in Appendix A. Remark 3.2. The prediction of f k+1 from f k can be framed in the context of multi-resolution representations of functions, which are useful for data compression [17]. As we will use ENO interpolation for data compression in Section 6, we refer to Appendix C for details on multi-resolution representations.",
+    "token_count": 361,
+    "type": "text",
+    "section": "3 ENO framework for interpolating rough functions"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_11",
+    "paper_id": "1912.06732v2",
+    "page": 5,
+    "text": "[6 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Algorithm 1: ENO interpolation stencil selection Input: ENO order p, input array \u22060 = {f k i+j}p\u22122 j=\u2212p+1, for any 0 \u2a7di \u2a7dNk. Output: Stencil shift r. Evaluate Newton undivided di\ufb00erences: for j = 1 to p \u22121 do \u2206j = \u2206j\u22121[2 : end] \u2212\u2206j\u22121[1 : end \u22121] Find shift: r = 0 for j = 2 to p \u22121 do if |\u2206j[p \u22122 \u2212r]| < |\u2206j[p \u22121 \u2212r]| then r = r + 1 return r 3.2. An adapted second-order ENO-SR algorithm. Even though ENO is able to interpolate rough functions without undesirable side e\ufb00ects (e.g. oscillations near discontinuities), there is still room for improvement. By itself, the ENO interpo- lation procedure degrades to \ufb01rst-order accuracy for piecewise smooth functions i.e, functions with a singularity in the second derivative. However, following [15], one can use sub-cell resolution (SR), together with ENO interpolation, to obtain a second-order accurate approximation of such functions. We propose a simpli\ufb01ed variant of the ENO-SR procedure from [1] and prove that it is still second-order accurate. In the following, we assume f to be a continuous function that is two times di\ufb00erentiable except at a single point z where the \ufb01rst derivative has a jump of size [f \u2032] = f \u2032(z+) \u2212f \u2032(z\u2212). We use the notation introduced in Section 3.1. The \ufb01rst step of the adapted second-order ENO-SR algorithm is to label intervals that might contain the singular point z as bad (B), other intervals get the label good (G). We use second-order di\ufb00erences (3.3) \u22062 hf(x) := f(x \u2212h) \u22122f(x) + f(x + h) as smoothness indicators. The rules of the ENO-SR detection mechanism are the following: (1) The intervals Ik i\u22121 and Ik i are labelled B if",
+    "token_count": 492,
+    "type": "text",
+    "section": "6 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_12",
+    "paper_id": "1912.06732v2",
+    "page": 5,
+    "text": "[6 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] (3.3) \u22062 hf(x) := f(x \u2212h) \u22122f(x) + f(x + h) as smoothness indicators. The rules of the ENO-SR detection mechanism are the following: (1) The intervals Ik i\u22121 and Ik i are labelled B if |\u22062 hkf(xk i\u22121)| > max n=1,2,3|\u22062 hkf(xk i\u22121\u00b1n)|. (2) Interval Ik i is labelled B if |\u22062 hkf(xk i )| > max n=1,2|\u22062 hkf(xk i+n)| and |\u22062 hkf(xk i\u22121)| > max n=1,2|\u22062 hkf(xk i\u22121\u2212n)|. (3) All other intervals are labelled G. xi\u22123 xi\u22122 xi\u22121 xi xi+1 xi+2 G Ii\u22122 Ii\u22121 Ii Ii+1 Ii+2 fi\u22123 fi\u22122 fi\u22121 fi fi+1 fi+2 y xi\u22123 xi\u22122 xi\u22121 xi xi+1 xi+2 B Ii\u22122 Ii\u22121 Ii Ii+1 Ii+2 fi\u22123 fi\u22122 fi\u22121 fi fi+1 fi+2 Figure 2. Visualization of the second-order ENO-SR algorithm in the case where an interval is labelled as good (left) and bad (right). The superscript k was omitted for clarity. APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 7 Note that neither detection rule implies the other and that an interval can be labelled B by both rules at the same time. In the following, we will denote by pk i : [c, d] \u2192R the linear interpolation of the endpoints of Ik i . The rules of the interpolation procedure are stated below, a visualization of the algorithm can be found in Figure 2. (1) If Ik i was labelled as G, then we take the linear interpolation on this interval as approximation for f, Ihk i f(x) = pk i (x). (2) If Ik i was labelled as B, we use pk i\u22122 and pk i+2 to predict the location of the singularity. If both lines intersect at a single point y, then we de\ufb01ne",
+    "token_count": 503,
+    "type": "text",
+    "section": "6 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_13",
+    "paper_id": "1912.06732v2",
+    "page": 6,
+    "text": "[6 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Ihk i f(x) = pk i (x). (2) If Ik i was labelled as B, we use pk i\u22122 and pk i+2 to predict the location of the singularity. If both lines intersect at a single point y, then we de\ufb01ne Ihk i f(x) = pk i\u22122(x)1[c,max{y,c})(x) + pk i+2(x)1[min{y,d},d](x). The relation between this intersection point y and the singularity z is quan- ti\ufb01ed by Lemma D.3. If the two lines do not intersect, we treat Ik i as a good interval and let Ihk i f(x) = pk i (x). The theorem below states that our adaptation of ENO-SR is indeed second-order accurate. Theorem 3.3. Let f be a globally continuous function with a bounded second deriv- ative on R\\{z} and a discontinuity in the \ufb01rst derivative at a point z. The adapted ENO-SR interpolant Ihf satis\ufb01es \r\rf \u2212Ihf \r\r \u221e\u2a7dCh2 sup R\\{z} |f \u2032\u2032| for all h > 0, with C > 0 independent of f. Proof. The proof is an adaptation of the proof of Theorem 1 in [1] and can be found in Appendix D. \u25a1",
+    "token_count": 304,
+    "type": "text",
+    "section": "6 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_14",
+    "paper_id": "1912.06732v2",
+    "page": 6,
+    "text": "[4 ENO as a ReLU DNN] As mentioned in the introduction, we aim to recast the ENO interpolation al- gorithm from Section 3.1 as a ReLU DNN. Our \ufb01rst approach to this end begins by noticing that the crucial step of the ENO procedure is determining the correct stencil shift. Given the stencil shift, the retrieval of the ENO interpolant is straight- forward. ENO-p can therefore be interpreted as a classi\ufb01cation problem, with the goal of mapping an input vector (the evaluation of a certain function on a number of points) to one of the p \u22121 classes (the stencil shifts). We now present one of the main results of this paper. The following theorem states that the stencil selection of p-th order ENO interpolation can be exactly obtained by a ReLU DNN for every order p. The stencil shift can be obtained from the network output by using the default output function for classi\ufb01cation problems (cf. Remark 2.1). Theorem 4.1. There exists a ReLU neural network consisting of p+ l log2 \u0000 p\u22122 \u230ap\u22122 2 \u230b \u0001m hidden layers, that takes input \u22060 = {f k i+j}p\u22122 j=\u2212p+1 and leads to exactly the same stencil shift as the one obtained by Algorithm 1. Proof. We \ufb01rst sketch an intuitive argument why there exists a ReLU DNN that, after applying min arg max, leads to the ENO-p stencil shift. Algorithm 1 maps every input stencil \u22060 \u2208[c, d]2p\u22122 to a certain stencil shift r. A more careful look at the algorithm reveals that the input space [c, d]2p\u22122 can be partioned into polytopes such that the interior of every polytope is mapped to one of the p \u22121 possible stencil shifts. Given that every ReLU DNN is a continuous, piecewise a\ufb03ne function (e.g. [4]), one can construct for every i \u2208{0, . . . , p\u22122} a ReLU DNN",
+    "token_count": 444,
+    "type": "text",
+    "section": "4 ENO as a ReLU DNN"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_15",
+    "paper_id": "1912.06732v2",
+    "page": 7,
+    "text": "[8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] \u03c6i : [c, d]2p\u22122 \u2192R that is equal to 0 on the interior of every polytope corresponding to stencil shift i and that is strictly smaller than 0 on the interior of every polytope not corresponding to stencil shift i. It is then clear that (4.1) min arg max{\u03c60, . . . , \u03c6p\u22122} \u22121 corresponds to the ENO stencil shift on the interiors of all polytopes. Thanks to the minimum in (4.1), it also corresponds to the unique stencil shift from Algorithm 3.2 on the faces of the polytopes, where multiple \u03c6i are equal to zero. The claim then follows from the fact that the mapping \u22060 7\u2192(\u03c60(\u22060), . . . , \u03c6p\u22122(\u22060)) can be written as a ReLU DNN. In what follows, we present a more constructive proof that sheds light on the architecture that is needed to represent ENO and the sparsity of the corresponding weights. In addition, a technique to replace the Heaviside function (as in Algorithm 1) is used. Recall that we look for the ENO stencil shift r := rk i corresponding to the interval Ik i . Let k \u2208N and de\ufb01ne \u22060 j = f k i+j for \u2212p + 1 \u2a7dj \u2a7dp \u22122 and 0 \u2a7di \u2a7dNk, where f k \u2212p+1, . . . , f k \u22121 and f k Nk+1, . . . , f k Nk+p\u22122 are suitably de\ufb01ned ghost values. Following Section 3.1, we de\ufb01ne \u2206s j = \u2206s\u22121 j \u2212\u2206s\u22121 j\u22121 for s odd and \u2206s j = \u2206s\u22121 j+1 \u2212\u2206s\u22121 j for s even, and with \u2206s we denote the vector consisting of all \u2206s j for all applicable j. In what follows, we use Y l and Zl to denote the values of the l-th layer of the neural network before and after activation, respectively. We use the notation Xl for an auxiliary vector needed to calculate Y l. Step 1. Take the input to the network to be",
+    "token_count": 499,
+    "type": "text",
+    "section": "8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_16",
+    "paper_id": "1912.06732v2",
+    "page": 7,
+    "text": "[8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] In what follows, we use Y l and Zl to denote the values of the l-th layer of the neural network before and after activation, respectively. We use the notation Xl for an auxiliary vector needed to calculate Y l. Step 1. Take the input to the network to be Z0 = [\u22060 \u2212p+1, . . . , \u22060 p\u22122] \u2208R2(p\u22121). These are all the candidate function values considered in Algorithm 1. Step 2. We want to obtain all quantities \u2206s j that are compared in Algorithm 1, as shown in Figure 3. We therefore choose the \ufb01rst layer (before activation) to be Y 1 = \u0014 Y\u2206 \u2212Y\u2206 \u0015 \u2208R2M where Y\u2206= \uf8ee \uf8ef\uf8f0 \u22062 0 \u22062 \u22121 ... \uf8f9 \uf8fa\uf8fb\u2208RM is the vector of all the terms compared in Algorithm 1 and M = p(p\u22121) 2 \u22121. Note that every undivided di\ufb00erence is a linear combination of the network input. Therefore one can obtain Y 1 from Z0 by taking a null bias vector and weight matrix W 1 \u2208 R2M\u00d7(2p\u22122). After applying the ReLU activation function, we obtain Z1 = \u0014 (Y\u2206)+ (\u2212Y\u2206)+ \u0015 . Step 3. We next construct a vector X2 \u2208RL, where L = (p\u22122)(p\u22121) 2 , that contains all the quantities of the if-statement in Algorithm 1. This is ensured by setting, X2 = \uf8ee \uf8ef\uf8ef\uf8ef\uf8f0 |\u22062 \u22121| \u2212|\u22062 0| |\u22063 0| \u2212|\u22063 1| |\u22063 \u22121| \u2212|\u22063 0| ... \uf8f9 \uf8fa\uf8fa\uf8fa\uf8fb. Keeping in mind that |a| = (a)+ + (\u2212a)+ for a \u2208R we see that there is a matrix f W 2 \u2208RL\u00d72M such that X2 = f W 2Z1. We wish to quantify for each component of X2 whether it is strictly negative or not (cf. the if-statement of Algorithm 1).",
+    "token_count": 512,
+    "type": "text",
+    "section": "8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_17",
+    "paper_id": "1912.06732v2",
+    "page": 8,
+    "text": "[8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] We wish to quantify for each component of X2 whether it is strictly negative or not (cf. the if-statement of Algorithm 1). For APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 9 \u22060 0 \u22060 \u22121 \u22060 \u22122 \u22060 \u2212p+1 \u22060 1 \u22060 p\u22122 ... ... \u22061 0 \u22061 \u22121 \u22061 \u2212p+2 \u22061 1 \u22061 p\u22122 ... ... \u22062 0 \u22062 \u22121 \u22062 \u2212p+2 \u22062 p\u22123 ... ... \u22063 0 \u22063 \u22121 \u22063 1 ... ... ... \u2206p\u22121 Figure 3. Only undi- vided di\ufb00erences in the shaded region are com- pared in Algorithm 1. N1 N2 N3 N4 N5 N6 ... ... NL\u2212p+3 . . . . . . NL r = 0 1 . . . p \u22123 p \u22122 +1 \u22121 +1 \u22121 +1 \u22121 +1 \u22121 +1 \u22121 Figure 4. Arrange- ment of N1, . . . , NL into directed acyclic graph. this reason, we de\ufb01ne the functions H1 : R \u2192R and H2 : R \u2192R by H1(x) = \uf8f1 \uf8f4 \uf8f2 \uf8f4 \uf8f3 0 x \u2a7d\u22121 x + 1 \u22121 < x < 0 1 x \u2a7e0 and H2(x) = \uf8f1 \uf8f4 \uf8f2 \uf8f4 \uf8f3 \u22121 x \u2a7d0 x \u22121 0 < x < 1 0 x \u2a7e1 . The key property of these functions is that H1 and H2 agree with the Heaviside function on x > 0 and x < 0, respectively. When x = 0 the output is respectively +1 or \u22121. Now note that H1(x) = (x+1)+ \u2212(x)+ and H2(x) = (x)+ \u2212(x\u22121)+ \u22121. This motivates us to de\ufb01ne Y 2 = \uf8ee \uf8f0 X2 + 1 X2 X2 \u22121 \uf8f9 \uf8fb\u2208R3L,",
+    "token_count": 512,
+    "type": "text",
+    "section": "8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_18",
+    "paper_id": "1912.06732v2",
+    "page": 8,
+    "text": "[8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] This motivates us to de\ufb01ne Y 2 = \uf8ee \uf8f0 X2 + 1 X2 X2 \u22121 \uf8f9 \uf8fb\u2208R3L, which can be obtained from Z1 by taking weight matrix W 2 \u2208R3L\u00d72M and bias vector b2 \u2208R3L, W 2 = \uf8eb \uf8ed \uf8ee \uf8f0 1 1 1 \uf8f9 \uf8fb\u2297IL \uf8f6 \uf8f8\u00b7 f W 2 and b2 j = \uf8f1 \uf8f4 \uf8f2 \uf8f4 \uf8f3 1 1 \u2a7dj \u2a7dL 0 L + 1 \u2a7dj \u2a7d2L \u22121 2L + 1 \u2a7dj \u2a7d3L where IL denotes the L \u00d7 L unit matrix. After activation we obtain Z2 = (Y 2)+ = (W 2Z1 + b2)+. Step 4. We \ufb01rst de\ufb01ne X3 \u2208R2L by X3 j = ( H1(X2 j ) = Z2 j \u2212Z2 L+j 1 \u2a7dj \u2a7dL H2(X2 j\u2212L) = Z2 j \u2212Z2 L+j \u22121 L + 1 \u2a7dj \u2a7d2L. This is clearly for every j an a\ufb03ne transformation of the entries of Z2. For this reason there exist a matrix f W 3 \u2208R2L\u00d73L and a bias vector \u02dcb3 \u2208R2L such that X3 = f W 3Z2 + \u02dcb3. In order to visualize the next steps, we arrange the elements of X3 in a triangular directed acyclic graph, shown in Figure 4, where every node Nj corresponds to the tuple (X3 j , X3 j+L) = (H1(X2 j ), H2(X2 j )). We note that this tuple is either of the form (+1, H2(X2 j )) or (H1(X2 j ), \u22121). Algorithm 1 is equivalent to \ufb01nding a path from the top node to one of the bins on the bottom. Starting from N1, we move to the closest element to the right in the row below (i.e.",
+    "token_count": 505,
+    "type": "text",
+    "section": "8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_19",
+    "paper_id": "1912.06732v2",
+    "page": 8,
+    "text": "[8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Algorithm 1 is equivalent to \ufb01nding a path from the top node to one of the bins on the bottom. Starting from N1, we move to the closest element to the right in the row below (i.e. N2) if N1 is of the form (+1, H2(X2 j )). If N1 is of the form (H1(X2 j ), \u22121), we move to the",
+    "token_count": 88,
+    "type": "text",
+    "section": "8 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_20",
+    "paper_id": "1912.06732v2",
+    "page": 9,
+    "text": "[10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] closest element to the left in the row below (i.e. N3). If N1 is of the form (+1, \u22121), then it is not important in which direction we move. Both paths lead to a suitable ENO stencil shift. Repeating the same procedure at each row, one ends up in one of the p \u22121 bins at the bottom representing the stencil shift r. There are 2p\u22122 paths from the top to one of the bins at the bottom. In order to represent the path using a (p \u22122)-tuple of entries of X3, one needs to choose between H1(X2 j ) and H2(X2 j ) at every node of the path, leading to 2p\u22122 variants of each path. At least one of these variants only takes the values +1 and \u22121 on the nodes and is identical to the path described above; this is the variant we wish to select. Counting all variants, the total number of paths is 22p\u22124. Consider a path P = (X3 j1, . . . , X3 jp\u22122) that leads to bin r. We de\ufb01ne for this path a weight vector W \u2208{\u22121, 0, 1}2L whose elements are set as Wj = \uf8f1 \uf8f4 \uf8f2 \uf8f4 \uf8f3 +1 if X3 j = +1 and j = js for some 1 \u2a7ds \u2a7dp \u22122 \u22121 if X3 j = \u22121 and j = js for some 1 \u2a7ds \u2a7dp \u22122 0 otherwise. For this particular weight vector and for any possible X3 \u2208R2L we have W \u00b7 X3 \u2a7d p \u22122, with equality achieved if and only if the entries of X3 appearing in P are assigned the precise values used to construct W. One can construct such a weight vector for each of the 22p\u22124 paths. We next construct the weight matrix c W 3 \u2208 R22p\u22124\u00d72L in such a way that the \ufb01rst 2p\u22122 \u00b7 \u0000p\u22122 0 \u0001 rows correspond to the weight vectors for paths reaching r = 0, the next 2p\u22122 \u00b7 \u0000p\u22122 1 \u0001 for paths reaching r = 1 et cetera.",
+    "token_count": 500,
+    "type": "text",
+    "section": "10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_21",
+    "paper_id": "1912.06732v2",
+    "page": 9,
+    "text": "[10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] We also construct the bias vector \u02c6b3 \u2208R22p\u22124 by setting each element to p \u22122 and we de\ufb01ne \u02c6X3 = c W 3X3 + \u02c6b3 = c W 3(f W 3Z2 + \u02dcb3) + \u02c6b3. By construction, \u02c6X3 j = 2p \u22124 if and only if path j corresponds to a suitable ENO stencil shift, otherwise 0 \u2a7d\u02c6X3 j < 2p \u22124. Step 5. Finally we de\ufb01ne the \ufb01nal output vector by taking the maximum of all components of \u02c6X3 that correspond to the same bin, \u02c6Yj = max ( \u02c6X3 1 + 2p\u22122 \u00b7 j\u22122 X k=0 \u0012p \u22122 k \u0013! , . . . , \u02c6X3 2p\u22122 \u00b7 j\u22121 X k=0 \u0012p \u22122 k \u0013!) , for j = 1, . . . , p \u22121 and where \u02c6X3(j) := \u02c6X3 j . Note that \u02c6Yj is the maximum of 2p\u22122 \u00b7 \u0000p\u22122 j\u22121 \u0001 real positive numbers. Using the observation that max{a, b} = (a)+ + (b\u2212a)+ for a, b \u2a7e0, one \ufb01nds that the calculation of \u02c6Y requires p\u22122+ l log2 \u0000 p\u22122 \u230ap\u22122 2 \u230b \u0001m additional hidden layers. By construction, it is true that \u02c6Yj = 2p \u22124 if and only if the (j \u22121)-th bin is reached. Furthermore, \u02c6Yj < 2p \u22124 if the (j \u22121)-th bin is not reached. The set of all suitable stencil shifts R and the unique stencil shift r from Algorithm 1 are then respectively given by (4.2) R = argmaxj \u02c6Yj \u22121 and r = min R = min argmaxj \u02c6Yj \u22121, where for classi\ufb01cation problems, min argmax is the default output function to obtain the class from the network output (see Remark 2.1). \u25a1 Remark 4.2.",
+    "token_count": 511,
+    "type": "text",
+    "section": "10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_22",
+    "paper_id": "1912.06732v2",
+    "page": 10,
+    "text": "[10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] where for classi\ufb01cation problems, min argmax is the default output function to obtain the class from the network output (see Remark 2.1). \u25a1 Remark 4.2. The neural network constructed in the above theorem is local in the sense that for each cell, it provides a stencil shift. These local neural networks can be concatenated to form a single neural network that takes as its input, the vector f k of sampled values and returns the vector of interpolated values that approximates f k+1. The global neural network combines the output stencil shift of each local neural network with a simple linear mapping (3.2). APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 11 Although the previous theorem provides a network architecture for every order p, the obtained networks are excessively large for small p. We therefore present alternative constructions for ENO interpolation of orders p = 3, 4. Algorithm 1 for p = 3 can be exactly represented by the following ReLU network with a single hidden layer, whose input is given by X = (\u22060 \u22122, \u22060 \u22121, \u22060 0, \u22060 1)\u22a4. The \ufb01rst hidden layer is identical to the one described in the original proof of Theorem 4.1 for p = 4, with a null bias vector and W 1 \u2208R4\u00d74, (4.3) W 1 = \uf8eb \uf8ec \uf8ec \uf8ed 0 1 \u22122 1 1 \u22122 1 0 0 \u22121 2 \u22121 \u22121 2 \u22121 0 \uf8f6 \uf8f7 \uf8f7 \uf8f8, b1 = \uf8eb \uf8ec \uf8ec \uf8ed 0 0 0 0 \uf8f6 \uf8f7 \uf8f7 \uf8f8. The weights and biases of the output layer are (4.4) W 2 = \u0012\u22121 1 \u22121 1 1 \u22121 1 \u22121 \u0013 , b2 = \u00120 0 \u0013 . The resulting network output is \u02c6Y = \u0012|\u22062 \u22121| \u2212|\u22062 0| |\u22062 0| \u2212|\u22062 \u22121| \u0013 , from which the ENO stencil shift can then be determined using (4.2).",
+    "token_count": 500,
+    "type": "text",
+    "section": "10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_23",
+    "paper_id": "1912.06732v2",
+    "page": 10,
+    "text": "[10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] \u0013 . The resulting network output is \u02c6Y = \u0012|\u22062 \u22121| \u2212|\u22062 0| |\u22062 0| \u2212|\u22062 \u22121| \u0013 , from which the ENO stencil shift can then be determined using (4.2). For p = 4, Algorithm 1 can be represented by following ReLU network with 3 hidden layers, whose input is given by X = (\u22060 \u22123, \u22060 \u22122, \u22060 \u22121, \u22060 0, \u22060 1, \u22060 2)\u22a4. The \ufb01rst hidden layer is identical to the one described in the original proof of Theorem 4.1 for p = 4, with a null bias vector and W 1 \u2208R10\u00d76, (4.5) W 1 = f W 1 \u2212f W 1 ! \u2208R10\u00d76 where f W 1 = \uf8eb \uf8ec \uf8ec \uf8ec \uf8ec \uf8ed 0 0 1 \u22122 1 0 0 1 \u22122 1 0 0 0 0 \u22121 3 \u22123 1 0 \u22121 3 \u22123 1 0 \u22121 3 \u22123 1 0 0 \uf8f6 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f8 . The second hidden layer has a null bias vector and the weight matrix (4.6) W 2 = f W 2 \u2212f W 2 ! \u2208R6\u00d710 where f W 2 = \u00001 1\u0001 \u2297 \uf8eb \uf8ed \u22121 1 0 0 0 0 0 \u22121 1 0 0 0 0 \u22121 1 \uf8f6 \uf8f8. Note that f W 2 \u2208R3\u00d710 is as in the original proof of Theorem 4.1 for p = 4. The third hidden layer and the output layer both have a null bias vector and their weights are respectively given by, (4.7) W 3 = \uf8eb \uf8ec \uf8ec \uf8ed",
+    "token_count": 471,
+    "type": "text",
+    "section": "10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_24",
+    "paper_id": "1912.06732v2",
+    "page": 10,
+    "text": "[10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] The third hidden layer and the output layer both have a null bias vector and their weights are respectively given by, (4.7) W 3 = \uf8eb \uf8ec \uf8ec \uf8ed 1 1 1 0 0 1 1 0 1 0 1 1 \u22121 1 0 1 0 \u22121 0 1 0 1 1 1 \uf8f6 \uf8f7 \uf8f7 \uf8f8 and W 4 = \uf8eb \uf8ed 1 0 0 0 0 1 1 0 0 0 0 1 \uf8f6 \uf8f8. After an elementary, yet tedious case study, one can show that the shift can again be determined using (4.2). Remark 4.3. Similarly, one can show that the stencil selection algorithm for ENO reconstruction (Algorithm 2 in Appendix A) for p = 2 can be exactly represented by a ReLU DNN with one hidden layer of width 4. The input and output dimension are 3 and 2, respectively. For p = 3, Algorithm 2 can be shown to correspond to a ReLU DNN with three hidden layers of dimensions (10, 6, 4). Input and output dimension are 5 and 4, respectively.",
+    "token_count": 283,
+    "type": "text",
+    "section": "10 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_25",
+    "paper_id": "1912.06732v2",
+    "page": 11,
+    "text": "[12 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Remark 4.4. After having successfully recast the ENO stencil selection as a ReLU neural network, it is natural to investigate whether there exists a pure ReLU neural network (i.e. without additional output function) input f k and output (Ihkf)k+1, as in the setting of (3.2) in Section 3.1. Since ENO is a discontinuous procedure and a pure ReLU neural network is a continuous function, a network with such an output does not exist. It remains however interesting to investigate to which extent we can approximate ENO using ReLU neural networks. This is the topic of Section 4.4 of the thesis [10], where it is shown that there exists a pure ReLU DNN that mimics ENO to some extent such that some of the desirable properties of ENO are preserved.",
+    "token_count": 177,
+    "type": "text",
+    "section": "12 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_26",
+    "paper_id": "1912.06732v2",
+    "page": 11,
+    "text": "[5 ENO-SR as a ReLU DNN] The goal of this section is to recast the second-order ENO-SR procedure from Section 3.2 as a ReLU DNN, similar to what we did for ENO in Section 4. Just like ENO, the crucial step of ENO-SR is the stencil selection, allowing us to interpret ENO-SR as a classi\ufb01cation problem. In this context, we prove the equivalent of Theorem 4.1 for ENO-SR-2. Afterwards, we interpret ENO-SR as a regression problem (cfr. Remark 4.4) and investigate whether we can cast ENO-SR-2 as a pure ReLU DNN, i.e. without additional output function. In the following, we assume f to be a continuous function that is two times di\ufb00erentiable except at a single point z where the \ufb01rst derivative has a jump of size [f \u2032] = f \u2032(z+) \u2212f \u2032(z\u2212). 5.1. ENO-SR-2 stencil selection as ReLU DNN. We will now prove that a second-order accurate prediction of f k+1 can be obtained given f k using a ReLU DNN, where we use notation as in Section 3.1. Equation (3.2) shows that we only need to calculate Ihk i f(xk+1 2i\u22121) for every 1 \u2a7di \u2a7dNk. The proof we present can be directly generalized to interpolation at points other than the midpoints of the cells, e.g. retrieving cell boundary values for reconstruction purposes. From the ENO-SR interpolation procedure it is clear that for every i there exists rk i \u2208{\u22122, 0, 2} such that Ihk i f(xk+1 2i\u22121) = pk i+rk i (xk+1 2i\u22121). Analogously to what was described in Section 4, this gives rise to a classi\ufb01cation problem. Instead of considering the stencil shifts as the output classes of the network, one can also treat the di\ufb00erent cases that are implicitly described in the ENO-SR interpolation procedure in Section 3.2 as classes.",
+    "token_count": 477,
+    "type": "text",
+    "section": "5 ENO-SR as a ReLU DNN"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_27",
+    "paper_id": "1912.06732v2",
+    "page": 11,
+    "text": "[5 ENO-SR as a ReLU DNN] Instead of considering the stencil shifts as the output classes of the network, one can also treat the di\ufb00erent cases that are implicitly described in the ENO-SR interpolation procedure in Section 3.2 as classes. This enables us to construct a ReLU neural network such that the stencil shift rk i can be obtained from the network output by using the default output function for classi\ufb01cation problems (cf. Section 3.1 and Remark 2.1). Theorem 5.1. There exists a ReLU neural network with input f k that leads to output (rk 1, . . . , rk Nk) as de\ufb01ned above. Proof. Instead of explicitly constructing a ReLU DNN, we will prove that we can write the output vector as a composition of functions that can be written as pure ReLU DNNs with linear output functions. Such functions include the recti\ufb01er func- tion, absolute value, maximum and the identity function. The network architecture of a possible realisation of the network of this proof can be found after the proof. Furthermore we will assume that the discontinuity is not located in the \ufb01rst four or last four intervals. This can be achieved by taking k large enough, or by introducing suitably prescribed ghost values. We also assume without loss of generality that xk i = i for 0 \u2a7di \u2a7dNk. The input of the DNN will be the vector X0 \u2208RNk+1 with X0 i+1 = f(xk i ) for all 0 \u2a7di \u2a7dNk. Using a simple a\ufb03ne transformation, we can obtain X1 \u2208RNk\u22121 such APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 13 that X1 i = \u22062 hkf(xk i ) for all 1 \u2a7di \u2a7dNk \u22121. We now de\ufb01ne the following quantities, (5.1) Mi = max n=1,2,3|\u22062 hkf(xk i\u00b1n)| = max n=1,2,3|X1 i\u00b1n|, N \u00b1 i = max n=1,2|\u22062 hkf(xk i\u00b1n)| = max n=1,2|X1 i\u00b1n|, where 4 \u2a7di \u2a7dNk \u22124.",
+    "token_count": 512,
+    "type": "text",
+    "section": "5 ENO-SR as a ReLU DNN"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_28",
+    "paper_id": "1912.06732v2",
+    "page": 12,
+    "text": "[5 ENO-SR as a ReLU DNN] where 4 \u2a7di \u2a7dNk \u22124. Next, we construct a vector X2 \u2208RNk such that every entry corresponds to an interval. For 1 \u2a7di \u2a7dNk, we want X2 i > 0 if and only if the interval Ik i is labelled as B by the adapted ENO-SR detection mechanism. We can achieve this by de\ufb01ning X2 i = (min{|X1 i | \u2212N + i , |X1 i\u22121| \u2212N \u2212 i\u22121})+ + (|X1 i | \u2212Mi)+ + (|X1 i\u22121| \u2212Mi\u22121)+ (5.2) for 5 \u2a7di \u2a7dNk \u22124. Furthermore we set X2 1 = X2 2 = X2 3 = X2 4 = X2 Nk\u22123 = X2 Nk\u22122 = X2 Nk\u22121 = X2 Nk = 0. Note that the \ufb01rst term of the sum will be strictly positive if Ik i is labelled bad by the second rule of the detection mechanism and one of the other terms will be strictly positive if Ik i is labelled bad by the \ufb01rst rule. Good intervals Ik i have X2 i = 0. Now de\ufb01ne ni,l = l + 4(i \u22121) for 1 \u2a7di \u2a7dNk and 1 \u2a7dl \u2a7d4. Using this notation, i refers to the interval Ik i . We denote by pk i : [c, d] \u2192R : x 7\u2192aix + bi the linear interpolation of the endpoints of Ik i , where we write ai and bi instead of ak i and bk i to simplify notation. De\ufb01ne X3 \u2208R4Nk in the following manner: X3 ni,1 = X2 i , X3 ni,3 = \u0000 |bi\u22122 \u2212bi+2| \u2212xk+1 2i\u22121|ai\u22122 \u2212ai+2| \u0001 + , X3 ni,2 = |ai\u22122 \u2212ai+2|, X3 ni,4 = \u0000 \u2212|bi\u22122 \u2212bi+2| + xk+1 2i\u22121|ai\u22122 \u2212ai+2| \u0001 + , (5.3)",
+    "token_count": 506,
+    "type": "text",
+    "section": "5 ENO-SR as a ReLU DNN"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_29",
+    "paper_id": "1912.06732v2",
+    "page": 12,
+    "text": "[5 ENO-SR as a ReLU DNN] + , X3 ni,2 = |ai\u22122 \u2212ai+2|, X3 ni,4 = \u0000 \u2212|bi\u22122 \u2212bi+2| + xk+1 2i\u22121|ai\u22122 \u2212ai+2| \u0001 + , (5.3) for 5 \u2a7di \u2a7dNk\u22124. We set X3 ni,l = 0 for 1 \u2a7dl \u2a7d4 and 1 \u2a7di \u2a7d4 or Nk\u22123 \u2a7di \u2a7dNk. We can now de\ufb01ne the output \u02c6Y \u2208RNk of the ReLU neural network by (5.4) \u02c6Yi = min argmin1\u2a7dl\u2a7d4X3 ni,l. where we used the notation \u02c6Yi for the predicted class instead of the network output to simplify notation. It remains to prove that rk i can be obtained from \u02c6Yi. Note that \u02c6Yi = 1 if and only if Ik i was labelled G. Therefore \u02c6Yi = 1 corresponds to rk i = 0. If \u02c6Yi = 2, then Ik i was labelled B and the interpolants pk i\u22122 and pk i+2 do not intersect, leading to rk i = 0 according to the interpolation procedure. Next, \u02c6Yi = 3, 4 corresponds to the case where Ik i was labelled B and the interpolants pk i\u22122 and pk i+2 do intersect. This intersection point is seen to be y = bi+2\u2212bi\u22122 ai\u22122\u2212ai+2 . If \u02c6Yi = 3, then xk+1 2i\u22121 is right of y and therefore rk i = 2. Analogously, \u02c6Yi = 4 corresponds to rk i = \u22122, which concludes the proof. \u25a1 Now that we have established that our adaptation of the second-order ENO-SR algorithm can be written as a ReLU DNN augmented with a discontinuous output function, we can present a possible architecture of a DNN that calculates the output \u02c6Yi from f k. The network we present has \ufb01ve hidden layers, of which the widths vary from 6 to 20, and an output layer of 4 neurons.",
+    "token_count": 510,
+    "type": "text",
+    "section": "5 ENO-SR as a ReLU DNN"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_30",
+    "paper_id": "1912.06732v2",
+    "page": 12,
+    "text": "[5 ENO-SR as a ReLU DNN] The network we present has \ufb01ve hidden layers, of which the widths vary from 6 to 20, and an output layer of 4 neurons. The network is visualized in Figure 5. We now give some more explanation about how each layer in Figure 5 can be calculated from the previous layer, where we use the same notation as in the proof of Theorem 4.1. In addition, we de\ufb01ne and note that \u03b3i\u22122,i+2(z) = |bi\u22122 \u2212bi+2| \u2212z|ai\u22122 \u2212ai+2|, (5.5a) max{x, y} = x + (y \u2212x)+. (5.5b) A.B. It is easy to see that all quantities of the \ufb01rst layer are linear combinations of the input neurons. C. Application of |x| = (x)+ + (\u2212x)+ and de\ufb01nition (5.5a) on",
+    "token_count": 204,
+    "type": "text",
+    "section": "5 ENO-SR as a ReLU DNN"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_31",
+    "paper_id": "1912.06732v2",
+    "page": 13,
+    "text": "[14 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] f(xk i+q) for \u22125 \u2264q \u22644 10 neurons \u00b1\u2206q for \u22124 \u2264q \u22643, 16 neurons |\u2206\u22122|, |\u2206\u22121|, |\u22061|, |\u22060|, |\u2206\u22123| \u2212|\u2206\u22122|,|\u22063| \u2212|\u2206\u22121|, |\u22062| \u2212|\u22061|,|\u2206\u22124| \u2212|\u22060| 8 neurons |\u2206\u22121|, |\u22060|, |\u22061|, (|\u2206\u22124| \u2212|\u22060|)+,(|\u22063| \u2212|\u2206\u22121|)+,(|\u22062| \u2212|\u22061|)+, max{|\u2206\u22122|, |\u2206\u22123|} \u2212max{|\u22061|, |\u22062|}, max{|\u2206\u22122|, |\u2206\u22123|} \u2212max{|\u2206\u22121|, |\u22063|}, |\u22060| \u2212max{|\u22061|, |\u22062|} \u2212|\u2206\u22121| + max{|\u2206\u22122|, |\u2206\u22123|} 9 neurons (\u00b1\u03b3i\u22122,i+2(xk+1 2i\u22121))+, |ai\u22122 \u2212ai+2| 3 neurons \u00b1\u03b3i\u22122,i+2(xk+1 2i\u22121), |ai\u22122 \u2212ai+2| 3 neurons \u00b1(bi\u22122 \u2212bi+2) and \u00b1(ai\u22122 \u2212ai+2) 4 neurons",
+    "token_count": 363,
+    "type": "text",
+    "section": "14 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_32",
+    "paper_id": "1912.06732v2",
+    "page": 13,
+    "text": "[14 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] \u00b1\u03b3i\u22122,i+2(xk+1 2i\u22121), |ai\u22122 \u2212ai+2| 3 neurons \u00b1(bi\u22122 \u2212bi+2) and \u00b1(ai\u22122 \u2212ai+2) 4 neurons max{|\u22061|, |\u22062|, |\u2206\u22122|, |\u2206\u22123|} \u2212max{|\u22060|, |\u2206\u22124|}, max{|\u2206\u22121|, |\u22063|, |\u2206\u22122|, |\u2206\u22123|} \u2212max{|\u2206\u22121|, |\u22063|}, min{|\u22060| \u2212N + 0 , |\u2206\u22121| \u2212N + \u22121}, (|\u22063| \u2212|\u2206\u22121|)+,(|\u2206\u22124| \u2212|\u22060|)+, |\u22060|, |\u22061| 7 neurons (\u00b1\u03b3i\u22122,i+2(xk+1 2i\u22121))+, |ai\u22122 \u2212ai+2| 3 neurons |\u2206\u22121| \u2212M\u22121, |\u22060| \u2212M0, min{|\u22060| \u2212N + 0 , |\u2206\u22121| \u2212N \u2212 \u22121} 3 neurons (\u00b1\u03b3i\u22122,i+2(xk+1 2i\u22121))+, |ai\u22122 \u2212ai+2| 3 neurons X3 ni,l for 1 \u2264l \u22644 4 neurons \u02c6Yi 1 neuron A B C E G I K D F H J K L Figure 5. Flowchart of a ReLU DNN to calculate \u02c6Yi from f k. APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 15 \u00b1(bi\u22122 \u2212bi+2) and \u00b1(ai\u22122 \u2212ai+2). D. Straightforward application of the identity |x| = (x)++(\u2212x)+ on \u00b1\u2206q, followed by taking linear combinations. E.G.I. Passing by values. F. The \ufb01rst six quantities were passed by from the previous layer. The other ones are applications of equation (5.5b), where the order of the arguments of the maximums is carefully chosen. H.",
+    "token_count": 498,
+    "type": "text",
+    "section": "14 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_33",
+    "paper_id": "1912.06732v2",
+    "page": 14,
+    "text": "[14 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] E.G.I. Passing by values. F. The \ufb01rst six quantities were passed by from the previous layer. The other ones are applications of equation (5.5b), where the order of the arguments of the maximums is carefully chosen. H. Equation (5.5b) was used, where we use that min{x, y} = \u2212max{\u2212x, \u2212y}. J. Application of equation (5.1). K. The result follows from combining de\ufb01nitions (5.2) and (5.3). L. As can be seen in de\ufb01nition (5.4), \u02c6Yi is obtained by applying the output function min argmin on the output layer. Remark 5.2. The second-order ENO-SR method as proposed in [1] can also be written as a ReLU DNN, but it leads to a neural network that is considerably larger than the one presented above. 5.2. ENO-SR-2 regression as ReLU DNN. After having successfully recast the ENO-SR stencil selection as a ReLU neural network, it is natural to investigate whether there exists a ReLU neural network with output (Ihkf)k+1, as in the setting of (3.2) in Section 3.1. Since ENO-SR interpolation is a discontinuous procedure and a ReLU neural network is a continuous function, a network with such an output does not exist. It is however interesting to investigate to which extent we can approximate ENO-SR using ReLU neural networks. In what follows, we design an approximate ENO-SR method, based on the adapted ENO-SR-2 method of Section 3.2, and investigate its accuracy. We \ufb01rst introduce for \u03f5 \u2a7e0 the function H\u03f5 : R \u2192R, de\ufb01ned by (5.6) H\u03f5(x) = \uf8f1 \uf8f4 \uf8f2 \uf8f4 \uf8f3 0 x \u2a7d0 x/\u03f5 0 < x \u2a7d\u03f5 1 x > \u03f5. Note that H0 is nothing more than the Heaviside function. Using this function and the notation of the proof of Theorem 5.1, we can write down a single formula for Ihk i f(xk+1 2i\u22121),",
+    "token_count": 501,
+    "type": "text",
+    "section": "14 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_34",
+    "paper_id": "1912.06732v2",
+    "page": 14,
+    "text": "[14 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Note that H0 is nothing more than the Heaviside function. Using this function and the notation of the proof of Theorem 5.1, we can write down a single formula for Ihk i f(xk+1 2i\u22121), Ihk i f(xk+1 2i\u22121) = (1 \u2212\u03b1)pk i (xk+1 2i\u22121) + \u03b1 \u0000 (1 \u2212\u03b2)pk i+2(xk+1 2i\u22121) + \u03b2pk i\u22122(xk+1 2i\u22121) \u0001 , where \u03b1 = H0(min{X3 ni,1, X3 ni,2}), \u03b2 = H0(X3 ni,3), (5.7) for 1 \u2a7di \u2a7dNk. Observe that this formula cannot be calculated using a pure ReLU DNN. Nevertheless, we will base ourselves on this formula to introduce an approximate ENO-SR algorithm that can be exactly written as a ReLU DNN. The \ufb01rst step is to replace H0 by H\u03f5 with \u03f5 > 0, since (5.8) H\u03f5(x) = 1 \u03f5 (x)+ \u22121 \u03f5 (x \u2212\u03f5)+, which clearly can be calculated using a ReLU neural network. The now remaining issue is that the multiplication of two numbers cannot be exactly represented using a ReLU neural network. Moreover, as we aim for a network architecture that is independent of the accuracy of the \ufb01nal network that approximates ENO-SR- 2, we cannot use the approximate multiplication networks in the sense of [26]. We therefore introduce an operation that resembles the multiplication of bounded numbers in another way. For \u03bb > 0, we denote by \u22c6the operation on [0, 1]\u00d7[\u2212\u03bb, \u03bb] de\ufb01ned by (5.9) x \u22c6y := (y + \u03bbx \u2212\u03bb)+ \u2212(\u2212y + \u03bbx \u2212\u03bb)+. Like H\u03f5, this operation can be cast as a simple ReLU DNN. We compare x \u22c6y with x \u00b7 y for \ufb01xed x \u2208[0, 1] and \u03bb > 0 in Figure 6. Next, we list some properties of \u22c6 that are of great importance for the construction of our approximation.",
+    "token_count": 504,
+    "type": "text",
+    "section": "14 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_35",
+    "paper_id": "1912.06732v2",
+    "page": 15,
+    "text": "[16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] y x \u00b7 y x \u22c6y (1 \u2212x)\u03bb \u03bb \u2212(1 \u2212x)\u03bb \u2212\u03bb x\u03bb \u2212x\u03bb Figure 6. Plot of x \u22c6y and x \u00b7 y for \ufb01xed x \u2208[0, 1] and \u03bb > 0. Lemma 5.3. For \u03bb > 0, the operation \u22c6satis\ufb01es the following properties: (1) For all x \u2208{0, 1} and y \u2208[\u2212\u03bb, \u03bb] it holds true that x \u22c6y = xy. (2) For all x \u2208[0, 1] and y \u2208[0, \u03bb] we have 0 \u2a7dx \u22c6y \u2a7dxy. (3) For all x \u2208[0, 1] and y \u2208[\u2212\u03bb, 0] we have xy \u2a7dx \u22c6y \u2a7d0. (4) There exist x \u2208[0, 1] and y1, y2 \u2208[\u2212\u03bb, \u03bb] such that min{y1, y2} \u2a7d(1 \u2212x) \u22c6y1 + x \u22c6y2 \u2a7dmax{y1, y2} does not hold. (5) For all x \u2208[0, 1] and y1, y2 \u2208[\u2212\u03bb, \u03bb] it holds true that min{y1, y2} \u2a7dy1 + x \u22c6(y2 \u2212y1) \u2a7dmax{y1, y2}. Proof. Properties 1,2 and 3 follow immediately from the de\ufb01nition and can also be veri\ufb01ed on Figure 6. For property 4, note that (1/2) \u22c6(\u03bb/2) + (1/2) \u22c6(\u03bb/2) = 0. Property 5 is an application of properties 2 and 3. \u25a1 For the moment, we assume that there exists \u03bb > 0 such that all quantities that we will need to multiply, lie in the interval [\u2212\u03bb, \u03bb].",
+    "token_count": 458,
+    "type": "text",
+    "section": "16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_36",
+    "paper_id": "1912.06732v2",
+    "page": 15,
+    "text": "[16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Property 5 is an application of properties 2 and 3. \u25a1 For the moment, we assume that there exists \u03bb > 0 such that all quantities that we will need to multiply, lie in the interval [\u2212\u03bb, \u03bb]. In view of the third property in Lemma 5.3, directly replacing all multiplications in (5.7) by the operation \u22c6will lead to a quantity that is no longer a convex combination of pk i\u22122(xk+1 2i\u22121), pk i (xk+1 2i\u22121) and pk i+2(xk+1 2i\u22121). We therefore introduce the approximate ENO-SR prediction \u02c6f k+1 i,\u03f5 of f(xk+1 i ) by setting \u02c6f k+1 2i,\u03f5 = f k+1 2i for 0 \u2a7di \u2a7dNk and \u02c6f k+1 2i\u22121,\u03f5 = pk i (xk+1 2i\u22121)+\u03b1 \u22c6 \u0000 pk i+2(xk+1 2i\u22121) \u2212pk i (xk+1 2i\u22121) + \u03b2 \u22c6 \u0000 pk i\u22122(xk+1 2i\u22121) \u2212pk i+2(xk+1 2i\u22121) \u0001\u0001 , where \u03b1 = H\u03f5(min{X3 ni,1, X3 ni,2}), \u03b2 = H\u03f5(X3 ni,3), (5.10) for 1 \u2a7di \u2a7dNk. The fourth property of Lemma 5.3 ensures that the two convex combinations in (5.7) are replaced by convex combinations (with possibly di\ufb00erent weights). The theorem below quanti\ufb01es the accuracy of the approximate ENO-SR predictions for \u03f5 > 0. Theorem 5.4. Let f : [c, d] \u2192[\u22121, 1] be a globally continuous function with a bounded second derivative on R\\{z} and a discontinuity in the \ufb01rst derivative at a APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 17 point z.",
+    "token_count": 484,
+    "type": "text",
+    "section": "16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_37",
+    "paper_id": "1912.06732v2",
+    "page": 16,
+    "text": "[16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Let f : [c, d] \u2192[\u22121, 1] be a globally continuous function with a bounded second derivative on R\\{z} and a discontinuity in the \ufb01rst derivative at a APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 17 point z. For every k, the approximate ENO-SR predictions \u02c6f k+1 i,\u03f5 satisfy for every 0 \u2a7di \u2a7dNk+1 and \u03f5 \u2a7e0 that (5.11) |Ihk i f(xk+1 2i\u22121) \u2212\u02c6f k+1 i,\u03f5 | \u2a7dCh2 k sup [c,d]\\{z} |f \u2032\u2032| + 3 2\u03f5, where Ihk i f(xk+1 2i\u22121) is the ENO-SR-2 prediction. Proof. The proof can be found in Appendix E. \u25a1 We see that our approximation is second-order accurate up to an additional constant error, which can be made arbitrarily small. Finally, the following theorem states that the constructed approximation can indeed be represented by a ReLU DNN, i.e. there exists a pure ReLU DNN that satis\ufb01es bound (5.11). Theorem 5.5. Let f : [c, d] \u2192[\u22121, 1] be a globally continuous function with a bounded second derivative on R\\{z} and a discontinuity in the \ufb01rst derivative at a point z. For every \u03f5 > 0, there exists a pure ReLU neural network with input f k \u2208[\u22121, 1]Nk+1 and output \u02c6f k+1 2i\u22121,\u03f5 for every 1 \u2a7di \u2a7dNk, 0 \u2a7dk \u2a7dK. Proof. Most of the work was already done in Theorem 5.1 and the discussion preced- ing Theorem 5.4. Indeed, we have already established that pk i\u22122(xk+1 2i\u22121), pk i (xk+1 2i\u22121), pk i+2(xk+1 2i\u22121), X3 1, X3 2 and X3 3, as well as the operation \u22c6can be represented using pure ReLU networks.",
+    "token_count": 511,
+    "type": "text",
+    "section": "16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_38",
+    "paper_id": "1912.06732v2",
+    "page": 16,
+    "text": "[16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] It only remains to \ufb01nd a bound for all second arguments of the operation \u22c6in (5.10). Since the codomain of f is [\u22121, 1], one can calculate that pk i\u22122(xk+1 2i\u22121), pk i (xk+1 2i\u22121) and pk i+2(xk+1 2i\u22121) lie in [\u22124, 4]. Using Lemma 5.3, we then \ufb01nd that pk i+2(xk+1 2i\u22121) \u2212pk i (xk+1 2i\u22121) + \u03b2 \u22c6 \u0000 pk i\u22122(xk+1 2i\u22121) \u2212pk i+2(xk+1 2i\u22121) \u0001 \u2208[\u221216, 16] for all \u03b2 \u2208[0, 1]. We can thus use the operation \u22c6with \u03bb = 16 in (5.9). \u25a1 We now present the network architecture of a ReLU neural network that com- putes the approximate ENO-SR prediction (5.10). The network we propose is visualized in Figure 7 and consists of eight hidden layers with widths 23, 13, 14, 12, 8, 7, 6 and 3. In the \ufb01gure, the following notation was used, mi = min{X3 ni,1, X3 ni,2}, P k m,n = pk m(xk+1 2i\u22121) \u2212pk n(xk+1 2i\u22121), (5.12) for 1 \u2a7di, m, n \u2a7dNk. We now give some more explanation about how all the layers can be calculated from the previous layer in Figure 7. A.B. All quantities of the \ufb01rst layer are linear combinations of the input neurons, where we also refer to Figure 5. From the proof of Theorem 5.5, it follows that we can take \u03bb = 16. C.D. Linear combinations. E. We refer to (5.10) and (5.12) for the de\ufb01nitions of \u03b2 and mi, respectively. F. We refer to (5.9) and (5.10) for the de\ufb01nitions of \u22c6and \u03b1, respectively. G.",
+    "token_count": 509,
+    "type": "text",
+    "section": "16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_39",
+    "paper_id": "1912.06732v2",
+    "page": 16,
+    "text": "[16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] E. We refer to (5.10) and (5.12) for the de\ufb01nitions of \u03b2 and mi, respectively. F. We refer to (5.9) and (5.10) for the de\ufb01nitions of \u22c6and \u03b1, respectively. G. From (5.10) it follows that the value of the output layer is indeed equal to the approximate second-order ENO-SR prediction \u02c6f k+1 2i\u22121,\u03f5.",
+    "token_count": 108,
+    "type": "text",
+    "section": "16 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_40",
+    "paper_id": "1912.06732v2",
+    "page": 16,
+    "text": "[6 Numerical results] From sections 4 and 5, we know that there exist deep ReLU neural networks, of a speci\ufb01c architecture, that will mimic the ENO-p and the second-order ENO-SR-2 algorithms for interpolating rough functions. In this section, we investigate whether we can train such networks in practice and we also investigate their performance on a variety of tasks for which the ENO procedure is heavily used. We will refer to these trained networks as DeLENO (Deep Learning ENO) and DeLENO-SR networks. More details on the training procedure can be found in Section 6.1, the",
+    "token_count": 129,
+    "type": "text",
+    "section": "6 Numerical results"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_41",
+    "paper_id": "1912.06732v2",
+    "page": 17,
+    "text": "[18 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] f(xk i+q) for \u22125 \u2264q \u22644 10 neurons Stencil selection DNN, calculation of X3 ni,4 removed 5 hidden layers 20,10,11,9,5 neurons P k i\u22122,i+2 + \u03bb, P k i+2,i + \u03bb, pk i (xk+1 2i\u22121) + \u03bb 5 identical hidden layers with each 3 neurons X3 ni,1, X3 ni,1 \u2212X3 ni,2, X3 ni,3, X3 ni,3 \u2212\u03b5, P k i\u22122,i+2 + \u03bb, P k i+2,i + \u03bb, pk i (xk+1 2i\u22121) + \u03bb 7 neurons mi,mi \u2212\u03b5,P k i\u22122,i+2 + \u03bb\u03b2 \u2212\u03bb, \u2212P k i\u22122,i+2 + \u03bb\u03b2 \u2212\u03bb, P k i+2,i + \u03bb, pk i (xk+1 2i\u22121) + \u03bb 6 neurons P k i+2,i + \u03b2 \u22c6P k i\u22122,i+2 + \u03bb\u03b1 \u2212\u03bb, \u2212P k i+2,i \u2212\u03b2 \u22c6P k i\u22122,i+2 + \u03bb\u03b1 \u2212\u03bb, pk i (xk+1 2i\u22121) + \u03bb 3 neurons pk i (xk+1 2i\u22121) + \u03b1 \u22c6(P k i+2,i + \u03b2 \u22c6P k i\u22122,i+2) 1 neuron A B C D E F G Figure 7. Flowchart of a ReLU DNN to calculate \u02c6f k+1 2i\u22121,\u03f5 from f k. performance is discussed in Section 6.2 and illustrated by various applications at the end of this section. 6.1. Training. The training of these networks involves \ufb01nding a parameter vector \u03b8 (the weights and biases of the network) that approximately minimizes a certain loss function J which measures the error in the network\u2019s predictions. To achieve this, we have access to a \ufb01nite data set S = {(Xi, L(Xi))}i \u2282D \u00d7 L(D), where L : D \u2282Rm \u2192Rn is the unknown function we try to approximate using a neural network L\u03b8.",
+    "token_count": 500,
+    "type": "text",
+    "section": "18 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_42",
+    "paper_id": "1912.06732v2",
+    "page": 18,
+    "text": "[18 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] To achieve this, we have access to a \ufb01nite data set S = {(Xi, L(Xi))}i \u2282D \u00d7 L(D), where L : D \u2282Rm \u2192Rn is the unknown function we try to approximate using a neural network L\u03b8. For classi\ufb01cation problems, each Y i = L(Xi) is an n-tuple that indicates to which of the n classes Xi belongs. The output of the network \u02c6Y i = L\u03b8(Xi) is an approximation of Y i in the sense that \u02c6Y i j can be interpreted as the probability that Xi belongs to class j. A suitable loss function in this setting is the cross-entropy APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 19 function with regularization term (6.1) J (\u03b8; S, \u03bb) = \u22121 #S X (Xi,Y i)\u2208S n X j=1 Y i j log( \u02c6Y i j ) + \u03bbR(\u03b8). The cross-entropy term measures the discrepancy between the probability distribu- tions of the true outputs and the predictions. It is common to add a regularization term \u03bbR(\u03b8) to prevent over\ufb01tting of the data and thus improve the generalization capabilities of the network [14]. The network hyperparameter \u03bb > 0 controls the extent of regularization. Popular choices of R(\u03b8) include the sum of some norm of all the weights of the network. To monitor the generalization capability of the network, it is useful to split S into a training set T and a validation set V and minimize J (\u03b8; T, \u03bb) instead of J (\u03b8; S, \u03bb). The validation set V is used to evaluate the generalization error. The accuracy of network L\u03b8 on T is measured as (6.2) Tacc = # \u001a (X, Y ) \u2208T | \u02c6Y = L\u03b8(X), arg max 1\u2a7dj\u2a7dn \u02c6Yj = arg max 1\u2a7dj\u2a7dn Yj \u001b /#T, with a similar expression for Vacc. For regression problems, \u02c6Y i is a direct approximation of Y i, making the mean squared error with regularization term (6.3) J (\u03b8; S, \u03bb) = 1 #S X (Xi,Y i)\u2208S",
+    "token_count": 507,
+    "type": "text",
+    "section": "18 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_43",
+    "paper_id": "1912.06732v2",
+    "page": 18,
+    "text": "[18 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] \u001b /#T, with a similar expression for Vacc. For regression problems, \u02c6Y i is a direct approximation of Y i, making the mean squared error with regularization term (6.3) J (\u03b8; S, \u03bb) = 1 #S X (Xi,Y i)\u2208S Y i \u2212\u02c6Y i\r\r\r 2 + \u03bbR(\u03b8), an appropriate loss function. As before, the data set S can be split into a training set T and a validation set V, in order to minimize J (\u03b8; T, \u03bb) and estimate the MSE of the trained network by J (\u03b8; V, \u03bb). The loss functions are minimized either with a mini-batch version of the stochas- tic gradient descent algorithm with an adpative learning rate or with the popular ADAM optimizer [19]. We use batch sizes of 1024, unless otherwise speci\ufb01ed. 6.1.1. Training DeLENO-p. We want to construct a suitable training data set S to train DeLENO-p for interpolation purposes. Thanks to the results of Section 4, we are guaranteed that for certain architectures it is theoretically possible to achieve an accuracy of 100%. For any order, this architecture is given by Theorem 4.1 and its proof. For small orders p = 3, 4 we use the alternative network architectures described at the end of Section 4, as they are of smaller size. The network will take an input from Rm, m = 2p \u22122, and predicts the stencil shift r. We generate a data set S of size 460,200-200m using Algorithm 1 with inputs given by, \u2022 A total of 400,000 samples X \u2208Rm, with each component Xj randomly drawn from the uniform distribution on the interval [\u22121, 1]. \u2022 The set {(ul, ..., ul+m)\u22a4| 0 \u2a7dl \u2a7dN \u2212m, 0 \u2a7dq \u2a7d39, N = {100, 200, 300, 400, 500}} where ul is de\ufb01ned as ul := sin \u0012 (q + 1)\u03c0 l N \u0013 , 0 \u2a7dl \u2a7dN. The input data needs to be appropriately scaled before being fed into the net- work, to ensure faster convergence during training. We use the following scaling for each input X,",
+    "token_count": 512,
+    "type": "text",
+    "section": "18 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_44",
+    "paper_id": "1912.06732v2",
+    "page": 18,
+    "text": "[18 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] ul := sin \u0012 (q + 1)\u03c0 l N \u0013 , 0 \u2a7dl \u2a7dN. The input data needs to be appropriately scaled before being fed into the net- work, to ensure faster convergence during training. We use the following scaling for each input X, (6.4) Scale(X) = ( 2X\u2212(b+a) b\u2212a if X \u0338= 0 (1, ..., 1)\u22a4\u2208Rm otherwise , a = min j (Xj), b = max j (Xj), which scales the input to lie in the box [\u22121, 1]m.",
+    "token_count": 140,
+    "type": "text",
+    "section": "18 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_45",
+    "paper_id": "1912.06732v2",
+    "page": 19,
+    "text": "[20 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Remark 6.1. When the input data is scaled using formula (6.4), then Newton\u2019s undivided di\ufb00erences are scaled by a factor 2(b \u2212a)\u22121 as well. Therefore scaling does not alter the stencil shift obtained using Algorithm 1 or 2. The loss function J is chosen as (6.1), with an L2 penalization of the network weights and \u03bb = 7.8\u00b710\u22126. The network is retrained using 5 times, with the weights and biases initialized using a random normal distribution for each of the retrainings. The last 20% of S is set aside to be used as the validation set V. For each p, we denote by DeLENO-p the network with the highest accuracy Vacc at the end of the training. The training of the DeLENO reconstruction networks was performed entirely analogously, with the only di\ufb00erence that now we set m = 2p \u22121. 6.1.2. Training DeLENO-SR. Next, we construct a suitable training data set S to train second-order DeLENO-SR for use as an interpolation algorithm. Recall that ENO-SR is designed to interpolate continuous functions f that are two times di\ufb00erentiable, except at isolated points, z \u2208R where the \ufb01rst derivative has a jump of size [f \u2032]. Locally, these functions can be viewed as piecewise linear functions. Based on this observation, we create a data set using functions of the form (6.5) f(x) = a(x \u2212z)\u2212+ b(x \u2212z)+, where a, b, z \u2208R. For notational simplicity we assume that the x-values of the stencil that serves as input for the ENO-SR algorithm (Section 3.2) are 0, 1, . . . , 9. The interval of interest is then [4, 5] and the goal of ENO-SR is to \ufb01nd an approx- imation of f at x = 4.5. We generate 100,000 samples, where we choose a, b, z in the following manner, \u2022 The parameters a and b are drawn from the uniform distribution on the interval [\u22121, 1].",
+    "token_count": 484,
+    "type": "text",
+    "section": "20 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_46",
+    "paper_id": "1912.06732v2",
+    "page": 19,
+    "text": "[20 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] We generate 100,000 samples, where we choose a, b, z in the following manner, \u2022 The parameters a and b are drawn from the uniform distribution on the interval [\u22121, 1]. Note that any interval that is symmetric around 0 could have been used, since the data will be scaled afterwards. \u2022 For 25,000 samples, z is drawn from the uniform distribution on the interval [4, 5]. This simulates the case where the discontinuity is inside the interval of interest. \u2022 For 75,000 samples, z is drawn from the uniform distribution on the interval [\u22129, 9], which also includes the case in which f is smooth on the stencil. The network architecture is described in Section 5. The network will take an input from R10 and predicts the stencil shift r. The training of DeLENO-SR was performed in a very similar fashion to the training of DeLENO-p (Section 6.1.1), only this time we retrained the DeLENO-SR network 5 times for 5000 epochs each. Furthermore we used 8-fold cross-validation on a data set of 20,000 samples to select the optimal regularization parameter, resulting in the choice \u03bb = 1 \u00b7 10\u22128. Remark 6.2. Note that the detection mechanism of the ENO-SR interpolation method (Section 3.2) labels an interval as bad when \u03b1 \u2212\u03b2 > 0 for some numbers \u03b1, \u03b2 \u2208R. This approach causes poor approximations in practice due to numeri- cal errors. When for example \u03b1 = \u03b2, rounding can have as a consequence that round(\u03b1 \u2212\u03b2) > 0, leading to an incorrect label. This deteriorates the accuracy of the method and is very problematic for the training. Therefore we used in our code the alternative detection criterion \u03b1 \u2212\u03b2 > \u03f5, where for example \u03f5 = 10\u221210. 6.2. Performance. In the previous sections, we have proven the existence of ReLU neural networks that approximate ENO(-SR) well, or can even exactly reproduce its output. However, it might be challenging to obtain these networks by train- ing on a \ufb01nite set of samples. Fortunately, Table 1 demonstrates that this is not the case for the DeLENO(-SR) stencil selection networks. For both interpolation and reconstruction, the classi\ufb01cation accuracy (6.2) is nearly 100%. A comparison",
+    "token_count": 512,
+    "type": "text",
+    "section": "20 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_47",
+    "paper_id": "1912.06732v2",
+    "page": 20,
+    "text": "[20 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Fortunately, Table 1 demonstrates that this is not the case for the DeLENO(-SR) stencil selection networks. For both interpolation and reconstruction, the classi\ufb01cation accuracy (6.2) is nearly 100%. A comparison APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 21 between the trained weights and biases in Appendix F and their theoretical coun- terparts of (4.3-4.7) reveals that there are multiple DNNs that can represent ENO. Moreover, this indicates that the weights of two DNNs (i.e. the theoretical and trained DNNs) can be very di\ufb00erent even though the output is approximately the same (Table 1). This is in agreement with the result from [21] that the function that maps a family of weights to the function computed by the associated network is not inverse stable. (a) DeLENO interpolation p hidden layer sizes Tacc Vacc 3 4 99.36% 99.32% 4 10,6,4 99.22% 99.14% SR 20,11,12,10,6 99.74% 99.81% (b) DeLENO reconstruction p hidden layer sizes Tacc Vacc 2 4 99.96% 99.97% 3 10, 6, 4 99.65% 99.65% Table 1. Shape of DeLENO-p and DeLENO-SR networks with their accuracies for the interpolation and reconstruction problem. Next, we investigate the order of accuracy of the DeLENO-SR regression net- work, for the functions f1(x) = \u22122 \u0010 x \u2212\u03c0 6 \u0011 1[0, \u03c0 6 )(x) + \u0010 x \u2212\u03c0 6 \u00112 1[ \u03c0 6 ,1](x), (6.6) f2(x) = sin(x). (6.7) Note that the \ufb01rst derivative of f1 has a jump at \u03c0 6 . In Figure 8, the order of accuracy of second-order ENO-SR-2 and DeLENO-SR-2 is compared with those of ENO-3 and DeLENO-3 for both the piecewise smooth function f1 and the smooth function f2. In both cases, ENO-3 and DeLENO-3 completely agree, which is not",
+    "token_count": 505,
+    "type": "text",
+    "section": "20 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_48",
+    "paper_id": "1912.06732v2",
+    "page": 20,
+    "text": "[20 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] In both cases, ENO-3 and DeLENO-3 completely agree, which is not (a) Error for f1 (b) Error for f2 Figure 8. Plots of the approximation error of the DeLENO-SR-2 regression network for the piecewise smooth function f1 and the smooth sine function f2. The approximation errors of ENO-SR-2 and (DeL)ENO-3 are shown for comparison.",
+    "token_count": 93,
+    "type": "text",
+    "section": "20 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_49",
+    "paper_id": "1912.06732v2",
+    "page": 21,
+    "text": "[22 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] surprising given the high classi\ufb01cation accuracies listed in Table 1. (DeL)ENO-3 is third-order accurate for the smooth function and only \ufb01rst-order accurate for a more rough function, in agreement with expectations. For both f1 and f2, DeLENO-SR-2 is second-order accurate on coarse grids, but a deterioration to \ufb01rst-order accuracy is seen on very \ufb01ne grids. This deterioration is an unavoidable consequence of the error that the trained network makes and the linear rescaling of the input stencils (6.4). A more detailed discussion of this issue can be found in Section 6.2 of [10]. Furthermore, although the DeLENO-SR regression network is initially second-order accurate for the smooth function, the approximation error does not agree with that of ENO-SR. This is in line with Theorem 5.4, where we proved that there exists a network that is a second-order accurate approximation of ENO-SR-2 except for an error term that can be arbitrarily small, yet is \ufb01xed. A second factor that might contribute is the fact that DeLENO-SR-2 was trained on piecewise linear functions, which can be thought of as a second-order accurate approximation of a smooth function, therefore leading to a higher error. 6.3. Applications. Next, we apply the DeLENO algorithms in the following ex- amples. 6.3.1. Function approximation. We \ufb01rst demonstrate the approximating ability of the DeLENO interpolation method using the function (6.8) q(x) = \uf8f1 \uf8f4 \uf8f4 \uf8f4 \uf8f2 \uf8f4 \uf8f4 \uf8f4 \uf8f3 \u2212x if x < 0.5, 3 sin(10\u03c0x) if 0.5 < x < 1.5, \u221220(x \u22122)2 if 1.5 < x < 2.5, 3 if 2.5 < x, which consists of jump discontinuities and smooth high-frequency oscillations. We discretize the domain [0, 3] and generate a sequence of nested grids of the form (3.1) by setting N0 = 16 and K = 4. We use the data on the grid T k, and interpolate it onto the grid T k+1 for 0 \u2a7dk < K.",
+    "token_count": 507,
+    "type": "text",
+    "section": "22 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_50",
+    "paper_id": "1912.06732v2",
+    "page": 21,
+    "text": "[22 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] We use the data on the grid T k, and interpolate it onto the grid T k+1 for 0 \u2a7dk < K. As shown in Figure 9, the interpolation with ENO-4 and DeLENO-4 is identical on all grids, for this particular function. 6.3.2. Data compression. We now apply the multi-resolution representation frame- work of Appendix C to use DeLENO to compress the function (6.8). We construct a nested sequence of meshes on [0, 3] by choosing N0 = 9 and K = 5 in (C.1). We use Algorithm 3 to obtain the multi-resolution representation of the form (C.5) and decode the solution using Algorithm 4 to obtain the approximation bqK. The compression thresholds needed for the encoding procedure are set using (C.6). Figure 10 provides a comparison of the results obtained using di\ufb00erent values for the threshold parameters \u03f5, and shows the non-zero coe\ufb03cients bdk for each mesh level k. A higher value of \u03f5 can truncate a larger number of bdk components, as is evident for p = 3. However, there is no qualitative di\ufb00erence between bqK obtained for the two \u03f5 values considered. Thus, it is bene\ufb01cial to use the larger \u03f5, as it leads to a sparser multi-resolution representation without deteriorating the overall features. The solutions obtained with ENO and DeLENO are indistinguishable. We refer to Table 2 for the errors of the two methods. The compression ideas used for one-dimensional problems can be easily extended to handle functions de\ufb01ned on two-dimensional tensorized grids. We consider a sequence of grids T k with (N x k + 1) \u00d7 (N y k + 1) nodes, where N x k = 2kN x 0 and N y k = 2kN x 0 , for 0 \u2a7dk \u2a7dK. Let qk be the data on grid T k and denote by bqk+1 the compressed interpolation on grid T k+1. To obtain bqk+1, we \ufb01rst interpolate along the x-coordinate direction to obtain an intermediate approximation eqk+1 of APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 23 0 1 2 3 x -6 -4 -2 0 2",
+    "token_count": 512,
+    "type": "text",
+    "section": "22 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_51",
+    "paper_id": "1912.06732v2",
+    "page": 22,
+    "text": "[22 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] To obtain bqk+1, we \ufb01rst interpolate along the x-coordinate direction to obtain an intermediate approximation eqk+1 of APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 23 0 1 2 3 x -6 -4 -2 0 2 4 u Exact on 1 ENO-3 DeLENO-3 (a) T 0 to T 1, p = 3 0 1 2 3 x -6 -4 -2 0 2 4 u Exact on 1 ENO-4 DeLENO-4 (b) T 0 to T 1, p = 4 0 1 2 3 x -6 -4 -2 0 2 4 u Exact on 2 ENO-3 DeLENO-3 (c) T 1 to T 2, p = 3 0 1 2 3 x -6 -4 -2 0 2 4 u Exact on 2 ENO-4 DeLENO-4 (d) T 1 to T 2, p = 4 0 1 2 3 x -6 -4 -2 0 2 4 u Exact on 3 ENO-3 DeLENO-3 (e) T 2 to T 3, p = 3 0 1 2 3 x -6 -4 -2 0 2 4 u Exact on 3 ENO-4 DeLENO-4 (f) T 2 to T 3, p = 4 0 1 2 3 x -6 -4 -2 0 2 4 u Exact on 4 ENO-3 DeLENO-3 (g) T 3 to T 4, p = 3 0 1 2 3 x -6 -4 -2 0 2 4 u Exact on 4 ENO-4 DeLENO-4 (h) T 3 to T 4, p = 4 Figure 9. Interpolating the function (6.8) using ENO and De- LENO. p \u03f5 \u2225qK \u2212bqK\u22251 \u2225qK \u2212bqK\u22252 \u2225qK \u2212bqK\u2225\u221e ENO DeLENO ENO DeLENO ENO DeLENO",
+    "token_count": 471,
+    "type": "text",
+    "section": "22 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_52",
+    "paper_id": "1912.06732v2",
+    "page": 22,
+    "text": "[22 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] p \u03f5 \u2225qK \u2212bqK\u22251 \u2225qK \u2212bqK\u22252 \u2225qK \u2212bqK\u2225\u221e ENO DeLENO ENO DeLENO ENO DeLENO 3 0.5 5.125e-2 5.125e-2 8.701e-2 8.701e-2 3.281e-1 3.281e-1 1.0 2.072e-1 2.072e-1 2.421e-1 2.421e-1 4.102e-1 4.102e-1 4 0.5 1.032e-1 1.038e-1 1.268e-1 1.274e-1 3.027e-1 3.027e-1 1.0 1.122e-1 1.122e-1 1.356e-1 1.356e-1 3.947e-1 3.947e-1 Table 2. 1D compression errors for (6.8).",
+    "token_count": 253,
+    "type": "text",
+    "section": "22 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_53",
+    "paper_id": "1912.06732v2",
+    "page": 23,
+    "text": "[24 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] 0 1 2 3 x -6 -4 -2 0 2 4 u Exact ENO-3 DeLENO-3 (a) \u03f5 = 0.5, p = 3 0 0.5 1 1.5 2 2.5 3 x 0 1 2 3 4 5 6 k ENO-3 DeLENO-3 (b) \u03f5 = 0.5, p = 3 0 1 2 3 x -6 -4 -2 0 2 4 u Exact ENO-4 DeLENO-4 (c) \u03f5 = 0.5, p = 4 0 0.5 1 1.5 2 2.5 3 x 0 1 2 3 4 5 6 k ENO-4 DeLENO-4 (d) \u03f5 = 0.5, p = 4 0 1 2 3 x -6 -4 -2 0 2 4 u Exact ENO-3 DeLENO-3 (e) \u03f5 = 1, p = 3 0 0.5 1 1.5 2 2.5 3 x 0 1 2 3 4 5 6 k ENO-3 DeLENO-3 (f) \u03f5 = 1, p = 3 0 1 2 3 x -6 -4 -2 0 2 4 u Exact ENO-4 DeLENO-4 (g) \u03f5 = 1, p = 4 0 0.5 1 1.5 2 2.5 3 x 0 1 2 3 4 5 6 k ENO-4 DeLENO-4 (h) \u03f5 = 1, p = 4 Figure 10. Data compression of (6.8) using ENO and DeLENO with N0, L = 5 and t = 0.5. Comparison of thresholded decom- pressed data with the actual data on the \ufb01nest level (left); Non-zero coe\ufb03cients bdk at each level (right). size (N x k+1 +1)\u00d7(N y k +1). Then we use eqk+1 to interpolate along the y-coordinate direction to obtain the \ufb01nal approximation bqk+1. Next, we use ENO and DeLENO to compress an image with 705 \u00d7 929 pixels, shown in Figure 11(a).",
+    "token_count": 506,
+    "type": "text",
+    "section": "24 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_54",
+    "paper_id": "1912.06732v2",
+    "page": 24,
+    "text": "[24 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Then we use eqk+1 to interpolate along the y-coordinate direction to obtain the \ufb01nal approximation bqk+1. Next, we use ENO and DeLENO to compress an image with 705 \u00d7 929 pixels, shown in Figure 11(a). We set K = 5, \u03f5 = 1, t = 0.2 in equation (C.6). Once again, ENO and DeLENO give similar results, as can be seen from the decompressed images in Figure 11 and the relative errors in Table 3. In this table we additionally APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 25 listed the compression rate (6.9) cr = 1 \u2212 # \b dk i,j|dk i,j > \u03f5k, 1 \u2a7dk \u2a7dK (N x L + 1)(N y L + 1) \u2212(N x 0 + 1)(N y 0 + 1), which represents the fraction of coe\ufb03cients set to null. p Scheme Rel. L1 Rel. L2 Rel. L\u221e cr 3 ENO 5.346e-2 8.368e-2 5.194e-1 0.996 DeLENO 5.343e-3 8.365e-2 5.194e-1 0.996 4 ENO 5.422e-2 8.485e-2 5.581e-1 0.996 DeLENO 5.422e-2 8.492e-2 5.581e-1 0.996 Table 3. Image compression errors. (a) Original (b) ENO-3 (c) DeLENO-3 (d) ENO-4 (e) DeLENO-4 Figure 11. Image compression. As an additional example of two-dimensional data compression, we consider the function (6.10) q(x, y) = \uf8f1 \uf8f4 \uf8f2 \uf8f4 \uf8f3 \u221210 if (x \u22120.5)2 + (y \u22120.5)2 < 0.0225 30 if |x \u22120.5| > 0.8 or |y \u22120.5| > 0.8 40 otherwise ,",
+    "token_count": 499,
+    "type": "text",
+    "section": "24 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_55",
+    "paper_id": "1912.06732v2",
+    "page": 24,
+    "text": "[24 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] \uf8f4 \uf8f3 \u221210 if (x \u22120.5)2 + (y \u22120.5)2 < 0.0225 30 if |x \u22120.5| > 0.8 or |y \u22120.5| > 0.8 40 otherwise , where (x, y) \u2208[0, 1] \u00d7 [0, 1], and generate a sequence of meshes by setting K = 4, N x 0 = 16 and N y 0 = 16. The threshold for data compression is chosen according to (C.6), with \u03f5 = 10 and t = 0.5. The non-zero bdk coe\ufb03cients are plotted in Figure 12, while the errors and compression rate (6.9) are listed in Table 4. Overall, ENO and DeLENO perform equally well, with DeLENO giving marginally smaller errors. p Scheme Rel. L1 Rel. L2 Rel. L\u221e cr 3 ENO 3.341e-3 2.442e-2 4.302e-1 0.989 DeLENO 3.246e-3 2.367e-2 4.302e-1 0.989 4 ENO 3.816e-3 3.237e-2 5.876e-1 0.989 DeLENO 3.681e-3 3.130e-2 5.876e-1 0.989 Table 4. 2D compression errors for (6.10).",
+    "token_count": 343,
+    "type": "text",
+    "section": "24 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_56",
+    "paper_id": "1912.06732v2",
+    "page": 25,
+    "text": "[26 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] (a) ENO-3, k = 1 (b) ENO-3, k = 2 (c) ENO-3, k = 3 (d) ENO-3, k = 4 (e) DeLENO-3, k = 1 (f) DeLENO-3, k = 2 (g) DeLENO-3, k = 3 (h) DeLENO-3, k = 4 (i) ENO-4, k = 1 (j) ENO-4, k = 2 (k) ENO-4, k = 3 (l) ENO-4, k = 4 (m) DeLENO-4, k = 1 (n) DeLENO-4, k = 2 (o) DeLENO-4, k = 3 (p) DeLENO-4, k = 4 Figure 12. Non-zero coe\ufb03cients bdk for data compression of (6.10) using ENO and DeLENO for mesh level 1 \u2a7dk \u2a7d4. 6.3.3. Conservation laws. We compare the performance of ENO and DeLENO re- construction, when used to approximate solutions of conservation laws. We work in the framework of high-order \ufb01nite di\ufb00erence schemes with \ufb02ux-splitting and we use a fourth-order Runge-Kutta scheme for the time integration. As an example, we consider the system of conservation laws governing compress- ible \ufb02ows given by \u2202t \uf8eb \uf8ed \u03c1 v p \uf8f6 \uf8f8+ \u2202x \uf8eb \uf8ed \u03c1v \u03c1v2 + p (E + p)v \uf8f6 \uf8f8= 0, E = 1 2\u03c1v2 + p \u03b3 \u22121, where \u03c1, v and p denote the \ufb02uid density, velocity and pressure, respectively. The quantity E represents the total energy per unit volume where \u03b3 = cp/cv is the ratio of speci\ufb01c heats, chosen as \u03b3 = 1.4 for our simulations. We consider the shock- entropy problem [23], which describes the interaction of a right moving shock with APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 27 smooth oscillatory waves.",
+    "token_count": 507,
+    "type": "text",
+    "section": "26 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_57",
+    "paper_id": "1912.06732v2",
+    "page": 26,
+    "text": "[26 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] We consider the shock- entropy problem [23], which describes the interaction of a right moving shock with APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 27 smooth oscillatory waves. The initial conditions for this test case are prescribed as (\u03c1, v, p) = ( (3.857143, 2.629369, 10.33333) if x < \u22124 (1 + 0.2 sin(5x), 0, 1) if x > \u22124 , on the domain [\u22125, 5]. Due to the generation of high frequency physical waves, we solve the problem on a \ufb01ne mesh with N = 200 cells up to Tf = 1.8 with CFL = 0.5. A reference solution is obtained with ENO-4 on a mesh with N = 2000 cells. As can be seen in Figure 13, ENO-p and DeLENO-p perform equally well depending on the order p. 5.0 2.5 0.0 2.5 5.0 x 1 2 3 4 5 Density Reference ENO-2 DeLENO-2 (a) p = 2 5.0 2.5 0.0 2.5 5.0 x 0.0 0.8 1.6 2.4 Velocity Reference ENO-2 DeLENO-2 (b) p = 2 5.0 2.5 0.0 2.5 5.0 x 0.0 2.5 5.0 7.5 10.0 Pressure Reference ENO-2 DeLENO-2 (c) p = 2 5.0 2.5 0.0 2.5 5.0 x 1 2 3 4 5 Density Reference ENO-3 DeLENO-3 (d) p = 3 5.0 2.5 0.0 2.5 5.0 x 0.0 0.8 1.6 2.4 Velocity Reference ENO-3 DeLENO-3 (e) p = 3 5.0 2.5 0.0 2.5 5.0 x 0.0 2.5 5.0 7.5 10.0 Pressure Reference ENO-3 DeLENO-3 (f) p = 3 Figure 13.",
+    "token_count": 497,
+    "type": "text",
+    "section": "26 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_58",
+    "paper_id": "1912.06732v2",
+    "page": 26,
+    "text": "[26 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] (e) p = 3 5.0 2.5 0.0 2.5 5.0 x 0.0 2.5 5.0 7.5 10.0 Pressure Reference ENO-3 DeLENO-3 (f) p = 3 Figure 13. Solution for Euler shock-entropy problem with ENO- p and DeLENO-p on a mesh with N = 200 cells. Next we solve the Sod shock tube problem [25], whose initial conditions are given by (\u03c1, v, p) = ( (1, 0, 1) if x < 0 (0.125, 0, 0.1) if x > 0 , on the domain [\u22125, 5]. The solution consists of a shock wave, a contact discontinuity and a rarefaction. The mesh is descretized with N = 50 cells and the problem is solved till Tf = 2 with a CFL = 0.5. The solutions obtained with ENO-p and DeLENO-p are identical, as depicted in Figure 14.",
+    "token_count": 229,
+    "type": "text",
+    "section": "26 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_59",
+    "paper_id": "1912.06732v2",
+    "page": 26,
+    "text": "[7 Discussion] In this paper, we considered e\ufb03cient interpolation of rough or piecewise smooth functions. A priori, both deep neural networks (on account of universality) and the well-known data dependent ENO (and ENO-SR) interpolation procedure are able to interpolate rough functions accurately. We proved here that the ENO interpolation (and the ENO reconstruction) procedure as well as a variant of the second-order ENO-SR procedure can be cast as deep ReLU neural networks, at least for univariate functions. This equivalence provides a di\ufb00erent perspective on the ability of neural networks in approximating functions and reveals their enormous",
+    "token_count": 132,
+    "type": "text",
+    "section": "7 Discussion"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_60",
+    "paper_id": "1912.06732v2",
+    "page": 27,
+    "text": "[28 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] 5.0 2.5 0.0 2.5 5.0 x 0.00 0.25 0.50 0.75 1.00 Density Exact ENO-2 DeLENO-2 (a) p = 2 5.0 2.5 0.0 2.5 5.0 x 0.00 0.25 0.50 0.75 1.00 Velocity Exact ENO-2 DeLENO-2 (b) p = 2 5.0 2.5 0.0 2.5 5.0 x 0.00 0.25 0.50 0.75 1.00 Pressure Exact ENO-2 DeLENO-2 (c) p = 2 5.0 2.5 0.0 2.5 5.0 x 0.00 0.25 0.50 0.75 1.00 Density Exact ENO-3 DeLENO-3 (d) p = 3 5.0 2.5 0.0 2.5 5.0 x 0.00 0.25 0.50 0.75 1.00 Velocity Exact ENO-3 DeLENO-3 (e) p = 3 5.0 2.5 0.0 2.5 5.0 x 0.00 0.25 0.50 0.75 1.00 Pressure Exact ENO-3 DeLENO-3 (f) p = 3 Figure 14. Solution for Euler Sod shock tube problem with ENO- p and DeLENO-p on a mesh with N = 50 cells. expressive power as even a highly non-linear, data-dependent procedure such as ENO can be written as a ReLU neural network. On the other hand, the impressive function approximation results, for instance of [26, 27], might have limited utility for functions in low dimensions, as the neural network needs to be trained for every function that has to be interpolated. By inter- preting ENO (and ENO-SR) as a neural network, we provide a natural framework for recasting the problem of interpolation in terms of pre-trained neural networks such as DeLENO, where the input vector of sample values are transformed by the network into the output vector of interpolated values. Thus, these networks are trained once and do not need to retrained for every new underlying function.",
+    "token_count": 502,
+    "type": "text",
+    "section": "28 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_61",
+    "paper_id": "1912.06732v2",
+    "page": 27,
+    "text": "[28 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Thus, these networks are trained once and do not need to retrained for every new underlying function. This interpretation of ENO as a neural network allows us to possibly extend ENO type interpolations into several space dimensions on unstructured grids.",
+    "token_count": 48,
+    "type": "text",
+    "section": "28 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_62",
+    "paper_id": "1912.06732v2",
+    "page": 27,
+    "text": "[References] [1] F. Ar`andiga, A. Cohen, R. Donat, and N. Dyn. Interpolation and approximation of piecewise smooth functions. SIAM Journal on Numerical Analysis, 43(1):41\u201357, 2005. [2] F. Arandiga, A. Cohen, R. Donat, N. Dyn, and B. Matei. Approximation of piecewise smooth functions and images by edge-adapted (ENO-EA) nonlinear multiresolution techniques. Ap- plied and Computational Harmonic Analysis, 24(2):225\u2013250, 2008. [3] F. Ar`andiga and R. Donat. Nonlinear multiscale decompositions: The approach of A. Harten. Numerical Algorithms, 23(2):175\u2013216, Jun 2000. [4] R. Arora, A. Basu, P. Mianjy, and A. Mukherjee. Understanding deep neural networks with recti\ufb01ed linear units. arXiv preprint arXiv:1611.01491, 2016. [5] G. Aubert and P. Kornprobst. Mathematical problems in image processing: partial di\ufb00erential equations and calculus of variations. Springer, New York, 2006. [6] A. R. Barron. Universal approximation bounds for superpositions of a sigmoidal function. IEEE Transactions on Information Theory, 39(3):930\u2013945, May 1993. [7] B. Cockburn and C.-W. Shu. TVB Runge-Kutta local projection discontinuous Galerkin \ufb01nite element method for conservation laws. II. General framework. Math. Comp., 52(186):411\u2013435, 1989. [8] G. Cybenko. Continuous valued neural networks with two hidden layers are su\ufb03cient. Tech- nical report, Department of Computer Science, Tufts University, Medford, MA, 1988. APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 29 [9] C. M. Dafermos. Hyperbolic conservation laws in continuum physics, volume 325 of Grundlehren der Mathematischen Wissenschaften [Fundamental Principles of Mathemati- cal Sciences].",
+    "token_count": 504,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_63",
+    "paper_id": "1912.06732v2",
+    "page": 28,
+    "text": "[References] [9] C. M. Dafermos. Hyperbolic conservation laws in continuum physics, volume 325 of Grundlehren der Mathematischen Wissenschaften [Fundamental Principles of Mathemati- cal Sciences]. Springer-Verlag, Berlin, third edition, 2010. [10] T. De Ryck. On the approximation of rough functions with arti\ufb01cial neural networks. Master\u2019s thesis, ETH Zurich, Zurich, 2020. [11] L. C. Evans. Partial Di\ufb00erential Equations. American Mathematical Society, 1998. [12] G. L. Eyink and K. Sreenivasan. Onsager and the theory of hydrodynamic turbulence. Rev. Modern Phys., 78(1):87\u2013135, 2006. [13] U. S. Fjordholm, S. Mishra, and E. Tadmor. ENO recontruction and ENO interpolation are stable. Found. Comp. Math, 13(2):139\u2013159, 2013. [14] I. Goodfellow, Y. Bengio, and A. Courville. Deep Learning. MIT Press, 2016. http://www. deeplearningbook.org. [15] A. Harten. ENO schemes with subcell resolution. Journal of Computational Physics, 83(1):148\u2013184, 1989. [16] A. Harten, B. Engquist, S. Osher, and S. R. Chakravarthy. Uniformly high order accurate essentially non-oscillatory schemes, iii. Journal of Computational Physics, 71(2):231\u2013303, 1987. [17] A. Harten, B. Engquist, S. Osher, and S. R. Chakravarthy. Uniformly high order accurate essentially non-oscillatory schemes, iii. Journal of Computational Physics, 131(1):3 \u2013 47, 1997. [18] K. Hornik, M. Stinchcombe, and H. White. Multilayer feedforward networks are universal approximators. Neural Networks, 2(5):359 \u2013 366, 1989. [19] D. P. Kingma and J. Ba. Adam: A method for stochastic optimization. In Y. Bengio and Y.",
+    "token_count": 508,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_64",
+    "paper_id": "1912.06732v2",
+    "page": 28,
+    "text": "[References] White. Multilayer feedforward networks are universal approximators. Neural Networks, 2(5):359 \u2013 366, 1989. [19] D. P. Kingma and J. Ba. Adam: A method for stochastic optimization. In Y. Bengio and Y. LeCun, editors, 3rd International Conference on Learning Representations, ICLR 2015, San Diego, CA, USA, May 7-9, 2015, Conference Track Proceedings, 2015. [20] K. O. Lye, S. Mishra, and D. Ray. Deep learning observables in computational \ufb02uid dynamics. Preprint, available as arXiv:1903.03040v1. [21] P. Petersen, M. Raslan, and F. Voigtlaender. Topological properties of the set of functions generated by neural networks of \ufb01xed size. [22] P. Petersen and F. Voigtlaender. Optimal approximation of piecewise smooth functions using deep relu neural networks. Neural Networks, 108:296\u2013330, 2018. [23] C.-W. Shu and S. Osher. E\ufb03cient implementation of essentially non-oscillatory shock- capturing schemes, ii. Journal of Computational Physics, 83(1):32 \u2013 78, 1989. [24] C. W. Shu and S. Osher. High-order essentially nonoscillatory schemes for hamilton-jacobi equations. SIAM J. Num. Anal., 28(4):107\u2013122, 1991. [25] G. A. Sod. A survey of several \ufb01nite di\ufb00erence methods for systems of nonlinear hyperbolic conservation laws. Journal of Computational Physics, 27(1):1 \u2013 31, 1978. [26] D. Yarotsky. Error bounds for approximations with deep ReLU networks. Neural Networks, 94:103 \u2013 114, 2017. [27] D. Yarotsky and A. Zhevnerchuk. The phase diagram of approximation rates for deep neural networks. Preprint, available as arXiv:1906.09477v1. Appendix A. ENO reconstruction",
+    "token_count": 493,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_65",
+    "paper_id": "1912.06732v2",
+    "page": 28,
+    "text": "[References] [27] D. Yarotsky and A. Zhevnerchuk. The phase diagram of approximation rates for deep neural networks. Preprint, available as arXiv:1906.09477v1. Appendix A. ENO reconstruction In this section we present ENO reconstruction, which is very similar to ENO interpolation as presented in Section 3.1. Let V be a function on [c, d]. For the sake of completeness, we repeat the main steps of the algorithm for reconstruction purposes. We de\ufb01ne a uniform mesh T on [c, d] with N cells, (A.1) T = {Ii}N i=1, Ii = [xi\u22121 2 , xi+ 1 2 ], \u001a xi = c + (2i \u22121)h 2 \u001bN i=0 , h = (d \u2212c) N , where xi and xi\u00b1 1 2 denote the cell center and cell interfaces of the cell Ii, respec- tively. We are given the cell averages V i = 1 h \u02c6 xi+ 1 2 xi\u22121 2 V (\u03be)d\u03be, 1 \u2a7di \u2a7dN and we de\ufb01ne V \u2212p+2, ..., V 0 and V N+1, ..., V N+p\u22121 to be ghost values that need to be suitably prescribed. The goal is to \ufb01nd a local interpolation operator Ih i such",
+    "token_count": 307,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_66",
+    "paper_id": "1912.06732v2",
+    "page": 29,
+    "text": "[30 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] that \r\rIh i V \u2212V \r\r \u221e,Ii = O(hp) for h \u21920. For this purpose, let \u02c6V be the primitive function of V and note that we have access to the value of \u02c6V at the cell interfaces, \u02c6V (xi+ 1 2 ) = h i X j=0 V j where \u02c6V (x) = \u02c6 x c V (\u03be)d\u03be. Next let Pi be the unique polynomial of degree p that agrees with \u02c6V on a chosen set of p + 1 cell interfaces that includes xi\u22121 2 and xi+ 1 2 . The ENO reconstruction procedure considers the stencil sets Sr i = {xi\u22121 2 \u2212r+j}p j=0, 0 \u2a7dr \u2a7dp \u22121, where r is called the (left) stencil shift. The smoothest stencil is then selected based on the local smoothness of f using Newton\u2019s undivided di\ufb00erences. Algorithm 2 describes how the stencil shift ri corresponding to this stencil can be obtained. Note that ri uniquely de\ufb01nes the polynomial Pi. We then de\ufb01ne Ih i V to be the \ufb01rst derivative of Pi, one can check that this polynomial is indeed a p-th order accurate approximation. Note that the interpolants on two adjacent intervals do not need to agree on the mutual cell interface. Algorithm 2: ENO reconstruction stencil selection Input: ENO order p, input array \u22060 = {V i+j}p\u22121 j=\u2212p+1, for any 1 \u2a7di \u2a7dN. Output: Stencil shift r. Evaluate Newton undivided di\ufb00erences: for j = 1 to p \u22121 do \u2206j = \u2206j\u22121[2 : end] \u2212\u2206j\u22121[1 : end \u22121] Find shift: r = 0 for j = 1 to p \u22121 do if |\u2206j[p \u22121 \u2212r]| < |\u2206j[p \u2212r]| then r = r + 1 return r In order to implement an ENO scheme, one only needs the values of Ih i V at the cell interfaces xi\u22121 2 and xi+ 1 2 . Analogously to equation (3.2), these can be directly obtained by calculating",
+    "token_count": 507,
+    "type": "text",
+    "section": "30 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_67",
+    "paper_id": "1912.06732v2",
+    "page": 29,
+    "text": "[30 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] r = r + 1 return r In order to implement an ENO scheme, one only needs the values of Ih i V at the cell interfaces xi\u22121 2 and xi+ 1 2 . Analogously to equation (3.2), these can be directly obtained by calculating (A.2) Ih i V (xi+ 1 2 ) = p\u22121 X j=0 \u02dcCp ri,jV i\u2212ri+j and Ih i V (xi\u22121 2 ) = p\u22121 X j=0 \u02dcCp ri\u22121,jV i\u2212ri+j, where ri is stencil shift corresponding to the smoothest stencil for interval Ii and with the coe\ufb03cients \u02dcCp r,j listed in Table 6 in Appendix B. Appendix B. ENO coefficients Table 5 and Table 6 respectively list the ENO coe\ufb03cients used for ENO interpo- lation (Section 3.1) and ENO reconstruction (Appendix A). More information on the calculation of these coe\ufb03cients can be found in [7]. APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 31 r s j = 0 j = 1 j = 2 j = 3 3 0 3/8 3/4 -1/8 - 1 -1/8 3/4 3/8 - 4 0 5/16 15/16 -5/16 1/16 1 -1/16 9/16 9/16 -1/16 2 1/16 -5/16 15/16 5/16 Table 5. Coe\ufb03cients for ENO interpolation for p > 2 used in (3.2). p s j = 0 j = 1 j = 2 j = 3 2 -1 3/2 -1/2 - - 0 1/2 1/2 - - 1 -1/2 3/2 - - 3 -1 11/6 -7/6 1/3 - 0 1/3 5/6 -1/6 - 1 -1/6 5/6 1/3 - 2 1/3 -7/6 11/6 - 4",
+    "token_count": 501,
+    "type": "text",
+    "section": "30 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_68",
+    "paper_id": "1912.06732v2",
+    "page": 30,
+    "text": "[30 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] 3 -1 11/6 -7/6 1/3 - 0 1/3 5/6 -1/6 - 1 -1/6 5/6 1/3 - 2 1/3 -7/6 11/6 - 4 -1 25/12 -23/12 13/12 -1/4 0 -1/4 13/12 -5/12 1/12 1 -1/12 7/12 7/12 -1/12 2 1/12 -5/12 13/12 -1/4 3 -1/4 13/12 -23/12 25/12 Table 6. Coe\ufb03cients for ENO reconstruction used in (A.2). Appendix C. Multi-resolution representation of functions for data compression To describe the multi-resolution representation of functions, we use notations and operators similar to those introduced in [3]. We de\ufb01ne a sequence of nested uniform meshes {T k}K k=0 on \u2126= [c, d], where (C.1) T k = {Ik i }Nk i=1, Ik i = [xk i\u22121, xk i ], {xk i = c+ihk}Nk i=0, hk = (d \u2212c) Nk , Nk = 2kN0, for 0 \u2a7dk \u2a7dK and where N0 is some positive integer. We call {xk i }Nk i=0 the nodes of the mesh T k. Let B\u2126be the set of bounded functions on \u2126and Vn the space of real- valued \ufb01nite sequences of length n. We de\ufb01ne the following operators associated with the various meshes: \u2022 The discretizer Dk : B\u21267\u2192VNk+1 de\ufb01ned by Dkf = qk := {qk i }Nk i=0 = {q(xk i )}Nk i=0, \u2200q \u2208B\u2126. \u2022 The reconstructor Rk : VNk+1 7\u2192B\u2126satisfying DkRkqk = qk for qk \u2208 VNk+1.",
+    "token_count": 485,
+    "type": "text",
+    "section": "30 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_69",
+    "paper_id": "1912.06732v2",
+    "page": 30,
+    "text": "[30 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] \u2022 The reconstructor Rk : VNk+1 7\u2192B\u2126satisfying DkRkqk = qk for qk \u2208 VNk+1. Thus, (Rkqk)(x) interpolates the members of qk at the nodes of T k. \u2022 The decimator Dk\u22121 k : VNk+1 7\u2192VNk\u22121+1 de\ufb01ned by Dk\u22121 k := Dk\u22121Rk. For q \u2208B\u2126, we have (C.2) qk\u22121 i = (Dk\u22121 k qk)i = qk 2i, 0 \u2a7di \u2a7dNk\u22121. In other words, the decimator helps in extracting the function values on a given mesh from a \ufb01ner one.",
+    "token_count": 176,
+    "type": "text",
+    "section": "30 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_70",
+    "paper_id": "1912.06732v2",
+    "page": 31,
+    "text": "[32 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] \u2022 The predictor P k k\u22121 : VNk\u22121+1 7\u2192VNk+1 de\ufb01ned by P k k\u22121 := DkRk\u22121. The predictor tries to recover the function values qk from the coarser data qk\u22121, for q \u2208B\u2126. The prediction error is given by ek i = qk i \u2212(P k k\u22121qk\u22121)i, 0 \u2a7di \u2a7dNk. Clearly ek 2i = 0 for 0 \u2a7di \u2a7dNk\u22121 = Nk/2. Thus, the interpolation error is essentially evaluated at the nodes in T k \\ T k\u22121, which we denote as (C.3) dk i = ek 2i\u22121 = qk 2i\u22121 \u2212(P k k\u22121qk\u22121)2i\u22121, 1 \u2a7di \u2a7dNk\u22121. Given qk\u22121 and dk, we can recover qk using (C.2) and (C.3). By iteratively applying this procedure, the data qk on the \ufb01nest mesh can be fully encoded using the multi- resolution representation (C.4) {q0, d1, d2, ..., dK}. This multiresolution representation (C.4) for a function f \u2208B\u2126is convenient to perform data compression. The easiest compression strategy [3] corresponds to setting the coe\ufb03cients dk i in (C.3) to zero based on a suitable threshold \u03f5k \u2a7e0: bdk i = G(dk i ; \u03f5k) = ( 0 if |dk i | \u2a7d\u03f5k dk i otherwise. The compressed representation is then given by (C.5) {f 0, bd1, bd2, ..., bdK}. The procedures for compressed encoding and decoding are listed in Algorithms 3 and 4. Algorithm 3: Compressed encoding [3] Input: Highest resolution data f K, number of levels K, number of points N0 on coarsest mesh, ENO order p, threshold parameters \u03f5 and t. Output: Multi-resolution representation {f 0, bd1, ..., bdK}. for k = K to 1 do f k\u22121 = Dk\u22121 k f k \u02c6f 0 = f 0",
+    "token_count": 510,
+    "type": "text",
+    "section": "32 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_71",
+    "paper_id": "1912.06732v2",
+    "page": 32,
+    "text": "[32 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Output: Multi-resolution representation {f 0, bd1, ..., bdK}. for k = K to 1 do f k\u22121 = Dk\u22121 k f k \u02c6f 0 = f 0 for k = 1 to K do bf k 0 = f K 0 Construct P k k\u22121 using Algorithm 1 and equation (3.2) ef k = P k k\u22121 bf k\u22121 N = N02k\u22121 for i = 1 to N do dk i = f k 2i\u22121 \u2212ef k 2i\u22121 \u03f5k = \u03f5tK\u2212k bdk i = G(dk i ; \u03f5k) bf k 2i\u22121 = ef k 2i\u22121 + bdk i bf k 2i = bf k\u22121 i return {f 0, bd1, ..., bdK} The following result is known on the error bounds for the compressed encoding in the form (C.5), the proof can be found in [3]. APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 33 Algorithm 4: Decoding multi-resolution data [3] Input: Multi-resolution representation {f 0, bd1, ..., bdK}, number of levels K, number of cells N0 on coarsest mesh, ENO order p. Output: Decoded function bf K. \u02c6f 0 = f 0 for k = 1 to K do Construct P k k\u22121 using Algorithm 1 and equation (3.2) bf k = P k k\u22121 bf k\u22121 + bdk return bf K Proposition C.1. Let {\u2126k}K l=0 be a sequence of nested uniform meshes discretizing the interval [c, d] generated according to (C.1) for some positive integer N0 > 1. Assume that some f \u2208B[c, d] is encoded using thresholds (C.6) \u03f5k = \u03f5tK\u2212k, 0 < t < 1. to give rise to the multi-resolution representation of the form (C.5). If bf K is the decoded data, then (C.7) \u2225f K \u2212bf K\u2225n \u2a7dCn\u03f5 for n = \u221e, 1, 2,",
+    "token_count": 494,
+    "type": "text",
+    "section": "32 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_72",
+    "paper_id": "1912.06732v2",
+    "page": 32,
+    "text": "[32 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] to give rise to the multi-resolution representation of the form (C.5). If bf K is the decoded data, then (C.7) \u2225f K \u2212bf K\u2225n \u2a7dCn\u03f5 for n = \u221e, 1, 2, where C\u221e= (1 \u2212t)\u22121, C1 = (b \u2212a)(1 \u2212t)\u22121 and C2 = p (b \u2212a)(1 \u2212t2)\u22121. This estimate is independent of the interpolation procedure used to encode and decode the data. Appendix D. Proof of Theorem 3.3 We present some properties of our adaptation of the ENO-SR algorithm. To prove the second-order accuracy, we state some results due to [1] in a slightly adapted form. Lemma D.1. The groups of adjacent B intervals are at most of size 2. They are separated by groups of adjacent G intervals that are at least of size 2. Proof. Note that our detection algorithm is the same as the one in [1] for m = 3. The result then follows from their Lemma 1. \u25a1 Lemma D.2. Let f be a globally continuous function with a bounded second deriv- ative on R\\{z} and a discontinuity in the \ufb01rst derivative at a point z. De\ufb01ne the critical scale (D.1) hc := |[f \u2032]| 4 supx\u2208R\\{z}|f \u2032\u2032(x)|, where [f \u2032] is the jump of the \ufb01rst derivative f \u2032 at the point z. Then for h < hc, the interval that contains z is labelled B. Proof. See Lemma 2 in [1]. \u25a1 Lemma D.3. There exist constants C > 0 and 0 < K < 1 such that for all continuous f with uniformly bounded second derivative on R\\{z} and for h < Khc with hc de\ufb01ned by equation (D.1), the following holds: (1) The singularity z is contained in an isolated B interval Ik i or in a B-pair (Ik i , Ik i+1). (2) The two polynomials pk i\u22122 and pk i+2 (or pk i\u22121 and pk i+3) have only one inter- section point y inside Ik i or Ik i \u222aIk i+1, respectively.",
+    "token_count": 510,
+    "type": "text",
+    "section": "32 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_73",
+    "paper_id": "1912.06732v2",
+    "page": 33,
+    "text": "[34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] (3) The distance between z and y is bounded by (D.2) |z \u2212y| \u2a7d C supx\u2208R\\{z}|f \u2032\u2032(x)|h2 |[f \u2032]| . Proof. This is a light adaptation of Lemma 3 in [1]. The proof remains the same, after one minor change. We take I = [b, c] to be equal to I\u22121 \u222aI0 \u222aI1, which does not a\ufb00ect equation (38) in the proof. In fact, all other steps of their proof remain valid. It only must be noted that the constant C in equation (D.2) of this paper and equation (37) in [1] do not necessarily agree. \u25a1 We now prove Theorem 3.3 of Section 5, based on the proof of Theorem 1 in [1]. Let hc be as in Lemma D.2 and let K be as in Lemma D.3. Note that we can write f = f\u22121(\u2212\u221e,z] + f+1(z,+\u221e) where f\u2212, f+ are C2 on R such that sup R\\{z} |f \u2032\u2032 \u00b1| \u2a7dsup R\\{z} |f \u2032\u2032|. Let us consider some interval I0 = [b, c] = [b, b + h]. First consider the case 0 < h < Khc. Suppose it was labelled as good. Lemma D.2 then guarantees that I0 does not contain z. It then follows directly from the theory of Lagrange interpolation that (D.3) |f(x) \u2212Ihf(x)| \u2a7dCh2 sup R\\{z} |f \u2032\u2032| for all x \u2208I0. Now suppose that I0 was labelled bad. As a consequence of Lemma D.1, I\u22122 and I2 are good intervals and therefore do not contain the discontinuity. If in addition z \u0338\u2208I\u22121 \u222aI0 \u222aI1, then equation (D.3) holds again for all x \u2208I0 since Ihf(x) is either equal to p\u22122(x), p0(x) or p2(x).",
+    "token_count": 476,
+    "type": "text",
+    "section": "34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_74",
+    "paper_id": "1912.06732v2",
+    "page": 33,
+    "text": "[34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] If in addition z \u0338\u2208I\u22121 \u222aI0 \u222aI1, then equation (D.3) holds again for all x \u2208I0 since Ihf(x) is either equal to p\u22122(x), p0(x) or p2(x). On the other hand, if z \u2208I\u22121 \u222aI0 \u222aI1 then Lemma D.3 guarantees the existence of a single intersection point y \u2208I\u22121 \u222aI0 \u222aI1 of p\u22122 and p2. Assume now without loss of generality that z \u2a7dy. In this case, equation (D.3) holds for all x \u2208[b, z] \u222a[y, c]. It thus remains to treat the case z < x < y. For such x, we have |f(x) \u2212Ihf(x)| = |f+(x) \u2212p\u22122(x)| \u2a7d|f+(x) \u2212f\u2212(x)| + |f\u2212(x) \u2212p\u22122(x)| where the second term is again bounded by Ch2 supR\\{z}|f \u2032\u2032|. We can use a second- order Taylor expansion for the \ufb01rst term to derive |f+(x) \u2212f\u2212(x)| \u2a7d(y \u2212z)([f \u2032] + 2h sup R\\{z} |f \u2032\u2032|) \u2a7d3 2|[f \u2032]|(y \u2212z) where in the last inequality we used that h < hc. By invoking the third part of Lemma D.3, we \ufb01nd indeed that equation (D.3) holds again. This concludes the proof for the case h < Khc. Now suppose that h \u2a7eKhc. First de\ufb01ne f2(x) = f(x) \u2212[f \u2032](x \u2212z)+ for x \u2208R. Furthermore, by the de\ufb01nition of hc in Lemma D.2, we \ufb01nd that for h \u2a7eKhc, (D.4) [f \u2032] = 4hc sup R\\{z} |f \u2032\u2032| \u2a7dC0h sup R\\{z} |f \u2032\u2032|, where C0 > 0 does not depend on f. We distinguish two cases.",
+    "token_count": 494,
+    "type": "text",
+    "section": "34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_75",
+    "paper_id": "1912.06732v2",
+    "page": 34,
+    "text": "[34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] (D.4) [f \u2032] = 4hc sup R\\{z} |f \u2032\u2032| \u2a7dC0h sup R\\{z} |f \u2032\u2032|, where C0 > 0 does not depend on f. We distinguish two cases. Case 1: Ih(x) = p0(x) for all x \u2208I0. If z \u0338\u2208I0, second-order accuracy as in equation (D.3) is immediate. If not, more work is needed. De\ufb01ne g1(x) = [f \u2032](x0 \u2212z)+ h (x \u2212x\u22121) APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 35 and note that p0\u2212g1 is the linear interpolation between (x\u22121, f2(x\u22121)) and (x0, f2(x0)). Since f2 is C2 we know that p0 \u2212g1 is a second-order accurate approximation of f2 on I0, such that equation (D.3) holds. We then calculate for x \u2208I0, |f(x) \u2212p0(x)| \u2a7d|f2(x) \u2212(p0(x) \u2212g1(x))| + |[f \u2032](x \u2212z)+ \u2212g1(x)| \u2a7dC1h2 sup R\\{z} |f \u2032\u2032| + [f \u2032] \u0012 |(x \u2212z)+| + (x0 \u2212z)+ h |x \u2212x\u22121| \u0013 \u2a7dC1h2 sup R\\{z} |f \u2032\u2032| + C0h sup R\\{z} |f \u2032\u2032|(h + h) = Ch2 sup R\\{z} |f \u2032\u2032|, where we used inequality (D.4). Case 2: Ih(x) = p\u22122(x)1(\u2212\u221e,y](x) + p2(x)1(y,+\u221e)(x) for x \u2208I0, where y is the intersection point of p\u22122 and p2. If z \u0338\u2208\u222a2 q=\u22122Iq, then inequality (D.3) follows immediately for x \u2208I0.",
+    "token_count": 484,
+    "type": "text",
+    "section": "34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_76",
+    "paper_id": "1912.06732v2",
+    "page": 34,
+    "text": "[34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] If z \u0338\u2208\u222a2 q=\u22122Iq, then inequality (D.3) follows immediately for x \u2208I0. Consider now the case that z \u2208\u222a2 q=\u22122Iq and assume without loss of generality z \u2a7dy. Let x \u2208I0 be arbitrary. It follows that equation (D.3) also holds immediately for this x if y \u2a7dx or x \u2a7dz. It su\ufb03ces to \ufb01nd a bound for when x\u22123 \u2a7dz \u2a7dx \u2a7dy. De\ufb01ne g2(x) = [f \u2032](x\u22122 \u2212z)+ h (x \u2212x\u22123). Note that p\u22122 \u2212g2 is an a\ufb03ne function through (x\u22123, f2(x\u22123)) and (x\u22122, f2(x\u22122)). It follows that |f(x) \u2212p\u22122(x)| \u2a7d|f2(x) \u2212(p\u22122 \u2212g2(x))| + |[f \u2032](x \u2212z)+ \u2212g2(x)| \u2a7dC1h2 sup R\\{z} |f \u2032\u2032| + [f \u2032] \u0012 |(x \u2212z)+| + (x\u22122 \u2212z)+ h |x \u2212x\u22123| \u0013 \u2a7dC1h2 sup R\\{z} |f \u2032\u2032| + C0h sup R\\{z} |f \u2032\u2032|(3h + 3h) = Ch2 sup R\\{z} |f \u2032\u2032|, where we used again inequality (D.4) and the bounds |x \u2212x\u22123| \u2a7d3h and x\u22123 \u2a7dz. This concludes the proof of Theorem 3.3. Appendix E. Proof of Theorem 5.4 In what follows, we let x\u2217= xk+1 2i\u22121, f \u2217= Ihk i f(xk+1 2i\u22121), \u02c6f\u03f5 = \u02c6f k+1 2i\u22121,\u03f5 and X3 l = X3 ni,l for 1 \u2a7dl \u2a7d4 (where X3 ni,l is as in the proof of Theorem 5.1).",
+    "token_count": 510,
+    "type": "text",
+    "section": "34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_77",
+    "paper_id": "1912.06732v2",
+    "page": 34,
+    "text": "[34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] We assume without loss of generality that [c, d] \u2282[0, \u221e). Furthermore we simplify the notation by dropping the index k and setting i = 0. It follows from the proof of Theorem 3.3 that the results holds for h \u2a7eKhc, since \u02c6f\u03f5 is a convex combination of p\u22122(x\u2217), p0(x\u2217) and p2(x\u2217) for any value of X3. We therefore assume in the following that h < Khc. The proof consists of an extensive case study, visualized in Figure 15. Case 1: In this case \u03b1 = 1 and \u03b2 = 1, therefore \u02c6f\u03f5 = p\u22122(x\u2217) = f \u2217. Case 2: We have that \u03b1 = 1 and 0 < X3 3 < \u03f5, therefore \u02c6f\u03f5 = (1 \u2212\u03b2)p2(x\u2217) + \u03b2p\u22122(x\u2217) where \u03b2 can take any value in (0, 1). From (5.3), it follows that the condition 0 < X3 3 < \u03f5 corresponds to (E.1) 0 < |b\u22122 \u2212b2| \u2212x\u2217|a\u22122 \u2212a2| < \u03f5, where a\u22122 and a2 are the slopes of p\u22122 and p2, respectively. Recall that in (5.3) the assumption that xk i = i was made. It can however be seen that X3 3 is invariant to grid translations and scaling. Indeed, when the grid size is scaled by h one needs to replace x\u2217by hx\u2217and a\u00b12 by a\u00b12/h; this leaves X3 3 unchanged. If we now observe",
+    "token_count": 384,
+    "type": "text",
+    "section": "34 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_78",
+    "paper_id": "1912.06732v2",
+    "page": 35,
+    "text": "[36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] X3 1 = 0 Case 7 0 < X3 1 < \u03f5 Case 6 X3 1 = 0 Case 5 0 < X3 2 < \u03f5 Case 4 X3 3 = 0 Case 3 0 < X3 3 < \u03f5 Case 2 Case 1 no no no no no yes yes yes yes yes yes no Figure 15. Overview of the case study done in the proof of The- orem 5.4. that from \u03b1 = 1 follows that |a\u22122 \u2212a2| \u0338= 0, then we can de\ufb01ne y as the unique intersection point of p\u22122 and p2, and obtain (E.2) 0 < y \u2212x\u2217< \u03f5 |a\u22122 \u2212a2|. Furthermore note that we can write p\u00b12(x) = a\u00b12(x\u2212y)+p\u00b12(y) where by de\ufb01nition p\u22122(y) = p2(y). This leads to the estimate (E.3) |p\u22122(x\u2217) \u2212p2(x\u2217)| = |a\u22122 \u2212a2|(y \u2212x\u2217) < \u03f5. Case 3: In this case \u03b1 = 1 and \u03b2 = 0, therefore \u02c6f\u03f5 = p2(x\u2217) = f \u2217. Case 4: By looking at the de\ufb01nition of X3 2 in (5.3), we see that 0 < h|(a\u22122 \u2212 a2)| < \u03f5 (where the factor h was added to remove the assumption that xk i = i). Furthermore we have that X3 1 > 0. If z \u0338\u2208I\u22121\u222aI0\u222aI1 then Lemma D.1 and Lemma D.3 guarantee that \u02c6f\u03f5 is a second-order accurate approximation of f \u2217. If z \u2208I\u00b11, then p0 is a second-order accurate approximation of p\u22132 on I0. In addition, this leads to the bound |p\u00b12(x\u2217) \u2212p0(x\u2217)| \u2a7d|p\u00b12(x\u2217) \u2212p\u22132(x\u2217)| + |p\u22132(x\u2217) \u2212p0(x\u2217)|",
+    "token_count": 497,
+    "type": "text",
+    "section": "36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_79",
+    "paper_id": "1912.06732v2",
+    "page": 35,
+    "text": "[36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] In addition, this leads to the bound |p\u00b12(x\u2217) \u2212p0(x\u2217)| \u2a7d|p\u00b12(x\u2217) \u2212p\u22132(x\u2217)| + |p\u22132(x\u2217) \u2212p0(x\u2217)| = |(a2 \u2212a\u22122)(x\u2217\u2212y)| + |p\u22132(x\u2217) \u2212p0(x\u2217)| \u2a7d3 2\u03f5 + Ch2 sup|f \u2032\u2032|. (E.4) Finally we treat the case where z \u2208I0. De\ufb01ne p\u2217 0 as the a\ufb03ne function through (x\u22121, p\u22122(x\u22121)) and (x0, p2(x0)). It then follows from h|(a\u22122 \u2212a2)| < \u03f5 that h|(a\u00b12 \u2212a\u2217 0)| < \u03f5 where a\u2217 0 is the slope of p\u2217 0. We also have that p\u2217 0 is a second-order accurate approximation of p0 on the interval I0. This then leads to |p\u00b12(x\u2217) \u2212p0(x\u2217)| \u2a7d|p\u00b12(x\u2217) \u2212p\u2217 0(x\u2217)| + |p\u2217 0(x\u2217) \u2212p0(x\u2217)| \u2a7d|(a\u00b12 \u2212a\u2217 0)h 2 | + |p\u2217 0(x\u2217) \u2212p0(x\u2217)| \u2a7d\u03f5 2 + Ch2 sup|f \u2032\u2032|. (E.5) Case 5: In this case \u03b1 = 0 and therefore \u02c6f\u03f5 = p0(x\u2217) = f \u2217. Case 6: In this case we only know that I0 is a bad interval, since X3 1 > 0. It may or may not contain the discontinuity. If z \u0338\u2208I\u22121 \u222aI0 \u222aI1 then Lemma D.1 and Lemma D.3 guarantee that \u02c6f\u03f5 is a second-order accurate approximation of f \u2217. We therefore assume in the following that z \u2208I\u22121 \u222aI0 \u222aI1.",
+    "token_count": 486,
+    "type": "text",
+    "section": "36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_80",
+    "paper_id": "1912.06732v2",
+    "page": 36,
+    "text": "[36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] We therefore assume in the following that z \u2208I\u22121 \u222aI0 \u222aI1. In the proof of Theorem 5.1, we introduced the quantity X2 q as a smoothness indicator for the interval Iq. We \ufb01rst investigate how the quantities X2 q for f are related to the same quantities for the piecewise linear function de\ufb01ned by g(x) = f(z)+f \u2032(z\u2212)(x \u2212z)+[f \u2032](x\u2212z)+, which we will denote by b X2 q . Let \u2206q = \u22062 hf(xq) and b\u2206q = \u22062 hg(xq), as de\ufb01ned in (3.3), and de\ufb01ne \u03a6q = \u2206q \u2212b\u2206q. Since g is a APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 37 second-order accurate approximation of f, we obtain that (E.6) |\u03a6q| \u2a7dCqh2 sup|f \u2032\u2032|, where the constant Cq is independent of f and h. Using the triangle inequality and its reverse, we \ufb01nd that for m, n \u2208N0, |b\u2206m| \u2212|b\u2206n| \u2a7d|b\u2206m + \u03a6m| \u2212|b\u2206n + \u03a6n| + |\u03a6m| + |\u03a6n| \u2a7d|\u2206m| \u2212|\u2206n| + (Cm + Cn)h2 sup|f \u2032\u2032|. (E.7) Now assume that 0 < X2 q < \u03f5 for some index q. We can then conclude that (E.8) 0 \u2a7db X2 q \u2a7dX2 q + Ch2 sup|f \u2032\u2032| < \u03f5 + Ch2 sup|f \u2032\u2032|. This allows us to restrict our further calculations to the piecewise linear function g. We assume that z \u2208Is for some index s, and that [f \u2032] > 0. Furthermore we denote by x the midpoint of Is. In Table 7 we calculate b X2 s\u22121, b X2 s and b X2 s+1. Note that for s \u0338\u2208{\u22121, 0, 1}, second-order accuracy is immediate.",
+    "token_count": 505,
+    "type": "text",
+    "section": "36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_81",
+    "paper_id": "1912.06732v2",
+    "page": 36,
+    "text": "[36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] Furthermore we denote by x the midpoint of Is. In Table 7 we calculate b X2 s\u22121, b X2 s and b X2 s+1. Note that for s \u0338\u2208{\u22121, 0, 1}, second-order accuracy is immediate. xq xs\u22122 xs\u22121 xs xs+1 |b\u2206q| 0 [f \u2032](xs \u2212z) [f \u2032](z \u2212xs\u22121) 0 (|b\u2206q| \u2212Mq)+ 0 2[f \u2032](x \u2212z)+ 2[f \u2032](z \u2212x)+ 0 (|b\u2206q| \u2212N + q )+ 0 2[f \u2032](x \u2212z)+ [f \u2032](z \u2212xs\u22121) 0 (|b\u2206q| \u2212N \u2212 q )+ 0 [f \u2032](xs \u2212z) 2[f \u2032](z \u2212x)+ 0 b X2 s\u22121, b X2 s, b X2 s+1 2[f \u2032](x \u2212z)+ [f \u2032](2|x \u2212z| + min{xs \u2212z, z \u2212xs\u22121}) 2[f \u2032](z \u2212x)+ Table 7. Calculation of b X2 s\u22121, b X2 s, and b X2 s+1. First assume that s = 0, in this case x\u2217= x. From the table, it follows that b X2 0 \u2a7e [f \u2032]h/2. Combining this with (E.8) leads to the bound [f \u2032]h/2 < \u03f5 + Ch2 sup|f \u2032\u2032|. We de\ufb01ne again p\u2217 0 as the a\ufb03ne function through (x\u22121, p\u22122(x\u22121)) and (x0, p2(x0)), which is a second-order accurate approximation of p0. We also introduce two new second-order accurate approximations of p0 on I0, p\u2212 0 (x) = p\u22122(x) + [f \u2032](x0 \u2212z)+ h (x \u2212x\u22121), p+ 0 (x) = p2(x) + [f \u2032](z \u2212x\u22121)+ h (x \u2212x0). (E.9)",
+    "token_count": 511,
+    "type": "text",
+    "section": "36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_82",
+    "paper_id": "1912.06732v2",
+    "page": 36,
+    "text": "[36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] h (x \u2212x\u22121), p+ 0 (x) = p2(x) + [f \u2032](z \u2212x\u22121)+ h (x \u2212x0). (E.9) Indeed, p\u2212 0 (x\u22121) = p\u2217 0(x\u22121) = p\u22122(x\u22121) and p\u2212 0 (x0) = p\u22122(x0) + [f \u2032](x0 \u2212z)+ are both second-order accurate on I0, therefore p\u2212 0 is a second-order accurate approx- imation on I0 of p\u2217 0 and hence of p0. A similar reasoning holds for p+ 0 . This then leads to |p\u00b12(x\u2217) \u2212p0(x\u2217)| \u2a7d|p\u00b12(x\u2217) \u2212p\u00b1 0 (x\u2217)| + |p\u00b1 0 (x\u2217) \u2212p0(x\u2217)| \u2a7d[f \u2032]h/2 + |p\u00b1 0 (x\u2217) \u2212p0(x\u2217)| \u2a7d\u03f5 + Ch2 sup|f \u2032\u2032|. (E.10) Next we assume that s = 1. Since X3 1 > 0, we have that x0 \u2a7dz < x. We distinguish two subcases. First, if x0 \u2a7dz \u2a7dx/2 then X3 1 = 2[f \u2032](x\u2212z)+ \u2a7e[f \u2032]h/2. Equation (E.8) is still valid and a calculation as in (E.10) leads to the bound (E.11) |p\u00b12(x\u2217) \u2212p0(x\u2217)| \u2a7d5 4\u03f5 + Ch2 sup|f \u2032\u2032| where we used that (z\u2212x\u22121)+ \u2a7d5h/4. Second, if x/2 < z < x then the intersection point y of p\u22122 and p2 will be located in I1. This result can be deduced from the proof of Lemma 3 in [1], by taking I = Is in the beginning of the proof. The",
+    "token_count": 470,
+    "type": "text",
+    "section": "36 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_83",
+    "paper_id": "1912.06732v2",
+    "page": 37,
+    "text": "[38 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] second-order accuracy then follows from Case 1 or Case 2, depending on the value of X3 3. The case s = \u22121 is completely analogous. Case 7: In this case \u03b1 = 0 and therefore \u02c6f\u03f5 = p0(x\u2217) = f \u2217. We can now summarize all seven cases by the error bound (E.12) | \u02c6f\u03f5 \u2212f \u2217| \u2a7dCh2 sup|f \u2032\u2032| + 3 2\u03f5, which concludes the proof. Appendix F. Weights of trained DeLENO networks We can now compare the weights and biases of the trained networks to the theoretical ones from Section 4. As the networks do not have an accuracy of 100%, it comes as no surprise that these do not agree. We list the obtained weights and biases for the trained third-order DeLENO interpolation network. W 1 = \uf8eb \uf8ec \uf8ec \uf8ed 1.1951 2.0433 \u221211.7410 5.6383 2.9216 \u22122.8703 \u22122.5077 2.4624 \u22122.2775 7.6890 \u22127.2667 2.4914 3.2909 \u22125.8431 \u22125.6085 3.4171 \uf8f6 \uf8f7 \uf8f7 \uf8f8, b1 = \uf8eb \uf8ec \uf8ec \uf8ed \u22120.1069 \u22120.3615 0.0389 0.0605 \uf8f6 \uf8f7 \uf8f7 \uf8f8, W 2 = \u0012 \u221211.6122 4.2986 10.7356 8.1240 11.5929 \u22124.2767 \u221210.7357 \u22128.1316 \u0013 , b2 = \u0012 \u22122.5193 2.4493 \u0013 . (F.1) The theoretical counterparts can be found in equations (4.3) and (4.4). Below we list the obtained weights and biases for the trained fourth-order DeLENO interpolation network. W 1 = \uf8eb \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ed",
+    "token_count": 504,
+    "type": "text",
+    "section": "38 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_84",
+    "paper_id": "1912.06732v2",
+    "page": 37,
+    "text": "[38 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] W 1 = \uf8eb \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ed \u22120.0559 \u22121.0026 1.1115 1.001 1 \u22121.0569 \u22120.0001 \u22120.3547 0.3557 \u22120.8777 2.0707 \u22121.1983 \u22120.0051 \u22120.0060 \u22120.6155 1.6342 \u22121.4526 0.4599 \u22120.0370 0 0 0 0 0 0 0.0011 \u22120.1965 0.7964 \u22121.1817 0.7805 \u22120.1913 \u22120.3324 1.2088 \u22121.6946 1.0632 \u22120.2479 \u22120.0043 0.1432 \u22120.6459 0.9448 \u22120.5434 0.1271 \u22120.0154 \u22120.0076 \u22120.4239 0.8604 \u22120.0248 \u22120.8755 0.4517 0.0196 \u22120.1527 0.6286 \u22120.9194 0.6069 \u22120.1619 \u22120.0088 \u22120.2571 1.0627 \u22121.6288 1.0899 \u22120.2714 \uf8f6 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f8 , b1 = \uf8eb \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ed \u22120.0005 0.0029 \u22120.0005 \u22120.1217 0.0012 0.0007 \u22120.0010 0.0010 0.0027 \u22120.0005 \uf8f6",
+    "token_count": 488,
+    "type": "text",
+    "section": "38 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_85",
+    "paper_id": "1912.06732v2",
+    "page": 37,
+    "text": "[38 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] \u22120.0005 0.0029 \u22120.0005 \u22120.1217 0.0012 0.0007 \u22120.0010 0.0010 0.0027 \u22120.0005 \uf8f6 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f8 , W 2 = \uf8eb \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ed 0 1.6803 0.2910 \u22123.1738 0 1.5946 0 \u22121.9935 \u22120.7975 3.2015 0 \u22121.9124 0 \u22120.3125 2.7085 0.7264 0 \u22120.2819 0 0 0 0 0 0 0 \u22121.3886 0.6976 0.6071 0 \u22121.3514 0 2.1097 0.8511 \u22123.6655 0 2.0568 0 0.6645 0.1485 \u22121.2784 0 0.5052 0 \u22120.0061 \u22121.4376 \u22120.0073 0 \u22120.0082 0 0.4580 \u22121.0432 0.0474 0 0.4542 0 0.6597 \u22122.6379 \u22120.4588 0 0.7357 \uf8f6 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f8 T , b2 = \uf8eb \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ec \uf8ed \u22120.0349 0.0993 0.0463 0.0284 \u22120.0570 0.0438 \uf8f6 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f8 ,",
+    "token_count": 510,
+    "type": "text",
+    "section": "38 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  },
+  {
+    "chunk_id": "1912.06732v2_chunk_86",
+    "paper_id": "1912.06732v2",
+    "page": 38,
+    "text": "[38 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS] \u22120.0349 0.0993 0.0463 0.0284 \u22120.0570 0.0438 \uf8f6 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f7 \uf8f8 , (F.2) APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS 39 W 3 = \uf8eb \uf8ec \uf8ec \uf8ed 0 0 0 0 0 0 0 0 0 0 0 0 0 8.0933 0.6463 \u22125.7734 0 8.3502 0 2.0780 \u221210.0148 \u22120.3565 0 1.8241 \uf8f6 \uf8f7 \uf8f7 \uf8f8, b2 = \uf8eb \uf8ec \uf8ec \uf8ed \u22120.0316 \u22120.0432 \u22120.3800 0.4131 \uf8f6 \uf8f7 \uf8f7 \uf8f8, W 4 = \uf8eb \uf8ed 0 0 2.3377 \u221211.5452 0 0 2.2965 11.1520 0 0 \u221212.6485 \u22120.8555 \uf8f6 \uf8f8, b4 = \uf8eb \uf8ed 1.6841 \u22127.5807 8.2575 \uf8f6 \uf8f8. (F.3) Note that these matrices and vectors again di\ufb00er signi\ufb01cantly from the theoretical weights and biases from equations (4.5-4.7). This shows that there are multiple neural networks which can approximate the ENO interpolation procedure very well.",
+    "token_count": 372,
+    "type": "text",
+    "section": "38 APPROXIMATING ROUGH FUNCTIONS WITH DEEP NEURAL NETWORKS"
+  }
+]

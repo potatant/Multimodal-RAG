@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "2103.07492v4_tabcap_p5_1",
+    "paper_id": "2103.07492v4",
+    "page": 5,
+    "text": "Table 1: Comparison of di\ufb00erent CL scenarios classi\ufb01cation. The table highlights the fact that\nthe three scenarios for CL introduced by [111] are not the only possible ones in CL. In fact, the\nscenario classi\ufb01cation in [82] provides 7 scenarios. Dashes indicate unrealistic scenarios: Multi\nTask is only compatible with New Classes, since new instances would belong to previously\nencountered tasks. Empty cells indicate scenarios which could occur but are not included in\nthe classi\ufb01cation of [111].",
+    "token_count": 100,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2103.07492v4_tabcap_p10_2",
+    "paper_id": "2103.07492v4",
+    "page": 10,
+    "text": "Table 2: Overview of the literature based on our categorization. Deep RNN refers to the\nuse of a learning model attributable to the family of deep recurrent networks (e.g. LSTM).\nApplication-agnostic papers have a dash in the application column. A dash in the CL scenario\nindicates that the paper does not provide its clear indication.\nLarge comparison refers to\nexperiments with at least 3 CL baselines on two di\ufb00erent application domains.",
+    "token_count": 92,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2103.07492v4_tabcap_p14_3",
+    "paper_id": "2103.07492v4",
+    "page": 14,
+    "text": "Table 3: Datasets used in continual learning for sequential data processing. The scenario\ncolumn indicates in which scenario the dataset has been used (or could be used when the\nrelated paper does not specify this information). Datasets used on this paper are marked\nwith \u2020.",
+    "token_count": 58,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2103.07492v4_tabcap_p17_4",
+    "paper_id": "2103.07492v4",
+    "page": 17,
+    "text": "Table 4: Benchmarks used in the experimental evaluation. QuickD, Draw has patterns with\nvariable sequence length, from a minimum of 8 steps to a maximum of 211 steps\n. Experiments with SMNIST and PMNIST have been conducted with di\ufb00erent\nsequence lengths by taking 28 or 4 pixels at a time, resulting in sequences of\nlength 28 and 196, respectively.",
+    "token_count": 76,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2103.07492v4_figcap_p18_4",
+    "paper_id": "2103.07492v4",
+    "page": 18,
+    "text": "Figure 4: Graphical representation of two patterns for each benchmark used in the experi-\nments. Fig. 4a SSC uses 40 Mel features (columns) for each of the 101 steps (rows). Both\nplots use log values. Fig. 4b provides sketches of images (cat and airplane). Fig. 4c shows\nMNIST digits, which are provided to the model one row at a time in the Row MNIST version.\nPermuted MNIST (Fig. 4d) permutes images row-wise. Best viewed in color.",
+    "token_count": 98,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2103.07492v4_page18_img4.png",
+    "linked_image_chunk_id": "2103.07492v4_img_p18_4"
+  },
+  {
+    "chunk_id": "2103.07492v4_figcap_p19_5",
+    "paper_id": "2103.07492v4",
+    "page": 19,
+    "text": "Figure 5: Class-incremental benchmark with 3 steps starting from the patterns of Quick,\nDraw! dataset. Each step is composed by 2 classes.",
+    "token_count": 28,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2103.07492v4_page19_img2.png",
+    "linked_image_chunk_id": "2103.07492v4_img_p19_2"
+  },
+  {
+    "chunk_id": "2103.07492v4_tabcap_p20_5",
+    "paper_id": "2103.07492v4",
+    "page": 20,
+    "text": "Table 5: Mean ACC and standard deviation over 5 runs on PMNIST and SMNIST bench-\nmarks.",
+    "token_count": 20,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2103.07492v4_tabcap_p21_6",
+    "paper_id": "2103.07492v4",
+    "page": 21,
+    "text": "Table 6: Mean ACC and standard deviation over 5 runs on Synthetic Speech Commands and\nQuick, Draw! benchmarks.",
+    "token_count": 23,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

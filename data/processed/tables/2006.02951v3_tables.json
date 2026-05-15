@@ -1,0 +1,290 @@
+[
+  {
+    "chunk_id": "2006.02951v3_table_p12_t1",
+    "paper_id": "2006.02951v3",
+    "page": 12,
+    "text": "[TABLE from page 13]\n| de c Most frequent % 2n | d most freq. |\n| --- | --- |\n| 0] suit [\"sut] 72% yea\n0] year [\"jI\u00f4] 70% sui\n0] water[\"wOR\u00c4] 84% oil\n0] water [\"wOR\u00c4] 61% oil\n2] rag [\"\u00f4\u00e6g] 98% \u2014 | r [\"jI\u00f4] 21\nt [\"sut] 12\ny [\"OIli] 10\ny [\"OIli] 26 |",
+    "token_count": 72,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p14_t0",
+    "paper_id": "2006.02951v3",
+    "page": 14,
+    "text": "[TABLE from page 15]\n| suit |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 54,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p14_t1",
+    "paper_id": "2006.02951v3",
+    "page": 14,
+    "text": "[TABLE from page 15]\n| year |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 63,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p14_t2",
+    "paper_id": "2006.02951v3",
+    "page": 14,
+    "text": "[TABLE from page 15]\n| water |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 63,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p14_t3",
+    "paper_id": "2006.02951v3",
+    "page": 14,
+    "text": "[TABLE from page 15]\n|  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 53,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p14_t4",
+    "paper_id": "2006.02951v3",
+    "page": 14,
+    "text": "[TABLE from page 15]\n| rag |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 63,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p14_t5",
+    "paper_id": "2006.02951v3",
+    "page": 14,
+    "text": "[TABLE from page 15]\n| else |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 54,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t0",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| dark |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 109,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t1",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| water |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 109,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t2",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| oily |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 109,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t3",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| year |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 93,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t4",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| greasy |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 109,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t5",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| like |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 109,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t6",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| carry |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 109,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t7",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| ask |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 109,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t8",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| rag |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 109,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t9",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| suit |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 109,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p18_t10",
+    "paper_id": "2006.02951v3",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| else |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 78,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p19_t0",
+    "paper_id": "2006.02951v3",
+    "page": 19,
+    "text": "[TABLE from page 20]\n|  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n| [2000000000][0200 |  | 000000][002000000 | 0][0002000000][0000200 | 000][0000020000] | [0000002000 | ][0000000200] | [0000000020] | [0000000002] |\n| dark w |  | ater oily | year greasy | like | carry | ask | X | suit |",
+    "token_count": 127,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p21_t0",
+    "paper_id": "2006.02951v3",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| like |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p21_t1",
+    "paper_id": "2006.02951v3",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| carry |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p21_t2",
+    "paper_id": "2006.02951v3",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| water |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p21_t3",
+    "paper_id": "2006.02951v3",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| year |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p21_t4",
+    "paper_id": "2006.02951v3",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| greasy |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p21_t5",
+    "paper_id": "2006.02951v3",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| suit |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p21_t6",
+    "paper_id": "2006.02951v3",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| ask |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p21_t7",
+    "paper_id": "2006.02951v3",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| dark |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p21_t8",
+    "paper_id": "2006.02951v3",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| else |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p23_t0",
+    "paper_id": "2006.02951v3",
+    "page": 23,
+    "text": "[TABLE from page 24]\n|  |  |\n| --- | --- |",
+    "token_count": 10,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p23_t1",
+    "paper_id": "2006.02951v3",
+    "page": 23,
+    "text": "[TABLE from page 24]\n|  |  |\n| --- | --- |",
+    "token_count": 10,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p23_t2",
+    "paper_id": "2006.02951v3",
+    "page": 23,
+    "text": "[TABLE from page 24]\n| \u03c63 |  |\n| --- | --- |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |",
+    "token_count": 54,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p23_t3",
+    "paper_id": "2006.02951v3",
+    "page": 23,
+    "text": "[TABLE from page 24]\n|  |\n| --- |\n|  |\n|  |\n|  |\n|  |\n|  |\n|  |\n|  |\n|  |\n|  |\n|  |",
+    "token_count": 32,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p25_t0",
+    "paper_id": "2006.02951v3",
+    "page": 25,
+    "text": "[TABLE from page 26]\n|  |  |\n| --- | --- |\n|  |  |\n|  |  |\n| s t | \u0251\u0279 t |",
+    "token_count": 27,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p25_t1",
+    "paper_id": "2006.02951v3",
+    "page": 25,
+    "text": "[TABLE from page 26]\n|  |  |\n| --- | --- |\n|  |  |\n|  |  |\n| s t \u0251\u0279 | t |",
+    "token_count": 27,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p26_t0",
+    "paper_id": "2006.02951v3",
+    "page": 26,
+    "text": "[TABLE from page 27]\n|  |\n| --- |\n|  |\n|  |\n|  |\n| \u0251\u0279 t |",
+    "token_count": 19,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2006.02951v3_table_p26_t1",
+    "paper_id": "2006.02951v3",
+    "page": 26,
+    "text": "[TABLE from page 27]\n|  |\n| --- |\n|  |\n|  |\n|  |\n| \u0251\u0279 t |",
+    "token_count": 19,
+    "type": "table"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "chunk_id": "2603.29261v1_table_p4_t0",
+    "paper_id": "2603.29261v1",
+    "page": 4,
+    "text": "[TABLE from page 5]\n| Deeplearningmodel | LGBM | Doublemachinelearning |\n| --- | --- | --- |\n| 0.36 | 0.42 | 0.43 |",
+    "token_count": 27,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2603.29261v1_table_p4_t1",
+    "paper_id": "2603.29261v1",
+    "page": 4,
+    "text": "[TABLE from page 5]\n| Deeplearningmodel | LGBMmodel | DoubleMachineLearning* |\n| --- | --- | --- |\n| 30.90% | 35.9% | 36.1% |",
+    "token_count": 27,
+    "type": "table"
+  }
+]

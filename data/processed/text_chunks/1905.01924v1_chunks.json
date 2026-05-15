@@ -1,0 +1,110 @@
+[
+  {
+    "chunk_id": "1905.01924v1_chunk_0",
+    "paper_id": "1905.01924v1",
+    "page": 0,
+    "text": "[Body] Fast and Reliable Architecture Selection for Convolutional Neural Networks Lukas Hahn1,2, Lutz Roese-Koerner1, Klaus Friedrichs1 and Anton Kummert2 1- Aptiv Wuppertal, Germany 2- University of Wuppertal - Department of Electrical Engineering Wuppertal, Germany Abstract. The performance of a Convolutional Neural Network (CNN) depends on its hyperparameters, like the number of layers, kernel sizes, or the learning rate for example. Especially in smaller networks and applica- tions with limited computational resources, optimisation is key. We present a fast and e\ufb03cient approach for CNN architecture selection. Taking into account time consumption, precision and robustness, we de- velop a heuristic to quickly and reliably assess a network\u2019s performance. In combination with Bayesian optimisation (BO), to e\ufb00ectively cover the vast parameter space, our contribution o\ufb00ers a plain and powerful architecture search for this machine learning technique.",
+    "token_count": 210,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_1",
+    "paper_id": "1905.01924v1",
+    "page": 0,
+    "text": "[1 Introduction] Finding the optimal architecture for a Convolutional Neural Network (CNN) has been a challenging task since the introduction of this machine learning technique. The search for improvement of their performance has led to numerous optimisa- tion approaches, with the state of the art constantly and rapidly evolving. While the steady increase of available computational capacity in some respects enables researchers to neglect this problem and solve complex learning tasks with ex- tremely deep networks, individual optimisation remains important. Especially with the application of CNNs to consumer products in various industrial sectors, the need for small, specialised and highly optimised networks which are able to run on mobile embedded hardware re-emerges. Considering this challenge it stands to reason, that one would like to develop a method to \ufb01nd the best network architecture for a given task. This method should be fast enough to clearly outperform manual approaches in a matter of time consumption. The faster decision support is provided, the more time remains for \ufb01ne tuning the outcome, since it is unlikely that \ufb01nal optimisation through human supervision will become obsolete. Two aspects are particularly important to such an architecture search: First a technique to estimate the performance of a candidate architecture is required. Normal training is very time consuming and therefore not recommended. This estimation should not only be fast, but reliable in predicting the outcome which a normal training would have. The second aspect regards the search algorithm itself. Even shallow networks comprise hundreds up to thousands of hyper-parameters which renders the use of an e\ufb03cient way to cover the vast search space indispensable. arXiv:1905.01924v1  [cs.CV]  6 May 2019 2 2 Related Work Architecture search and hyperparameter optimisation are two important topics in the \ufb01eld of machine learning, leading to numerous publications. Much work focuses on Bayesian optimisation (BO) [1] [2] [3], to address general tasks in selecting hyperparameters. Other authors directly examine the problem of CNN architecture search. We o\ufb00er our contribution to the latter and combine it with the former to obtain a comprehensive solution. While some papers introduce architecture search methods which are carefully engineered, but often di\ufb03cult to use in practice [4] [5] [6] [7], we aim for a plain and e\ufb00ective method to provide grounds for performance estimation and selection decision, that could be applied to nearly any type of neural network. Building on the work of [8], Saxe et al.",
+    "token_count": 512,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_2",
+    "paper_id": "1905.01924v1",
+    "page": 1,
+    "text": "[1 Introduction] Building on the work of [8], Saxe et al. [9] used random weights to perform tests on the in\ufb02uence of di\ufb00erent architectures on classi\ufb01cation performance. They employed convolutional and non-convolutional unsupervised feature learn- ing and used a linear SVM for classi\ufb01cation.",
+    "token_count": 75,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_3",
+    "paper_id": "1905.01924v1",
+    "page": 1,
+    "text": "[3 Methods] We propose a method for \ufb01nding the best CNN architecture for a certain task. This contribution is split into developing a heuristic method estimating the per- formance of a candidate architecture without the need of full training and ap- plying BO to narrow the search space. To achieve fast performance estimation of a candidate architecture, the pro- posed approach divides the network into two parts. One comprising the convolu- tion layers used to extract features from the input data and the other consisting of the fully connected classi\ufb01cation part of the network (cf. Fig. 1). Since the feature extraction part is more computationally expensive in the vast majority of applications, the number of epochs optimising the weights of the convolutions is restricted to two. These epochs are also the ones which provide the greatest improvement in minimising the classi\ufb01cation error. Training of the fully con- nected layers is much less time consuming and can therefore be conducted for a greater number of epochs (e.g. 30), the exact number depending on the given task. To make the procedure robust and to provide an accurate assessment of the performance of an architecture, every candidate is tested \ufb01ve times in that way, with di\ufb00erent initialisations of the network\u2019s weights. Fig. 1: Block diagram describing the proposed heuristic. As published in the proceedings of the 27th European Symposium on Arti\ufb01cial Neural Networks, Computational Intelligence and Machine Learning (ESANN), pages 179-184, 2019. 3 While the proposed heuristic enables a fast and reliable performance estima- tion of one candidate architecture, an e\ufb03cient search method is still required to handle the extensive parameter space. Since exhaustive approaches like grid search are deemed impractical, as the number of combinations to evaluate grows exponentially with the number of hyperparameters and the range of values they can take, the use of a more sophisticated method is advisable. In general, even random search was proven to not only outperform grid search in terms of time consumption, but also provide better results [10]. We apply BO, a form of model-based optimisation, as described in [2] and [3]. Its combination of random search sampling and improvement driven optimi- sation facilitates a well-balanced trade-o\ufb00between exploration and exploitation of the search space and enables a very e\ufb03cient architecture selection for CNNs.",
+    "token_count": 494,
+    "type": "text",
+    "section": "3 Methods"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_4",
+    "paper_id": "1905.01924v1",
+    "page": 2,
+    "text": "[3 Methods] Its combination of random search sampling and improvement driven optimi- sation facilitates a well-balanced trade-o\ufb00between exploration and exploitation of the search space and enables a very e\ufb03cient architecture selection for CNNs. We choose Latin hypercube sampling [11] as the random sampling method to generate an initial design of the surrogate function based on Kriging models, also known as Gaussian process regression. As in\ufb01ll criterion we select expected improvement, which focuses the iterative selection on promising points, taking into account not only the expected value, but the uncertainty.",
+    "token_count": 117,
+    "type": "text",
+    "section": "3 Methods"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_5",
+    "paper_id": "1905.01924v1",
+    "page": 2,
+    "text": "[4 Experiments and Results] To validate our claims, we conduct performance estimation and timing experi- ments with the proposed heuristic and the combined architecture selection.",
+    "token_count": 25,
+    "type": "text",
+    "section": "4 Experiments and Results"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_6",
+    "paper_id": "1905.01924v1",
+    "page": 2,
+    "text": "[4.1 The Proposed Heuristic] To determine how well our proposed heuristic estimates the performance of a CNN architecture, we conduct a series of experiments on a number of di\ufb00erent datasets for image classi\ufb01cation. We select the well-known MNIST [12] and USPS [13] datasets, which provide samples of handwritten digits 0 to 9. Further the Latin part of the CoMNIST dataset [14] with handwritten letters A to Z. The 278\u00d7278 pixel source images were resized to 32\u00d732 using bicubic interpolation. Finally we use two of our private datasets; a set for tra\ufb03c sign recognition (TSR), comprising of 40 \u00d7 40 images of 19 di\ufb00erent tra\ufb03c signs and a class of objects that are not signs, and one for adaptive headlight control (AHC), with small 13\u00d713 image patches of three classes, headlights, taillights and other light sources. As additional input, the AHC dataset uses a vector of 77 hand crafted features for each sample. Both private datasets provide images with grey and red channel. Details on the datasets can be found in Table 1. We de\ufb01ne a number of individual candidate CNN architectures for each dataset. For these experiments we use a strictly deterministic selection of candi- date architectures, to assure reproducible and comparable results. Changeable aspects of the structures are for example the number and kernel size of con- volutions used, the number of channels per convolutional layer or neurons per hidden layer, the number of fully-connected layers, the type of non-linearity ap- plied between layers, as well as global hyperparameters such as learning rate and momentum. As published in the proceedings of the 27th European Symposium on Arti\ufb01cial Neural Networks, Computational Intelligence and Machine Learning (ESANN), pages 179-184, 2019. 4 MNIST CoMNIST USPS TSR AHC Classes 10 26 10 20 3 Image Size 28 \u00d7 28 32 \u00d7 32 16 \u00d7 16 40 \u00d7 40 13 \u00d7 13 Training Samples 60 000 9 918 10 000 265 774 92 159 Validation Samples 10 000 1 300 1 000 66 443 115 477 No. of Architectures 64 32 96 40 32 Corr.",
+    "token_count": 501,
+    "type": "text",
+    "section": "4.1 The Proposed Heuristic"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_7",
+    "paper_id": "1905.01924v1",
+    "page": 3,
+    "text": "[4.1 The Proposed Heuristic] Mean-Best 0.785 0.679 0.828 0.852 0.875 Corr. Best-Best 0.789 0.597 0.742 0.843 0.878 Table 1: Datasets used for the experiments, including the resulting correlations between the results obtained with our heuristic and the mean value (Corr. Mean- Best) as well as the best value (Corr. Best-Best) of the normal training results. In each case we train every architecture normally ten times, using di\ufb00erent ran- dom number generator seeds to initialise the weights and biases of the network, to obtain a baseline by taking the mean validation error out of those ten runs. The best value is also considered. For our proposed heuristic we train the fea- ture extraction part of the network for two and the fully-connected part for 15 or 30 epochs, depending on whether we selected 50 or 100 epochs for the cor- responding baseline training. We repeat this \ufb01ve times for every architecture and compare the results by calculating the correlation coe\ufb03cient between the baseline and the best validation error obtained by our heuristic (cf. Tab. 1.) Overall, we \ufb01nd a signi\ufb01cant correlation between the performance estimation of our heuristic approach and the baseline. The correlation by trend seems to be a little bit higher, if the baseline is considered as the mean out of the normal training runs. This should also be a better representation of the normal use case, where one would train a candidate architecture not ten times, but once. Figure 2 shows an exemplary result and correlation graph for the 64 archi- tectures tested on MNIST. We would like to point out, how close the validation results of our heuristic came to the validation error of the baseline qualitatively. With accuracies close to only one percentage point below full training, this raises the question of how much continuous training of all layers adds to the overall performance of a CNN.",
+    "token_count": 420,
+    "type": "text",
+    "section": "4.1 The Proposed Heuristic"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_8",
+    "paper_id": "1905.01924v1",
+    "page": 4,
+    "text": "[4.2 Time Measurements] While prediction accuracy is key to any heuristic approach, the time requirement is the second most important aspect. The proposed heuristic was therefore com- pared with normal training and the random weights approach of Saxe et al. [9]. Since we are aware, that the runtime of our heuristic depends on the relative size of the convolutional and fully-connected part of a CNN, the arithmetic mean of time measurements from all architectures in our experiments on the TSR dataset were taken into account. Compared to the normal training baseline, on average \ufb01ve evaluations of our heuristic only take 22.6% of the time needed for a single normal training of the same architecture. As published in the proceedings of the 27th European Symposium on Arti\ufb01cial Neural Networks, Computational Intelligence and Machine Learning (ESANN), pages 179-184, 2019. 5 Fig. 2: Graph of the experimental correlation of our proposed heuristic and normal training on MNIST (left) and AHC (right). The random weights approach takes 89.3% of this time, if ten initialisations per architecture are considered, or 44.7% for \ufb01ve. Both of these numbers were used in [9], with no preference stated. When we evaluate the time consumption on TSR, we found, that even ten random weights initialisations could not reach the performance of \ufb01ve initialisations of our heuristic (Corr. Mean-Best 0.769, Corr. Best-Best 0.750). We further prove, that we are nearly \ufb01ve times as fast as a single full training, while providing a basis for performance assessment, which is much more prone to bad initialisation.",
+    "token_count": 346,
+    "type": "text",
+    "section": "4.2 Time Measurements"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_9",
+    "paper_id": "1905.01924v1",
+    "page": 4,
+    "text": "[4.3 Architecture Selection] We combine our proposed heuristic with BO to utilise the synergy for fast and reliable architecture search. We perform a large-scale experiment with the TSR dataset and compare the use of our heuristic against normal training. Even if we assume generous stepping for numeric parameters, a comparable grid search would have approximately 134.9 million combinations to compute. For the base- line with normal training, we select ninit = 50 random sampling points for the initial design and niter = 100 iterations for the optimisation. Our heuristic only takes a \ufb01fth to a fourth of the time, hence we choose ninit = 100 and niter = 200, which provides broader parameter exploration while still being sig- ni\ufb01cantly faster. Computation of the experiment on CPU took 4708 minutes (\u224878 hours) for the baseline and 2586 minutes (\u224843 hours) with our heuristic. In both cases we took the best parameter con\ufb01guration obtained and compared them with \ufb01ve full trainings each on TSR. We received a best validation error of 0.85% and a mean validation error of 0.90% for the baseline con\ufb01guration and respectively 0.63% and 0.84% for the architecture found with our heuristic. As published in the proceedings of the 27th European Symposium on Arti\ufb01cial Neural Networks, Computational Intelligence and Machine Learning (ESANN), pages 179-184, 2019. 6 5 Conclusion We have presented a technique to facilitate fast architecture selection for CNNs. It comprises of a heuristic enabling fast, accurate and reliable performance esti- mation of a candidate architecture, paired with the ability of BO to concentrate the search on promising regions in the parameter space. This combination al- lows for strong synergy. Through multiple initialisations of a single candidate architecture the heuristic provides BO with results, which are more robust and credible than the outcome of one single training. Thanks to this fact, it was shown that BO combined with the heuristic was not only able to achieve results comparable to those reached by BO and normal training, but even outperformed this slower approach.",
+    "token_count": 442,
+    "type": "text",
+    "section": "4.3 Architecture Selection"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_10",
+    "paper_id": "1905.01924v1",
+    "page": 5,
+    "text": "[References] [1] J. Snoek, H. Larochelle and R. P. Adams, Practical Bayesian Optimization of Machine Learning Algorithms. In Advances in Neural Information Processing Systems 25 (NIPS), pages 2951-2959, 2012. [2] B. Shahriari, K. Swersky, Z. Wang, R. P. Adams and N. de Freitas, Taking the Human Out of the Loop: A Review of Bayesian Optimization. In proceedings of the IEEE, 104(1):148- 175, 2016 [3] C. Weihs, S. Herbrandt, N. Bauer, K. Friedrichs, and D. Horn. E\ufb03cient global opti- mization: Motivation, variations, and applications. Archives of Data Science, Series A (Online First), 2:1-26, 2017. [4] J.-M. P\u00b4erez-R`ua, M. Bacchouche and S. Pateux, E\ufb03cient Progressive Neural Architecture Search. In proceedings of the 29th British Machine Vision Conference (BMVC), 2018 [5] H. Liu, K. Simonyan and Y. Yang, DARTS: Di\ufb00erentiable Architecture Search. arXiv preprint arXiv:1806.09055, 2018 [6] H. Pham, M. Guan, B. Zoph and Q. Le, E\ufb03cient Neural Architecture Search via Param- eters Sharing. In proceedings of the 35th International Conference on Machine Learning (ICML), pages 4095-4104, 2018 [7] D. Ramachandram, M. Lisicki, T. Shields, M. Amer, G. Taylor, Structure optimization for deep multimodal fusion networks using graph-induced kernels. In proceedings of the 25th European Symposium on Arti\ufb01cial Neural Networks (ESANN), pages 11-16, 2018 [8] K. Jarrett, K. Kavukcuoglu, M. Ranzato, and Y. LeCun, What is the best multistage architecture for object recognition?",
+    "token_count": 484,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1905.01924v1_chunk_11",
+    "paper_id": "1905.01924v1",
+    "page": 5,
+    "text": "[References] Jarrett, K. Kavukcuoglu, M. Ranzato, and Y. LeCun, What is the best multistage architecture for object recognition? In proceedings of the IEEE 12th International Con- ference on Computer Vision (ICCV), pages 2146-2153, 2009 [9] A. Saxe, P. Koh, Z. Chen, M. Bhand, B. Suresh, and A. Ng. On random weights and unsupervised feature learning. In proceedings of the 28th international conference on machine learning (ICML), pages 1089-1096, 2011 [10] J. Bergstra and Y. Bengio, Random Search for Hyper-Parameter Optimization. Journal of Machine Learning Research, 13:281-305, 2012 [11] M. Mckay, R. Beckman, and W. Conover, A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. Technometrics, 42:55-61, 1979. [12] Y. LeCun, L. Bottou, Y. Bengio, and P. Ha\ufb00ner, Gradient-based learning applied to document recognition. In Proceedings of the IEEE, 86(11), pages 2278-2324, 1998 [13] J. J. Hull, A database for handwritten text recognition research. In IEEE Transactions on Pattern Analysis and Machine Intelligence, 16(5), pages 550-554, May 1994 [14] Cyrillic oriented MNIST: A dataset of Latin and Cyrillic letter images. Website of Kaggle Inc., retrieved 22nd October 2018. https://www.kaggle.com/gregvial/comnist. As published in the proceedings of the 27th European Symposium on Arti\ufb01cial Neural Networks, Computational Intelligence and Machine Learning (ESANN), pages 179-184, 2019.",
+    "token_count": 426,
+    "type": "text",
+    "section": "References"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "chunk_id": "2307.05639v2_tabcap_p11_1",
+    "paper_id": "2307.05639v2",
+    "page": 11,
+    "text": "Table 1: Datasets considered in the benchmark.",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2307.05639v2_tabcap_p12_2",
+    "paper_id": "2307.05639v2",
+    "page": 12,
+    "text": "Table 2: Numerical results summary: The first ten datasets are for binary and multiclass classification,\nshowing average accuracy achieved via cross-validation. The last ten are for regression and time\nseries, showing average RMSE via cross-validation. The bold numbers signify the method with the\nbest performance on the test data, demonstrating statistical significance based on the Wilcoxon test\n(\u03b1 = 0.05). An asterisk indicates that, although the method is the overall best, statistical significance\nhas not been established.",
+    "token_count": 100,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2307.05639v2_figcap_p13_5",
+    "paper_id": "2307.05639v2",
+    "page": 13,
+    "text": "Fig. 5: Graphical interpretation of the sensitivity analysis concerning the two regularizers \u03bbw and\n\u03bbu on the Breast Cancer dataset (binary classification) in (a) and on the Prostatic Cancer dataset\n(regression) in (b). The red frame highlights the best combination of hyperparameters. A lighter color\nindicates higher accuracy and higher RMSE.",
+    "token_count": 66,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2307.05639v2_figcap_p15_7",
+    "paper_id": "2307.05639v2",
+    "page": 15,
+    "text": "Fig. 7: Graphical interpretation of the feature importance for the Digits dataset for all the models\nconsidered in this experiment. The feature importance should highlight the pixels where (a) and (b)\ndiffer. The GRBFNN employs an unsupervised center selection method (i.e. GRBFNNk) for this\ndataset, as evidenced by the superior performance in Tab. 2 with respect to GRBFNNc.",
+    "token_count": 75,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2307.05639v2_page15_img1.png",
+    "linked_image_chunk_id": "2307.05639v2_img_p15_1"
+  },
+  {
+    "chunk_id": "2307.05639v2_tabcap_p17_3",
+    "paper_id": "2307.05639v2",
+    "page": 17,
+    "text": "Table 3: Numerical results summary for the three synthetic problems. Problem 1 (P1) and Problem 2\n(P2) are binary and multiclass classification tasks respectively and numbers represent the accuracy\nvalues. Problem 3 (P3) is a regression task and the numbers represent RMSE values. Bold numbers\nindicate the best-performing method on the test data that is statistically significant according to\nthe Wilcoxon test (\u03b1 = 0.05). The asterisk means that the method is the best on average but not\ndemonstrated to be statistically significant.",
+    "token_count": 107,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2307.05639v2_tabcap_p18_4",
+    "paper_id": "2307.05639v2",
+    "page": 18,
+    "text": "Table 4: Summary of the models feature importance obtained on problem P1. Note that the first four\nfeatures are relevant in P1. The GRBFNNc or GRBFNNk are renamed as GRBFNN depending on\nwhich one achieved superior performance according to Table 3.",
+    "token_count": 53,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2307.05639v2_tabcap_p19_5",
+    "paper_id": "2307.05639v2",
+    "page": 19,
+    "text": "Table 5: Summary of the models feature importance obtained on problem P2. Note that the first three\nfeatures are relevant in P2. The GRBFNNc or GRBFNNk are renamed as GRBFNN depending on\nwhich one achieved superior performance according to Table 3.",
+    "token_count": 53,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2307.05639v2_tabcap_p20_6",
+    "paper_id": "2307.05639v2",
+    "page": 20,
+    "text": "Table 6: Summary of the models feature importance obtained on problem P3. Note that the first five\nfeatures are relevant in P3. The GRBFNNc or GRBFNNk are renamed as GRBFNN depending on\nwhich one achieved superior performance according to Table 3.",
+    "token_count": 53,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2307.05639v2_figcap_p29_13",
+    "paper_id": "2307.05639v2",
+    "page": 29,
+    "text": "Fig. 13: GRBFNN\u2019s regularization behavior: dark color for lower RMSE (regression) and lighter for\nhigher accuracy (classification). The red frame indicates the best regularization combination.",
+    "token_count": 32,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

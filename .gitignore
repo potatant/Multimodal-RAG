@@ -1,0 +1,25 @@
+# Vector database & indices
+data/chroma_db/
+
+# Raw PDFs (120 MB)
+data/raw/
+
+# Extracted images (hundreds of PNGs)
+data/processed/images/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+
+# Environment secrets
+.env
+.env.local
+
+# IDE/OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

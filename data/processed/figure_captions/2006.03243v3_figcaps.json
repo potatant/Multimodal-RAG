@@ -1,0 +1,62 @@
+[
+  {
+    "chunk_id": "2006.03243v3_figcap_p1_1",
+    "paper_id": "2006.03243v3",
+    "page": 1,
+    "text": "Fig. 1. Flowchart of our mFI-PSO method.",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.03243v3_page1_img7.png",
+    "linked_image_chunk_id": "2006.03243v3_img_p1_7"
+  },
+  {
+    "chunk_id": "2006.03243v3_figcap_p4_2",
+    "paper_id": "2006.03243v3",
+    "page": 4,
+    "text": "Fig. 2. Pixel-level mFI maps of an MNIST image for different target classes.",
+    "token_count": 16,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.03243v3_page4_img3.png",
+    "linked_image_chunk_id": "2006.03243v3_img_p4_3"
+  },
+  {
+    "chunk_id": "2006.03243v3_figcap_p4_3",
+    "paper_id": "2006.03243v3",
+    "page": 4,
+    "text": "Fig. 3. Pixel-level mFI maps of a CIFAR10 image\u2019s RGB channels for different target classes. Class labels: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) = (plane, car, bird,\ncat, deer, dog, frog, horse, ship, truck).",
+    "token_count": 49,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.03243v3_page4_img3.png",
+    "linked_image_chunk_id": "2006.03243v3_img_p4_3"
+  },
+  {
+    "chunk_id": "2006.03243v3_figcap_p5_4",
+    "paper_id": "2006.03243v3",
+    "page": 5,
+    "text": "Fig. 4. Adversarial examples of an MNIST image. Perturbations 1-3 are set with m = 1, 3, 7, respectively; Perturbations 4-6 are with Perr = 0.5, 0.75, 0.99,\nrespectively; Perturbations 7-9 are with ytarget = 0, 2, 4, respectively. Perturbation maps are followed by adversarial images.",
+    "token_count": 59,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.03243v3_page5_img0.png",
+    "linked_image_chunk_id": "2006.03243v3_img_p5_0"
+  },
+  {
+    "chunk_id": "2006.03243v3_figcap_p5_5",
+    "paper_id": "2006.03243v3",
+    "page": 5,
+    "text": "Fig. 5.\nAdversarial examples of a CIFAR10 image. Perturbations 1-3 are set with m=1, 3, 7 attacked pixels (framed in the attacked channel\u2019s color),\nrespectively. Perturbations 4-6 are set with Perr=0.5, 0.75, 0.99, respectively. Perturbations 7-9 are set with ytarget=0, 4, 5, respectively. Perturbation maps are\nfollowed by adversarial images.",
+    "token_count": 65,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.03243v3_page5_img1.png",
+    "linked_image_chunk_id": "2006.03243v3_img_p5_1"
+  },
+  {
+    "chunk_id": "2006.03243v3_figcap_p5_6",
+    "paper_id": "2006.03243v3",
+    "page": 5,
+    "text": "Fig. 6. Manhattan plots of image-level mFIs for correctly classi\ufb01ed images.",
+    "token_count": 14,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2006.03243v3_page5_img2.png",
+    "linked_image_chunk_id": "2006.03243v3_img_p5_2"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "chunk_id": "1512.00242v1_figcap_p3_1",
+    "paper_id": "1512.00242v1",
+    "page": 3,
+    "text": "Fig. 1. An illustrating example showing the procedure of max-pooling dropout. The activation in the \npooling region is 1, 6, 5 and 3 respectively. Without dropout, the strongest activation 6 is always \nselected as the output. With dropout, each unit in the pooling region could be possibly dropped out. In \nthis example, only 1 and 3 are retained, then 3 will be the pooled output.",
+    "token_count": 84,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1512.00242v1_page3_img0.png",
+    "linked_image_chunk_id": "1512.00242v1_img_p3_0"
+  },
+  {
+    "chunk_id": "1512.00242v1_figcap_p6_3",
+    "paper_id": "1512.00242v1",
+    "page": 6,
+    "text": "Fig. 3. MNIST training and test errors for different pooling methods at test time. Max-pooling dropout \nis used during training. Max-pooling without dropout is presented as the baseline. (a) and (b) illustrate \nthe training and test errors produced by the smaller architecture, 1x28x28-6C5-2P2- \n12C5-2P2-1000N-10N. (c) and (d) illustrate the training and test errors produced by the bigger one, \n1x28x28-12C5-2P2-24C5-2P2-1000N-10N.",
+    "token_count": 76,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1512.00242v1_page6_img0.png",
+    "linked_image_chunk_id": "1512.00242v1_img_p6_0"
+  },
+  {
+    "chunk_id": "1512.00242v1_figcap_p8_5",
+    "paper_id": "1512.00242v1",
+    "page": 8,
+    "text": "Fig. 5. MNIST training and test errors for separately using convolutional, max-pooling and \nfully-connected dropout. The case without dropout is also presented for comparison\u2019s purpose. (a) and \n(b) \nillustrate \nthe \ntraining \nand \ntest \nerrors \nproduced \nby \nthe \nsmaller \narchitecture, \n1x28x28-6C5-2P2-12C5-2P2-1000N-10N. (c) and (d) illustrate the training and test errors produced \nby the bigger one, 1x28x28-12C5-2P2-24C5-2P2-1000N-10N. \n \n1x28x28-12C5-2P2-24C5-2P2-1000N-10N. The case without dropout is used as the baseline. For \nmax-pooling dropout, only probabilistic weighted pooling is used at test time for its superiority over \nmax-pooling and scaled max-pooling.",
+    "token_count": 110,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1512.00242v1_page8_img0.png",
+    "linked_image_chunk_id": "1512.00242v1_img_p8_0"
+  },
+  {
+    "chunk_id": "1512.00242v1_tabcap_p9_1",
+    "paper_id": "1512.00242v1",
+    "page": 9,
+    "text": "Table 1. MNIST test errors for 1x28x28-20C5-2P2-40C5-2P2-1000N-10N trained with dropout in \nvarious types of layers compared to current state-of-the-art CNN models, excluding methods that \naugment the training data.",
+    "token_count": 36,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1512.00242v1_figcap_p10_6",
+    "paper_id": "1512.00242v1",
+    "page": 10,
+    "text": "Fig. 6. CIFAR-10 test errors for different pooling methods at test time. Max-pooling dropout is used to \ntrain CNN models with different retaining probabilities at training time.",
+    "token_count": 35,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1512.00242v1_page10_img0.png",
+    "linked_image_chunk_id": "1512.00242v1_img_p10_0"
+  },
+  {
+    "chunk_id": "1512.00242v1_tabcap_p10_2",
+    "paper_id": "1512.00242v1",
+    "page": 10,
+    "text": "Table 2. CIFAR-10 test errors for dropout training in various types of layers compared to current \nstate-of-the-art CNN models, excluding methods that augment the training data.",
+    "token_count": 33,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1512.00242v1_figcap_p11_7",
+    "paper_id": "1512.00242v1",
+    "page": 11,
+    "text": "Fig. 7. CIFAR-100 test errors for different pooling methods at test time. Max-pooling dropout is used \nto train CNN models with different retaining probabilities at training time.",
+    "token_count": 35,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1512.00242v1_page11_img0.png",
+    "linked_image_chunk_id": "1512.00242v1_img_p11_0"
+  },
+  {
+    "chunk_id": "1512.00242v1_figcap_p13_9",
+    "paper_id": "1512.00242v1",
+    "page": 13,
+    "text": "Fig. 9. MNIST training and test errors for stochastic pooling, and max-pooling dropout with different \nretaining probabilities. (a) and (b) illustrate the training and test errors produced by \n1x28x28-6C5-2P2-12C5-2P2-1000N-10N. (c) and (d) illustrate the training and test errors produced \nby 1x28x28-12C5-2P2-24C5-2P2-1000N-10N. \n \npooling falls in between max-pooling dropout with p = 0.7 and p = 0.5 for both CNN architectures. On \nthe test data, stochastic pooling performs worst for the smaller CNN architecture. For the bigger one, \nthe test performance of stochastic pooling is between max-pooling dropout with p = 0.7 and p = 0.5.",
+    "token_count": 122,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1512.00242v1_page13_img0.png",
+    "linked_image_chunk_id": "1512.00242v1_img_p13_0"
+  },
+  {
+    "chunk_id": "1512.00242v1_figcap_p13_10",
+    "paper_id": "1512.00242v1",
+    "page": 13,
+    "text": "Fig. 10. Test errors for max-pooling dropout with different retaining probabilities against stochastic \npooling. The architecture is 1x28x28-20C5-2P2-40C5-2P2-1000N-10N for MNIST, 3x32x32-96C5- \n3P2-128C3-3P2-256C3-3P2-2000N-2000N-10N for CIFAR-10 and 3x32x32-96C5-3P2-128C3- \n3P2-256C3-3P2-2000N-2000N-100N for CIFAR-100.",
+    "token_count": 37,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1512.00242v1_page13_img1.png",
+    "linked_image_chunk_id": "1512.00242v1_img_p13_1"
+  }
+]

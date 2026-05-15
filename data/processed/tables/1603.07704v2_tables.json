@@ -1,0 +1,74 @@
+[
+  {
+    "chunk_id": "1603.07704v2_table_p2_t0",
+    "paper_id": "1603.07704v2",
+    "page": 2,
+    "text": "[TABLE from page 3]\n| E\n1 |\n| --- |\n| h\ncause\n{e ,r }\ni k\nW\n1\nD\n1 |",
+    "token_count": 26,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1603.07704v2_table_p3_t0",
+    "paper_id": "1603.07704v2",
+    "page": 3,
+    "text": "[TABLE from page 4]\n|  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |",
+    "token_count": 40,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1603.07704v2_table_p4_t0",
+    "paper_id": "1603.07704v2",
+    "page": 4,
+    "text": "[TABLE from page 5]\n| #R | #Ent | #Train | #Dev |\n| --- | --- | --- | --- |\n| 11\n13 | 38,696\n75,043 | 112,581\n316,232 | 2,609\n5,908 |",
+    "token_count": 40,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1603.07704v2_table_p5_t0",
+    "paper_id": "1603.07704v2",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| WN11 | FB13 |\n| --- | --- |\n| 70.0\n75.9\n78.8\n85.9\n86.2 | 63.7\n81.5\n83.3\n82.5\n90.0 |\n| 89.3\n89.9 | 91.5\n91.9 |",
+    "token_count": 39,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1603.07704v2_table_p5_t1",
+    "paper_id": "1603.07704v2",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| #R | #Ent. | #Train | #Dev |\n| --- | --- | --- | --- |\n| 14 | 159,135 | 200,198 | 5,000 |",
+    "token_count": 35,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1603.07704v2_table_p5_t2",
+    "paper_id": "1603.07704v2",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| Positive | Negative |\n| --- | --- |\n| 82.7 | 86.5 |\n| 84.5\n85.1 | 86.9\n87.1 |",
+    "token_count": 28,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1603.07704v2_table_p6_t0",
+    "paper_id": "1603.07704v2",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| Category |\n| --- |\n| Verbwords\nVerbphrases\nAdjectivewords |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1603.07704v2_table_p6_t1",
+    "paper_id": "1603.07704v2",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| 100.00\n95.00\n90.00\n85.00\n80.00 DNN\n75.00 RMNN\n70.00\n5% 10% 15% 20% 25% 50% 75%100% | 100.00\nDNN\n95.00 RMNN\n90.00\n85.00\n80.00\n75.00\n70.00\n5% 10% 15% 20% 25% 50% 75%100% |\n| --- | --- |",
+    "token_count": 52,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1603.07704v2_table_p9_t0",
+    "paper_id": "1603.07704v2",
+    "page": 9,
+    "text": "[TABLE from page 10]\n| Verb/Adjective1 | Verb/Adjective2 |\n| --- | --- |\n| weak\nheavy\ntasty\nhungry\ntuckintobed\ntuckintobed\nreachtop\nreachbottom\nliveearlier\nlivelater | notlift\nnotlift\neat\neat\nbetuckedintobed\nbetuckedintobed\nthrowdown\nthrowdown\ninfluence\ninfluence |",
+    "token_count": 42,
+    "type": "table"
+  }
+]

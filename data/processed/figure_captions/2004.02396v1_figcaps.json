@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "2004.02396v1_figcap_p2_1",
+    "paper_id": "2004.02396v1",
+    "page": 2,
+    "text": "Fig. 1: For any full-precision weight distribution (indicated\nby the blue curve in the \ufb01gure) trained by CNNs model,\nnon-uniform sampling can be used to approximate the full-\nprecision distribution which represented by the red curve in\nthe \ufb01gure.",
+    "token_count": 50,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.02396v1_page2_img0.png",
+    "linked_image_chunk_id": "2004.02396v1_img_p2_0"
+  },
+  {
+    "chunk_id": "2004.02396v1_figcap_p3_2",
+    "paper_id": "2004.02396v1",
+    "page": 3,
+    "text": "Fig. 2: The red dotted line represents the staircase function,\nand the blue full line represents our reconstructed function.",
+    "token_count": 24,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.02396v1_page3_img0.png",
+    "linked_image_chunk_id": "2004.02396v1_img_p3_0"
+  },
+  {
+    "chunk_id": "2004.02396v1_figcap_p5_3",
+    "paper_id": "2004.02396v1",
+    "page": 5,
+    "text": "Fig. 3: Overview of our trained quantization procedure.",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.02396v1_page5_img0.png",
+    "linked_image_chunk_id": "2004.02396v1_img_p5_0"
+  },
+  {
+    "chunk_id": "2004.02396v1_figcap_p8_4",
+    "paper_id": "2004.02396v1",
+    "page": 8,
+    "text": "Fig. 4: Comparison of the T-BQ-NN and BNN top-1 error rates on CIFAR10, CIFAR100, and SVHN validation datasets.\nWhere the curves, from top to bottom at 900 iterations, represent T-BQ-NN on C100, BNN on C100, T-BQ-NN on C10, BNN\non C10, T-BQ-NN on SVHN, and BNN on SVHN, respectively. Note that the results of datasets run by ourselves.",
+    "token_count": 75,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.02396v1_page8_img0.png",
+    "linked_image_chunk_id": "2004.02396v1_img_p8_0"
+  },
+  {
+    "chunk_id": "2004.02396v1_figcap_p9_5",
+    "paper_id": "2004.02396v1",
+    "page": 9,
+    "text": "Fig. 5: High-level block diagram of our system.",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.02396v1_page9_img0.png",
+    "linked_image_chunk_id": "2004.02396v1_img_p9_0"
+  },
+  {
+    "chunk_id": "2004.02396v1_figcap_p10_6",
+    "paper_id": "2004.02396v1",
+    "page": 10,
+    "text": "Fig. 6: The overall parallel architecture with cluster of shift vector processing elements (SVPEs).",
+    "token_count": 18,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.02396v1_page10_img0.png",
+    "linked_image_chunk_id": "2004.02396v1_img_p10_0"
+  },
+  {
+    "chunk_id": "2004.02396v1_figcap_p11_7",
+    "paper_id": "2004.02396v1",
+    "page": 11,
+    "text": "Fig. 7: A SVPE array implementing the primitive 2D convolver unit. Where the double orange rectangles represent on-chip\nmemory banks to buffer the weights, the single orange rectangles represent registers, the skyblue roundnesses represent shift\noperations instead of multipliers in VPE array, and the deepgreen roundnesses represent adders.",
+    "token_count": 62,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.02396v1_page11_img0.png",
+    "linked_image_chunk_id": "2004.02396v1_img_p11_0"
+  },
+  {
+    "chunk_id": "2004.02396v1_figcap_p13_8",
+    "paper_id": "2004.02396v1",
+    "page": 13,
+    "text": "Fig. 8: A universal SVPE array supporting AlexNet with\nmultiple kernel sizes (3, 5, and 11), where the yellow blocks\nare Shift-Accumulator units.",
+    "token_count": 29,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2004.02396v1_page13_img0.png",
+    "linked_image_chunk_id": "2004.02396v1_img_p13_0"
+  }
+]

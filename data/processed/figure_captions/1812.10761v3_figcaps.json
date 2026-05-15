@@ -1,0 +1,12 @@
+[
+  {
+    "chunk_id": "1812.10761v3_tabcap_p24_1",
+    "paper_id": "1812.10761v3",
+    "page": 24,
+    "text": "Table 1: Test accuracy of LeNet on MNIST, AlexNet on CIFAR-10 and ResNet-18 on ImageNet datasets\nwith different regularization methods and different fractions of training set. The best accuracy on each\ntraining dataset is highlighted in bold red type. The bold black text indicates the better accuracy between\nthe two losses with the same regularization.",
+    "token_count": 71,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

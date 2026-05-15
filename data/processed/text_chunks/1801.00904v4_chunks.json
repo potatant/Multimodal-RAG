@@ -1,0 +1,245 @@
+[
+  {
+    "chunk_id": "1801.00904v4_chunk_0",
+    "paper_id": "1801.00904v4",
+    "page": 0,
+    "text": "[Body] ScreenerNet: Learning Self-Paced Curriculum for Deep Neural Networks Tae-Hoon Kim Intel Corporation Seoul, Korea pete.kim@intel.com Jonghyun Choi Allen Institute for Arti\ufb01cial Intelligence Seattle, WA 98103 jonghyunc@allenai.org",
+    "token_count": 58,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_1",
+    "paper_id": "1801.00904v4",
+    "page": 0,
+    "text": "[Abstract] We propose to learn a curriculum or a syllabus for deep reinforcement learning and supervised learning with deep neural networks by an attachable deep neural network, called ScreenerNet. Speci\ufb01cally, we learn a weight for each sample by jointly training the ScreenerNet and the main network in an end-to-end self- paced fashion. The ScreenerNet has neither sampling bias nor memory for the past learning history. We show the networks augmented with the ScreenerNet converge faster with better accuracy than the state-of-the-art curricular learning methods in extensive experiments of a Cart-pole task using Deep Q-learning and supervised visual recognition task using three vision datasets such as Pascal VOC2012, CIFAR10, and MNIST. Moreover, the ScreenerNet can be combined with other curriculum learning methods such as Prioritized Experience Replay (PER) for further accuracy improvement.",
+    "token_count": 175,
+    "type": "text",
+    "section": "Abstract"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_2",
+    "paper_id": "1801.00904v4",
+    "page": 0,
+    "text": "[1 Introduction] Training a machine learning model with chosen training samples in a certain order improves the speed of learning and is called Curriculum Learning [3]. The curriculum learning recently gains much attention due to the dif\ufb01culty of training deep models for reinforcement learning [1, 8, 24]. However, selecting and ordering samples is a hard-decision process and signi\ufb01cantly lowers the chance of samples to be selected in the later iterations and changes solution to which the model converges if the samples are rejected earlier (sampling bias). In addition, the decision criteria are mostly de\ufb01ned by a set of hand-crafted rules such as classi\ufb01cation error or con\ufb01dence of the main network in majority of previous work [2, 4, 8]. Those hand-crafted rules require additional rules to handle the sampling bias. ScreenerNet Training Samples 0.1 0.9 0.8 Main Network Loss Soft Curriculum by weights Rules Replay Discarded Samples Joint Training \u2713 Figure 1: ScreenerNet learns the valuation of train- ing samples for a main network. It regresses the sample into its signi\ufb01cance for training; signi\ufb01cant if it is hard for the current performance of the main network, and non-signi\ufb01cant if it is easy. To alleviate the sampling bias, we present a scheme to determine a soft decision by a weight value of every training sample for building a cur- riculum. Moreover the soft decision is learned in a self-paced manner [16, 11, 10, 25, 21] with- out requiring to memorize the historic loss val- ues [23]. This is a generalization of the hard decision by considering all samples at every cur- riculum update, thus never ignores any samples at any iteration to maximize the ef\ufb01cacy of the curricular learning, motivated from the recent work of ef\ufb01ciently exploring spaces of state, ac- tion, and goal through the learning [1, 24, 11] and is similar to [9, 23, 11]. Moreover, to dis- cover the rules for curriculum at each training iteration that are beyond our intuition, we learn the curriculum by an attachable neural network along with the main network being trained. We call the Preprint. Work in progress. arXiv:1801.00904v4  [cs.CV]  6 Jun 2018",
+    "token_count": 506,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_3",
+    "paper_id": "1801.00904v4",
+    "page": 1,
+    "text": "[1 Introduction] We call the Preprint. Work in progress. arXiv:1801.00904v4  [cs.CV]  6 Jun 2018 attachable network as ScreenerNet. The ScreenerNet is jointly trained with the main network in an end-to-end fashion as illustrated in Figure 1. The ScreenerNet provides the locally most accurate weights per the main network being trained in a self-paced manner. Unlike the many recent approaches that are mostly applied to deep reinforcement learning prob- lems [23, 1, 7], we empirically show that our ScreenerNet can also be applied to various types of networks including convolutional neural network for visual recognition as well as deep reinforcement learning. The ScreenerNet not only expedites the convergence of the main network but also improves the accuracy at the end of the training. In particular, in a real world application e.g., a multi-camera surveillance system, pre-training all target objects is non trivial due to varying environments. The application strongly requires incremental updates of neural network models. The networks in such embedded systems are designed to be small for computational bene\ufb01t and energy ef\ufb01ciency in the inference time. ScreenerNet should help in such use cases. Finally, the ScreenerNet can extend the stochastic sampling based curriculum learning approaches for further improvement of \ufb01nal accuracy.",
+    "token_count": 278,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_4",
+    "paper_id": "1801.00904v4",
+    "page": 1,
+    "text": "[2 Related Work] As a pioneering work of curriculum learning, Hinton [9] introduced an error-based non-uniform sampling scheme by importance sampling to signi\ufb01cantly speed-up training of a network on a digit classi\ufb01cation using MNIST dataset. The idea of error-based correction has been widely used as one of the most popular cues in the curriculum learning literature. Since Bengio et al. [4] coin the term curriculum learning for the method, number of approaches [8, 18, 23, 19, 29] have been proposed to sample, weigh, or sort the training examples to improve accuracy and/or expedite the training. These methods require to design a hand-crafted rule and/or to run the training procedure twice to obtain accurate estimate of sample valuation. To avoid second training, Jiang et al. propose to estimate the sample valuation at the same time of training a learning model [11] by adding a term in the objective function. This is an extension of Kumar et al.\u2019s work on Self-Paced learning [16] in the curriculum learning literature. Our method also regresses the sample signi\ufb01cance at the time of training. Recently, Schaul et al. [23] proposed a sampling scheme to increase the replay probability of training samples that have a high expected-learning-progress determined by an optimization loss. They also proposed a weighted importance sampling method to address the bias of sampling, which is similar to our weighting scheme. In stochastic gradient-based optimization perspective, Loshchilov and Hutter [20] also proposed to sample mini-batches non-uniformly, called AdaDelta [28] and Adam [13]. Most recently, Graves et al. [8] proposed an automatic curriculum learning method for LSTM for the NLP application. They de\ufb01ne a stochastic syllabus by a non-stationary multi-armed bandit algorithm of getting a reward signal from each training sample. They de\ufb01ned mappings from the rates of increase in prediction accuracy and network complexity to the reward signal. Koh and Liang [14] adopted in\ufb02uence functions from robust statistics to measure the effect of parameter changes or perturbations of the training data such as pixel values. It was applied to debugging models, detecting dataset error, and training-set attack. Although the direct application to curriculum learning is not presented, the authors show a way of predicting the signi\ufb01cance of training samples, which can be useful for learning curriculum.",
+    "token_count": 507,
+    "type": "text",
+    "section": "2 Related Work"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_5",
+    "paper_id": "1801.00904v4",
+    "page": 1,
+    "text": "[2 Related Work] It was applied to debugging models, detecting dataset error, and training-set attack. Although the direct application to curriculum learning is not presented, the authors show a way of predicting the signi\ufb01cance of training samples, which can be useful for learning curriculum. Similar to our idea of attaching another network to the main one, self-play between the policy and a task-setting was proposed by Sukhbaatar et al. [24]. The task-setter tries to \ufb01nd the simplest tasks that the policy cannot complete, which makes learning for the policy easy because the selected task is likely to be only just beyond the capability of the policy. Similarly, Andrychowicz et al. [1] recently proposed to learn a curriculum but with a hindsight replay. They use unshaped reward signals even when they are sparse and binary, without requiring domain knowledge. These recent approaches address the sparsity and complexity of solution spaces in deep reinforcement learning, which is not a main issue for the supervised learning. Very recently, Zhou et al. [29] proposed an adaptive feeding method that classi\ufb01es an input sample as easy or hard one in order to forward the input to an appropriate one of a fast but less accurate neural network and an accurate but slow network for object detection. However, they only showed the speed up the inference preserving the accuracy of the main classi\ufb01er. In addition, Jiang et al. [12] propose an attachable network to regularize the network not to over\ufb01t to the data with corrupted labels, called \u2018MentorNet\u2019. The MentorNet uses feature embedding of the 2 sample by the main network, referred as StudentNet, and compute a weight for each sample. The MentorNet is very different from ScreenerNet as it is pretrained on other datasets than the dataset of interest for better regularization of corruptedly labeled samples whereas ScreenerNet aims for faster and better convergence of the training on the dataset of interest. Unlike the previous approaches, our ScreenerNet has three bene\ufb01ts: First, it includes all samples to update weight even though the samples have weight values close to zero. This bene\ufb01t is particularly signi\ufb01cant in stochastic sampling approaches, if an important sample is assigned a low sampling priority at the early stage of training, it may not be likely to be picked again and may not be signi\ufb01cantly used for the training until other samples have low sampling priority as well.",
+    "token_count": 502,
+    "type": "text",
+    "section": "2 Related Work"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_6",
+    "paper_id": "1801.00904v4",
+    "page": 2,
+    "text": "[2 Related Work] Second, it can learn a direct mapping of a training sample to its signi\ufb01cance, even if the training sample is unseen, unlike the other memory-based methods. Finally, it can extend the stochastic sampling curriculum learning approaches to improve further by taking the bene\ufb01ts of both methods.",
+    "token_count": 61,
+    "type": "text",
+    "section": "2 Related Work"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_7",
+    "paper_id": "1801.00904v4",
+    "page": 2,
+    "text": "[3 Approach] We formulate the problem of building a curriculum by learning the importance of each sample for training the main network by a scalar weight in a joint learning framework. Speci\ufb01cally, we de\ufb01ne the importance of a training sample x at each iteration of training as a random variable wx. Since we want to train the main network better in speed and accuracy, the objective of the curriculum learner maximizes the likelihood by sample weight wx given the error E between the prediction of the main network for x and its target. The maximum likelihood estimator of wx ( c wx) can be written as follows: c wx = arg max wx P(E|wx, Wc) = arg max wx P(wx|E, Wc)P(E|Wc) P(wx|Wc) , (1) where Wc is a parameter of the main network. Since E is a function of Wc, Eq. 1 can be reduced to c wx = arg max wx P(wx|E)P(E|Wc) P(wx|Wc) . (2) The ScreenerNet is a neural network to optimize the objective.",
+    "token_count": 230,
+    "type": "text",
+    "section": "3 Approach"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_8",
+    "paper_id": "1801.00904v4",
+    "page": 2,
+    "text": "[3.1 ScreenerNet] 0 ex 0 0.5 0.2 1 0.4 wx 0.6 0.5 0.8 1 1 0 Figure 2: Loss function LS(ex, wx) with M = 1 without the L1 regularizer. We bound wx to be in (0, 1) for our experiments. Valuating the exact signi\ufb01cance of each training sample to maximize the \ufb01nal accuracy of the main network is computationally intractable [8]. The in\ufb02uence functions in [14] could be a poten- tial solution to estimate the \ufb01nal accuracy with less computational burden but still requires sig- ni\ufb01cant computational cost at the initialization of every iteration of training the main network. Instead of estimating the \ufb01nal accuracy, we pro- pose to simplify the problem of sample-wise signi\ufb01cance valuation to a local optimal policy that predicts the weights of training samples at the current iteration of the training. Let wx be a weight of training sample, x, pre- dicted by ScreenerNet, S. Let LF(F(x), tx) be an objective function for the main network F(\u00b7) to compute an error between F(x) and its target label tx. We de\ufb01ne an objective function that ScreenerNet minimizes, LS(\u00b7), as follows: X x\u2208X \u0000 (1 \u2212wx)2ex + w2 x max(M \u2212ex, 0) \u0001 + \u03b1 X p\u2208WS \u2225p\u22251, (3) where wx = S(x), ex = LF(F(x), tx), WS is parameters of the ScreenerNet S, and \u03b1 is a balancing hyper-parameter for the regularizer of the ScreenerNet. X is a set of training images and M is a margin hyper-parameter. We plot LS with M = 1 except the L1 regularizer in Figure 2. 3 As shown in the Figure 2, the objective function is a non-negative saddle like function with minima at (wx, ex) = (0, 0) or (1, 1) and with maxima at (wx, ex) = (0, 1) or (1, 0). Thus, the LS promotes the sample weight to be high when the error (loss) of the sample by the main network is high and vice versa.",
+    "token_count": 495,
+    "type": "text",
+    "section": "3.1 ScreenerNet"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_9",
+    "paper_id": "1801.00904v4",
+    "page": 3,
+    "text": "[3.1 ScreenerNet] Thus, the LS promotes the sample weight to be high when the error (loss) of the sample by the main network is high and vice versa. Therefore, the ScreenerNet encourages to increase weight wx when error of the main network ex is high and promotes to decrease weight when the error is low. Note that we bound the weight value by the ScreenerNet to be in (0, 1) by a Sigmoid layer at the end of the ScreenerNet, since its multiplication to the gradient without the bound may cause overshooting or undershooting of the main network [9]. S ScreenerNet Main Network F LS wx x Input Image \u02c6y LF(\u02c6y, wx) LF(\u02c6y, 1) ewx eweighted x ex Back-propagation Back-propagation 1 2 3 4 5 6 7 Figure 3: Optimization path of a ScreenerNet attached net- work. The numbers in blue boxes show the order of gradient update. Optimization. Optimizing the loss of the ScreenerNet augmented network is not trivial as the loss is non convex. Thus, we employ the block-coordinate descent to optimize the network and depict the gradient path of the subset of variables in Figure 3. The numbers in the blue boxes in the \ufb01gure denotes the order of updating the gradient. By the block coordinate descent, at each iteration of the epochs in the training phase, we predict the weight, wx of the training sample x to update the main network F using the error, ex from x and the weight wx. Then, we update ScreenerNet using the error, ex. The training procedure of ScreenerNet augmented deep network is summarized as Algorithm 1. Algorithm 1: Training a network with ScreenerNet Given: training samples (X, tX), main network F, ScreenerNet S Initialize F, S for each iteration of the training do x \u2190Sample(X). /* sample a mini-batch from X */ wx \u2190S(x). /* predict an weight of a sample */ \u02c6y \u2190F(x). /* prediction from the main network */ eweighted x \u2190LF(\u02c6y, wx). /* compute a weighted error */ ex \u2190LF(\u02c6y, 1). /* compute an error of the sample */ UpdateNetwork(F, ew x ). /* train main network */ UpdateNetwork(S, ex). /* train ScreenerNet */ end Architecture of ScreenerNet.",
+    "token_count": 499,
+    "type": "text",
+    "section": "3.1 ScreenerNet"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_10",
+    "paper_id": "1801.00904v4",
+    "page": 3,
+    "text": "[3.1 ScreenerNet] Architecture of ScreenerNet. A larger ScreenerNet than the main network would have larger capacity than the main network, then it may require more sample to reliably predict the signi\ufb01cance of the samples. A simple ScreenerNet would not predict the signi\ufb01cance well and likely predicts it like a uniform distribution. We empirically found that ScreenerNet whose architecture is similar to that of the main network or slightly simpler performs the best. Further, we also try weight sharing with the main network (refer to the parameter sharing argument in Section 4.6).",
+    "token_count": 119,
+    "type": "text",
+    "section": "3.1 ScreenerNet"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_11",
+    "paper_id": "1801.00904v4",
+    "page": 3,
+    "text": "[3.2 Extending Stochastic Sampling Based Approaches] Since the ScreenerNet is a weight regression network, it can extend the stochastic sampling approaches such as Prioritized Expereience Replay (PER) [23]. The extension has two bene\ufb01ts; \ufb01rst, it may further improve the convergence speed and the \ufb01nal accuracy than the single deployment of either method. Second, it reduces the computation for the ScreenerNet. For instance, if we combine the ScreenerNet with the PER. The PER determines the probability of a training sample to be selected by P(x) = p\u03b1 x P \u02dcx\u2208X p\u03b1 \u02dcx , where px > 0 is the priority of each sample x, and \u03b1 controls how much prioritization is used. When \u03b1 = 0, it is equivalent to the uniform sampling. The priority is de\ufb01ned as: px = |ex| + \u03f5, where \u03f5 is a very small constant to prevent from assigning zero priority to x. To 4 extend the PER or any other sampling based methods by the ScreenerNet, we predict weights of x that the PER or other sampling based methods select (refer to the Sec. 4.4).",
+    "token_count": 241,
+    "type": "text",
+    "section": "3.2 Extending Stochastic Sampling Based Approaches"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_12",
+    "paper_id": "1801.00904v4",
+    "page": 4,
+    "text": "[4.1 Datasets] We have evaluated our algorithm on two tasks: a Cart-pole task using the deep Q-learning [26, 22], which is one of the most popular tasks in deep reinforcement learning and a supervised visual recognition using three popular vision datasets; Pascal VOC 2012 [6], CIFAR10 [15] and MNIST [17]. For the Cart-pole experiment, we use Cart-pole-v0 in OpenAI Gym [5], which gets 4-dimensional input of the state of the cart and pole, and outputs 2 discrete actions to move left or right. Pascal VOC 2012 has 5, 717 images in training and 5, 823 images in validation set. It is one of the most popular benchmark datasets along with the ImageNet. CIFAR10 has 50, 000 images with size of 32\u00d732 in training and 10, 000 images in testing set. MNIST dataset has 60, 000 images with size of 28\u00d728 in training and 10, 000 images in testing set. Both MNIST and CIFAR10 are widely used for neural network training analyses.",
+    "token_count": 234,
+    "type": "text",
+    "section": "4.1 Datasets"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_13",
+    "paper_id": "1801.00904v4",
+    "page": 4,
+    "text": "[4.2 Experimental Set-up] We describe the details of the neural network architecture of the main network and the ScreenerNet used in our experiments on each dataset and their important hyper-parameters in the supplementary material. We compare the ScreenerNet augmented network with baselines; the main network only and the state-of-the-art stochastic sampling based curriculum learning method, Prioritized Experience Replay (PER) [23], which is the only comparable to ours. For the PER, we used importance-sampling weights wi = \u0010 1 N \u00b7 1 P (i) \u0011\u03b2 , where \u03b2 is linearly annealed from 0.4 to 1.0 until 40, 000 steps then is \ufb01xed to 1.0. We set the discount parameter \u03b3 to be 0.99 and the replay memory to be a sliding window memory of size 50, 000. The PER processes mini-batches of 32 samples (visual recognition task) or 32 transitions (deep Q-learning) sampled from the memory. We compare the speed of convergence in training and the average reward per episode for the Cart-pole task or the \ufb01nal classi\ufb01cation accuracy for the supervised visual recognition tasks (Pascal VOC 2012, CIFAR10 and MNIST).",
+    "token_count": 257,
+    "type": "text",
+    "section": "4.2 Experimental Set-up"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_14",
+    "paper_id": "1801.00904v4",
+    "page": 4,
+    "text": "[4.3 Faster and Better Convergence by ScreenerNet] We compare the test accuracy curves of the baseline network (main network only) and the ScreenerNet augmented network (detnoted as \u2018ScreenerNet\u2019) in Figure 4 for all four experiments. 10000 20000 30000 40000 50000 Steps 160 165 170 175 180 185 190 Average Reward Cartpole Baseline (Double DQN) DDQN + ScreenerNet (a) Cart-pole 10 20 30 40 50 60 Epoch 50.0% 60.0% 70.0% 80.0% 90.0% Accuracy VOC2012 classi\ufb01cation Baseline (train) Baseline (test) ScreenerNet (train) ScreenerNet (test) (b) Pascal VOC 2012 10 20 30 40 50 Epoch 40.0% 50.0% 60.0% 70.0% 80.0% Accuracy CIFAR10 classi\ufb01cation Baseline (train) Baseline (test) ScreenerNet (train) ScreenerNet (test) (c) CIFAR10 20 40 60 80 100 Epoch 97.5% 98.0% 98.5% 99.0% 99.5% Accuracy MNIST classi\ufb01cation Baseline ScreenerNet (d) MNIST Figure 4: Comparison of the test accuracy of main network (Blue) and ScreenerNet augmented network (Red) In the Cart-pole task, the average reward obtained at every 5, 000 training step is shown in Figure 4-(a). The ScreenerNet begins with higher average reward than the baseline Double DQN (DDQN) and clearly shows the higher overall gain comparing to the baseline during all epochs. For the supervised visual recognition tasks on three vision datasets, ScreenerNet also improves the convergence speed and the overall accuracy. In the experiments with Pascal VOC 2012 dataset (Figure 4-(b)), ScreenerNet helps the main network to improve the learning speed at early epochs even though VGG-19 is pre-trained with a much larger dataset (ImageNet). ScreenerNet also improves the accuracy when the networks are close to convergence though the gain diminishes. We believe that the ScreenerNet helps better training rather than over\ufb01tting as the the sample signi\ufb01cance that the 5",
+    "token_count": 481,
+    "type": "text",
+    "section": "4.3 Faster and Better Convergence by ScreenerNet"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_15",
+    "paper_id": "1801.00904v4",
+    "page": 5,
+    "text": "[4.3 Faster and Better Convergence by ScreenerNet] ScreenerNet also improves the accuracy when the networks are close to convergence though the gain diminishes. We believe that the ScreenerNet helps better training rather than over\ufb01tting as the the sample signi\ufb01cance that the 5 ScreenerNet learns is quite different from the classi\ufb01cation objective that the main network learns (refer to an empirical evidence for this argument in the discussion in Sec. 4.6). With CIFAR10 dataset shown in Figure 4-(c), with the simple main network architecture, we observe that ScreenerNet yields improvements in the learning speed and \ufb01nal accuracy. With MINST dataset shown in Figure 4-(d), ScreenerNet augmented networks converge slightly faster than the baseline and marginally improve the accuracy. It is because there is not much room to improve as the baseline already performs nearly perfect. MNIST and CIFAR10 experiments are mainly for the analysis purposes (Sec. 4.5 and 4.6). In addition, it is of interest that when the network capacity varies, how much the ScreenerNet helps. We show effect of variously large ScreenerNet networks for the accuracy and the convergence speed in Section 2 in the supplementary material. Compare with Prioritized Experience Replay (PER). While the PER selects samples by a hard decision, ScreenerNet selects samples by a soft decision in a form of weight. They could be both comparable and able to be combined together, which we will discuss further in Sec. 4.4. To see the bene\ufb01t of ScreenerNet over the PER [23], we compare ScreenerNet with PER for all four datasets in Figure 5. We observe that ScreenerNet exhibits better learning curves of the main network than the PER in all four evaluations. 10000 20000 30000 40000 50000 Cartpole 160 165 170 175 180 185 190 Average Reward Cartpole Baseline (Double DQN) DDQN + PER DDQN + ScreenerNet (a) Cart-pole 10 20 30 40 50 Epoch 70.5% 72.5% 74.5% 76.5% 78.5% 80.5% 82.5% 84.5% mAP Pascal VOC 2012 classi\ufb01cation Baseline ScreenerNet PER (b) Pascal VOC 2012 10 20 30 40 50 Epoch 40.5% 50.5% 60.5% 70.5% Accuracy",
+    "token_count": 509,
+    "type": "text",
+    "section": "4.3 Faster and Better Convergence by ScreenerNet"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_16",
+    "paper_id": "1801.00904v4",
+    "page": 5,
+    "text": "[4.3 Faster and Better Convergence by ScreenerNet] 80.5% 82.5% 84.5% mAP Pascal VOC 2012 classi\ufb01cation Baseline ScreenerNet PER (b) Pascal VOC 2012 10 20 30 40 50 Epoch 40.5% 50.5% 60.5% 70.5% Accuracy CIFAR10 classi\ufb01cation Baseline ScreenerNet PER (c) CIFAR10 20 40 60 80 100 Epoch 98.0% 98.5% 99.0% 99.5% 100.0% Accuracy MNIST classi\ufb01cation Baseline ScreenerNet PER (d) MNIST Figure 5: Comparison with PER (Green), Baseline (the main network only, Blue) and ScreenerNet augmented Network (Red)",
+    "token_count": 159,
+    "type": "text",
+    "section": "4.3 Faster and Better Convergence by ScreenerNet"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_17",
+    "paper_id": "1801.00904v4",
+    "page": 5,
+    "text": "[4.4 Combined with Stochastic Sampling Methods for Deep Q-Learning] Since the stochastic sampling methods determine whether the samples to be included in the training or not by a de\ufb01ned probability, we can extend them by the ScreenerNet to investigate the synergistic effect of both methods. Particularly, we can extend the ScreenerNet in two ways; \ufb01rst, ScreenerNet provides weights on the selected samples by the stochastic sampling methods. Second, the sampling selects the sample by the ScreenerNet\u2019s weight. We evaluate both scenarios with the Prioritized Experience Replay (PER) as a choice of stochastic sampling methods for the deep Q-learning task using the cart-pole task as shown in Figure 6. 4.4.1 ScreenerNet Weighs Samples Selected by the Prioritized Experience Replay (PER) 10000 20000 30000 40000 50000 Steps 160 165 170 175 180 185 190 Average Reward Baseline (Double DQN) DDQN + PER DDQN + ScreenerNet DDQN + PER + ScreenerNet DDQN + ScreenerNet Sampling Figure 6: Learning curves for the cart-pole prob- lem by average reward. Extension of combination of ScreenerNet and PER (Orange) and stochastic sampling using ScreenerNet (Purple) As a \ufb01rst scenario, we weigh the samples by the ScreenerNet on the samples selected by the PER (denoted as DDQN + PER + ScreenerNet (orange solid line in Figure 6). This extension outperforms the DDQN + PER (green dotted line) but performs worse than the DDQN + ScreenerNet (red dotted); since ScreenerNet weighs already selected sam- ples, DDQN+PER+ScreenerNet performance could be bounded by the performance of the DDQN+ScreenerNet. Interestingly, the ScreenerNet the PER and PER+ScreenerNet show similar learning progress; it begins with high accuracy but falls then gradually increases. Since they all have a sample weighting scheme, we believe that the methods with weighting schemes quickly learn the easy solutions in the beginning of learning (e.g., 6 move the pole slightly from the initial position) then learn more dif\ufb01cult solutions thus the rewards drop in the early stage of learning then increase.",
+    "token_count": 450,
+    "type": "text",
+    "section": "4.4 Combined with Stochastic Sampling Methods for Deep Q-Learning"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_18",
+    "paper_id": "1801.00904v4",
+    "page": 6,
+    "text": "[4.4.2 PER with Probability by ScreenerNet] In the PER, the probability that determines the priority of samples to be selected is de\ufb01ned by the error of the main network. For the second scenario of the ScreenerNet extension, we replace the probablity px in Eq. 3.2 with the output of ScreenerNet (px = S(x) + \u03f5) and setting \u03b1 = 1 in Eq. 3.2. The result is shown in purple solid line (DDQN+ScreenerNet Sampling in Figure 6). Comparing it to the DDQN + PER (green dotted line), the DDQN + PER outperforms the ScreenerNet Sampling in the beginning of training where ScreenerNet is not trained enough but eventually the ScreenerNet probability outperforms the direct error value.",
+    "token_count": 160,
+    "type": "text",
+    "section": "4.4.2 PER with Probability by ScreenerNet"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_19",
+    "paper_id": "1801.00904v4",
+    "page": 6,
+    "text": "[4.5 Qualitative Analysis] Error Analysis with MNIST. To better understand the effect of the ScreenerNet, we investigate failure cases of ScreenerNet augmented network (ScreenerNet) and the main network alone (baseline). We use MNIST dataset for the qualitative analses as it is better explanable than other image data or the Cart-pole task (Figure 7 and 8). 0 1 2 3 4 5 6 7 8 9 Predicted label 0 1 2 3 4 5 6 7 8 9 True label 0 0 2 0 0 0 3 1 0 0 0 0 1 0 1 0 0 2 0 0 0 1 0 0 0 0 0 2 0 0 0 0 1 0 0 4 0 1 2 0 0 0 0 0 0 0 1 0 1 4 1 0 0 5 0 0 2 1 0 0 4 2 0 0 1 4 0 0 0 0 0 3 9 0 1 0 0 0 0 3 3 0 2 1 1 2 0 2 0 2 2 2 0 4 6 2 0 5 2 0 Confusion matrix of Baseline 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 Predicted label 0 1 2 3 4 5 6 7 8 9 True label 0 1 1 0 0 0 0 1 0 0 0 0 0 1 0 0 0 4 0 0 0 0 0 0 0 0 1 3 0 0 0 0 0 0 0 2 0 3 2 0 0 0 1 0 0 0 2 0 1 8 1 0 0 6 0 0 2 1 0 0 2 2 0 0 1 1 0 0 5 0 0 2 6 0 0 0 0 0 0 3 2 0 2 1 0 0 0 1 0 2",
+    "token_count": 503,
+    "type": "text",
+    "section": "4.5 Qualitative Analysis"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_20",
+    "paper_id": "1801.00904v4",
+    "page": 6,
+    "text": "[4.5 Qualitative Analysis] 2 2 0 0 1 1 0 0 5 0 0 2 6 0 0 0 0 0 0 3 2 0 2 1 0 0 0 1 0 2 1 1 0 0 2 4 0 4 2 0 Confusion matrix of ScreenerNet 0 1 2 3 4 5 6 7 8 Figure 7: Confusion matrix only with the failed examples for visual clarity. Each number in the cell shows the number of mis-classi\ufb01cation. Note that the diagonal of the matrix is zero be- cause successes are excluded for the visualiza- tion. (Left) by the network without ScreenerNet (Right) by ScreenerNet augmented network. 995 779 887 660 771 993 006 880 553 998 994 995 335 991 665 993 550 774 993 997 221 665 335 994 994 990 884 006 772 449 993 997 006 002 772 885 772 114 885 556 (a) Baseline only fails 622 866 944 599 355 311 599 711 655 944 866 899 866 944 733 055 944 644 355 244 944 977 599 599 100 722 (b) ScreenerNet only fails Figure 8: Comparison of exclusive failure ex- amples. (a) baseline only fails but ScreenerNet succeeds and (b) ScreenerNet only fails but base- line succeeds. The three numbers under each sample image denote classi\ufb01cation from Screen- erNet (in red), ground-truth (in green), and the baseline (in blue), respectively from left to right. 20 40 60 80 100 Epoch 0.0 0.2 0.4 0.6 0.8 1.0 wx Ground Truth 5 5 5 3 (a) Weight progress of MNIST 5 0.649 3 0.544 3 0.542 3 0.537 3 0.522 (b) Ends with highest weights 3 0.010 3 0.012 2 0.012 4 0.012 6 0.012 (c) Ends with lowest weights",
+    "token_count": 502,
+    "type": "text",
+    "section": "4.5 Qualitative Analysis"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_21",
+    "paper_id": "1801.00904v4",
+    "page": 6,
+    "text": "[4.5 Qualitative Analysis] 3 0.010 3 0.012 2 0.012 4 0.012 6 0.012 (c) Ends with lowest weights Figure 9: Weight progress curves and their corre- sponding training images in MNIST. In (b) and (c) Green number denotes the ground truth label and the number below denotes the \ufb01nal weight value. We present confusion matrices of the baseline and ScreenerNet in Figure 7 only with failed ex- amples for visual clarity. We also show qualtita- tive comparison that the failure cases that either only the ScreenerNet or the baseline classi\ufb01es incorrectly in Figure 8. It is observed that the widely spread confusions of the baseline are reduced overall by Screen- erNet in Figure 7. But it also has a few new failures like mis-classi\ufb01cation of 4 into 9. Note that the failure examples of 4 into 9 (Figure 8- (b)\u2019s 944 examples) are extremely challenging. Instead, ScreenerNet increases the precision of recognizing 4, being more strict with classify- ing 1, 7, 8, and 9 into 4. Similarly ScreenerNet increases recall for 8 at the expense of precision. Easy and Dif\ufb01cult Training Samples Se- lected by ScreenerNet. As the learning of ScreenerNet augmented neural network pro- ceeds, dif\ufb01cult samples should receive high at- tention in the training procedure by high weight, while easy samples should receive low attention by low weight. We plot the tracked weight of some easy and dif\ufb01cult samples as the learning proceeds 7 in Figure 9-(a) and also present the samples with highest and lowest weights at the end of the training in Figure 9-(b) and (c). The samples with high weights are visually dif\ufb01cult to distinguish, while the ones with low weights are visually distinctive to the other class thus training with these in the later epoch would not add much value to improve the accuracy.",
+    "token_count": 433,
+    "type": "text",
+    "section": "4.5 Qualitative Analysis"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_22",
+    "paper_id": "1801.00904v4",
+    "page": 7,
+    "text": "[4.6 Parameter Sharing] 10 20 30 40 50 Epoch 40.0% 50.0% 60.0% 70.0% Accuracy CIFAR10 classi\ufb01cation for shared parameters Baseline (test) ScreenerNet (test) Parameter sharing 1 (train) Parameter sharing 1 (test) Parameter sharing 2 (train) Parameter sharing 2 (test) Figure 10: Accuracies of different ScreenerNet con- \ufb01gurations (amount of parameter shared) on CIFAR10 dataset with small architecture for the main network. We tried the network parameter sharing be- tween common layers of the main network and the ScreenerNet. If the parameter shar- ing improves the accuracy, it implies that ScreenerNet simply adds more capacity to the main network and helps over\ufb01t to the data. We conduct the experiments using CI- FAR10 dataset since it has a good balance between the complexity and size. There are two parameter sharing scenarios we ex- plored; \ufb01rst, ScreenerNet does not change the parameter of shared layers but \ufb01ne- tunes the last FC_1 layer (sharing 1). Sec- ond, ScreenerNet also updates the param- eter of the shared layers (sharing 2). As illustrated in Figure 10, both parameter sharing scenarios decrease the accuracy. It implies that as the ScreenerNet does not learn the same objective that the main network learns, rather it learns the behavior of the main network; even the low level signal to the ScreenerNet is different from that of the main network. We argue that the ScreenerNet helps the main network to learn faster and better not helps it over\ufb01t.",
+    "token_count": 349,
+    "type": "text",
+    "section": "4.6 Parameter Sharing"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_23",
+    "paper_id": "1801.00904v4",
+    "page": 7,
+    "text": "[5 Conclusion] We propose to estimate the signi\ufb01cance of the training samples for effective curriculum learning by augmenting a deep neural network, called ScreenerNet, to the main network and jointly train them. We demonstrated that the ScreenerNet helps training deep neural networks both by fast and better convergence in various tasks including visual classi\ufb01cation and deep reinforcement learning such as deep Q-learning. Moreover, the ScreenerNet not only outperforms the state-of-the-art sampling based curriculum learning method such as the Prioritized Experience Replay (PER) (Figure 5) but also can extend it for further improvement (Figure 6). Note that the learning objective of ScreenerNet is not the same as that of the main network. Instead, the ScreenerNet estimates the probability that the main network will correctly classify the given sample or not. The architecture of the ScreenerNet is simpler than the target network and thus can be trained ahead of it in terms of training maturity, which we empirically found to perform the best. Since the ScreenerNet is not a memory-based model, it can also be considered as an error estimator of the current state of the main network. Thus, the ScreenerNet can estimate the sample con\ufb01dence at inference time, which is particularly useful for the real world reinforcement learning system, similarly to the adaptive classi\ufb01er proposed by [29]. In contract to [12], the ScreenerNet possibly boosts weight values of mislabeled training samples which may perturb a decision boundary of the main network, since its objective function views training samples with large errors as signi\ufb01cant ones to train the main network. Future work. We can extend the ScreenerNet to be progressively expanding its complexity from a simple network to a complex one by adding new layers as the training progresses, similarly to [27]. Since the newly added layers to the ScreenerNet might lead the learning to be unstable, we can use a momentum in updating the weight as wx = \u03bbSold(x) + (1 \u2212\u03bb)Snew(x), where Sold and Snew are respectively previous and current networks, and \u03bb is a hyper-parameter in [0, 1]. 8",
+    "token_count": 445,
+    "type": "text",
+    "section": "5 Conclusion"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_24",
+    "paper_id": "1801.00904v4",
+    "page": 8,
+    "text": "[References] [1] Marcin Andrychowicz, Filip Wolski, Alex Ray, Jonas Schneider, Rachel Fong, Peter Welinder, Bob McGrew, Josh Tobin, Pieter Abbeel, and Wojciech Zaremba. Hindsight Experience Replay . CoRR, abs/1707.01495, 2017. [2] S. Bengio, O. Vinyals, N. Jaitly, and N. Shazeer. Scheduled sampling for sequence prediction with recurrent neural networks. In NIPS, 2015. [3] S. Bengio, J. Weston, and D. Grangier. Label Embedding Trees for Large Multi-Class Tasks. In NIPS, 2010. [4] Y. Bengio, J\u00e9r\u00f4me Louradour, R. Collobert, and J. Weston. Curriculum Learning. In ICML, 2009. [5] Greg Brockman, Vicki Cheung, Ludwig Pettersson, Jonas Schneider, John Schulman, Jie Tang, and Wojciech Zaremba. OpenAI Gym, 2016. [6] M. Everingham, L. Van Gool, C. K. I. Williams, J. Winn, and A. Zisserman. The PASCAL Visual Object Classes Challenge 2012 (VOC2012) Results. http://www.pascal- network.org/challenges/VOC/voc2012/workshop/index.html, 2012. [7] Y. Fan, F. Tian, T. Qin, J. Bian, and Tie-Yan Liu. Learning What Data to Learn. arXiv preprint:1702.08635, 2017. [8] Alex Graves, Marc G. Bellemare, Jacob Menick, R\u00e9mi Munos, and Koray Kavukcuoglu. Automated Curriculum Learning for Neural Networks. In Proceedings of ICML, 2017. [9] G. E. Hinton. To Recognize Shapes, First Learn to Generate Images. Progress in brain research, 165:535\u2013547, 2007. [10] L. Jiang, D. Meng, Shoou-I Yu, Z. Lan, S. Shan, and A. G. Hauptmann. Self-Paced Learning with Diversity. In NIPS, 2014.",
+    "token_count": 511,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_25",
+    "paper_id": "1801.00904v4",
+    "page": 8,
+    "text": "[References] [10] L. Jiang, D. Meng, Shoou-I Yu, Z. Lan, S. Shan, and A. G. Hauptmann. Self-Paced Learning with Diversity. In NIPS, 2014. [11] L. Jiang, D. Meng, Q. Zhao, S. Shan, and A. G. Hauptmann. Self-Paced Curriculum Learning. In AAAI, 2015. [12] L. Jiang, Z. Zhou, T. Leung, Li-Jia Li, and L. Fei-Fei. MentorNet: Regularizing Very Deep Neural Networks on Corrupted Labels. arXiv preprint:1712.05055, 2017. [13] D. P. Kingma and J. Ba. Adam: A Method for Stochastic Optimization. CoRR, abs/1412.6980, 2014. [14] P. W. Koh and P. Liang. Understanding Black-box Predictions via In\ufb02uence Functions. arXiv preprint:1703.04730, 2017. [15] Alex Krizhevsky. Learning multiple layers of features from tiny images. University of Toronto, 2012. [16] M. Pawan Kumar, B. Packer, and D. Koller. Self-Paced Learning for Latent Variable Models. In NIPS, 2010. [17] Y. Lecun and C. Cortes. The MNIST Database of Handwritten Digits. NYU, 1992. [18] Y. J. Lee and K. Grauman. Learning the Easy Things First: Self-Paced Visual Category Discovery. In CVPR, 2011. [19] Tsung-Yi Lin, P. Goyal, R. Girshick, K. He, and P. Dollar. Focal Loss for Dense Object Detection. In CVPR, 2017. [20] I. Loshchilov and F. Hutter. Online Batch Selection for Faster Training of Neural Networks. In Proceedings of ICLR Workshop, 2016. [21] F. Ma, D. Meng, Q. Xie, Z. Li, and X. Dong. Self-Paced Co-training. In ICML, 2017. [22] V. Mnih, K.",
+    "token_count": 512,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1801.00904v4_chunk_26",
+    "paper_id": "1801.00904v4",
+    "page": 8,
+    "text": "[References] In Proceedings of ICLR Workshop, 2016. [21] F. Ma, D. Meng, Q. Xie, Z. Li, and X. Dong. Self-Paced Co-training. In ICML, 2017. [22] V. Mnih, K. Kavukcuoglu, D. Silver, A. Graves, I. Antonoglou, D. Wierstra, and M. Riedmiller. Playing Atari with Deep Reinforcement Learning. In NIPS Deep Learning Workshop, 2013. [23] Tom Schaul, John Quan, Ioannis Antonoglou, and David Silver. Prioritized experience replay. In Proceedings of ICLR, 2016. [24] Sainbayar Sukhbaatar, Ilya Kostrikov, Arthur Szlam, and Rob Fergus. Intrinsic Motivation and Automatic Curricula via Asymmetric Self-Play. CoRR, abs/1703.05407, 2017. [25] J. S. Supancic and D. Ramanan. Self-paced learning for long-term tracking. In CVPR, 2013. 9 [26] Hado van Hasselt, Arthur Guez, and David Silver. Deep Reinforcement Learning with Double Qlearning. In AAAI, 2016. [27] Yu-Xiong Wang, D. Ramanan, and M. Hebert. Growing a Brain: Fine-Tuning by Increasing Model Capacity. In CVPR, 2017. [28] Matthew D Zeiler. Adadelta: An adaptive learning rate method. arXiv preprint:1212.5701, 2012. [29] Hong-Yu Zhou, Bin-Bin Gao, and Jianxin Wu. Adaptive feeding: Achieving fast and accurate detections by adaptively combining object detectors. In Proceedings of ICCV, 2017. 10",
+    "token_count": 402,
+    "type": "text",
+    "section": "References"
+  }
+]

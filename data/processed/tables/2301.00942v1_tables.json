@@ -1,0 +1,42 @@
+[
+  {
+    "chunk_id": "2301.00942v1_table_p9_t0",
+    "paper_id": "2301.00942v1",
+    "page": 9,
+    "text": "[TABLE from page 10]\n|  |  |\n| --- | --- |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |\n|  |  |",
+    "token_count": 45,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2301.00942v1_table_p9_t1",
+    "paper_id": "2301.00942v1",
+    "page": 9,
+    "text": "[TABLE from page 10]\n|  |\n| --- |\n|  |\n|  |\n|  |\n|  |\n|  |\n|  |\n|  |",
+    "token_count": 24,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2301.00942v1_table_p9_t2",
+    "paper_id": "2301.00942v1",
+    "page": 9,
+    "text": "[TABLE from page 10]\n|  |\n| --- |\n|  |\n|  |\n|  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2301.00942v1_table_p9_t3",
+    "paper_id": "2301.00942v1",
+    "page": 9,
+    "text": "[TABLE from page 10]\n|  |\n| --- |\n|  |\n|  |\n|  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2301.00942v1_table_p31_t0",
+    "paper_id": "2301.00942v1",
+    "page": 31,
+    "text": "[TABLE from page 32]\n| \u2212 |\n| --- |\n| Figure 3.5: Analogy between regression problems and Neural ODEs. |",
+    "token_count": 22,
+    "type": "table"
+  }
+]

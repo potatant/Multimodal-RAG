@@ -1,0 +1,32 @@
+[
+  {
+    "chunk_id": "2103.00113v2_figcap_p1_1",
+    "paper_id": "2103.00113v2",
+    "page": 1,
+    "text": "Fig. 1. Toy examples to illustrate different types of anomalies in attributed\nnetworks. A structural anomaly often has wrong links with other nodes but has\nnormal attributes. For example, in Sub\ufb01gure (a), an American engineer has a\nvery low probability of being associated with a German designer as well as\na British manager, so the links between them are abnormal. A contextual\nanomaly usually has a natural neighboring structure but its attributes are\ncorrupted. For instance, in Sub\ufb01gure (b), the attribute vector of the anomaly\nnode is disturbed by noisy information, e.g., mismatched location, employer\nand occupation.",
+    "token_count": 126,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2103.00113v2_page1_img3.png",
+    "linked_image_chunk_id": "2103.00113v2_img_p1_3"
+  },
+  {
+    "chunk_id": "2103.00113v2_figcap_p5_2",
+    "paper_id": "2103.00113v2",
+    "page": 5,
+    "text": "Fig. 2. The overall framework of CoLA. The framework is composed of three components: instance pair sampling, GNN-based contrastive learning model,\nand anomaly score computation. Here we assume node \ud835\udc633 is an anomaly since it has corrupted attributes, and the rest nodes are normal nodes. We take the\nabnormality estimation for node \ud835\udc636 as an example. First of all, multiple positive and negative instance pairs are sampled, where \ud835\udc636 is the target node. After\nthat, the GNN-based contrastive learning model evaluates the predicted score for each instance pair. Finally, the anomaly score of \ud835\udc636 is estimated by the\nstatistical estimation of predicted scores of positive/negative pairs.",
+    "token_count": 137,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2103.00113v2_figcap_p5_3",
+    "paper_id": "2103.00113v2",
+    "page": 5,
+    "text": "Fig. 3.\nThe sampling process of contrastive instance pairs. Here we select\nnode \ud835\udc636 as the example of target node. The initial nodes for subgraph sampling\nare marked in green. The blue-white stripe means the embedding of the\ncorresponding node is masked with zero vector.",
+    "token_count": 58,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

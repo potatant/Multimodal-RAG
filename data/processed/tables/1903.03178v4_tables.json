@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "1903.03178v4_table_p3_t0",
+    "paper_id": "1903.03178v4",
+    "page": 3,
+    "text": "[TABLE from page 4]\n| Compound1 | Compound2 | LineNotations(withexplanation) |\n| --- | --- | --- |\n| Ethanol | DimethylEther | \u2022 SMILES:CCOandCOC\n\u2022 InChI:InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3andInChI=1S/C2H6O/c1-3-2/h1-\n2H3\n\u2022 \u201cC2H6O\u201dmeansthatthefirstandsecondatoms(1and2)areCatomsandthe\nthird(3)isanOatom.Theconnectivityis1-2-3forethanoland1-3-2fordimethyl\nether.Forethanolatom3has1Hatom,atom2has2Hatoms,andatom1has\n3Hatoms.Fordimethyletheratom1-2have3Hatoms,whileatom3hasnone. |\n| Ethylamine | Ethylammonium | \u2022 SMILES:CCNandCC[NH3+]\n\u2022 InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3 and InChI=1S/C2H7N/c1-2-3/h2-\n3H2,1H3/p+1\n\u2022 For the InChI notation, the protonation (h2-3H2,1H3) is identical in both cases\nancorrespondstoethylamine.Forethylammonium\u201dp+1\u201dindicatesthatanextra\nprotonisadded. |\n| Benzene | Toluene | \u2022 SMILES:c1ccccc1andCc1ccccc1\n\u2022 InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6HandInChI=1S/C7H8/c1-7-5-3-2-4-6-7/h2-\n6H,1H3\n\u2022 For the SMILES notation, in the case of benzene atom 1 is connected to both\natom 2 and atom 6, i.e. a ring is formed. \u201d1\u201d is a label and does not refer\nto atom number 1 (see toluene). A lower case \u201dc\u201d is used to indicate aromatic\ncarbons,meaningtheyshouldbesinglyprotonated.Fortoluene,themethylgroup\nis bonded to atom number 2, which is also bonded to atom number 7. For the\nInChInotation,inthecaseofbenzenearomaticityisinferredfromthefactthat\nall6carbonhas1Hatom(h1-6H).Fortoluene,themethylgroupisbondedto\natomnumber7,whichisalsobondedtoatomnumber6. |",
+    "token_count": 179,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03178v4_table_p5_t0",
+    "paper_id": "1903.03178v4",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| Source Learning System Target Learning System\nSMILES InChI SMILES InChI\nC1C=c2c3c([nH]c4ccc5=C[SiH InChI=1S/C24H18N2Si2/c1-3-15-16(4- Cc1ccc(-c2c3ccsc3c(- InChI=1S/C36H24N2O2S6/c1-17-7-9-22(43-17)27-\n1)22-21-18-12-27-11-13(18)6-7-19(21)26- c3ccc(C)s3)c3cc(- 19-13-15-42-33(19)28(23-10-8-18(2)44-23)20-16-\n2]C=c5c34)c3ncc(cc3c2=C1) 24(22)23-17(15)9-14(10-25-23)20-5-2-8- c4ccc(C5=C6C(=O)N(C)C(c7cccs7) 26(46-34(20)27)21-11-12-25(45-21)32-30-\nC1=CC=C[SiH2]1 28-20/h2-12,26H,1,27-28H2 =C6C(=O)N5C)s4)sc32)s1 29(35(39)38(32)4)31(37(3)36(30)40)24-6-5-14-41-\n24/h5-16H,1-4H3\nsreyal sreyal sreyal sreyal\n1-D CNN 1-D CNN 1-D CNN 1-D CNN\n2 2 2 2\nTransfer\nsreyal sreyal sreyal sreyal\nLearned\nLSTM LSTM LSTM LSTM Knowledge\n2 2 2 2\nMerge Layer Merge Layer\nFully Connected MLP Fully Connected MLP\nSource Dataset Target Dataset |  |\n| --- | --- |\n| SMILES InChI\nC1C=c2c3c([nH]c4ccc5=C[SiH InChI=1S/C24H18N2Si2/c1-3-15-16(4-\n1)22-21-18-12-27-11-13(18)6-7-19(21)26-\n2]C=c5c34)c3ncc(cc3c2=C1)\n24(22)23-17(15)9-14(10-25-23)20-5-2-8-\nC1=CC=C[SiH2]1 28-20/h2-12,26H,1,27-28H2\nsreyal sreyal\n1-D CNN 1-D CNN\n2 2\nsreyal sreyal\nLSTM LSTM\n2 2\nMerge Layer\nFully Connected MLP\nSource Dataset | SMILES InChI\nCc1ccc(-c2c3ccsc3c(- InChI=1S/C36H24N2O2S6/c1-17-7-9-22(43-17)27-\nc3ccc(C)s3)c3cc(- 19-13-15-42-33(19)28(23-10-8-18(2)44-23)20-16-\nc4ccc(C5=C6C(=O)N(C)C(c7cccs7) 26(46-34(20)27)21-11-12-25(45-21)32-30-\n=C6C(=O)N5C)s4)sc32)s1 29(35(39)38(32)4)31(37(3)36(30)40)24-6-5-14-41-\n24/h5-16H,1-4H3\nsreyal sreyal\n1-D CNN 1-D CNN\n2 2\nsreyal sreyal\nLSTM LSTM\n2 2\nMerge Layer\nFully Connected MLP\nTarget Dataset |",
+    "token_count": 187,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03178v4_table_p5_t1",
+    "paper_id": "1903.03178v4",
+    "page": 5,
+    "text": "[TABLE from page 6]\n|  |  |\n| --- | --- |\n|  |  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03178v4_table_p5_t2",
+    "paper_id": "1903.03178v4",
+    "page": 5,
+    "text": "[TABLE from page 6]\n|  |  |\n| --- | --- |\n|  |  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03178v4_table_p5_t3",
+    "paper_id": "1903.03178v4",
+    "page": 5,
+    "text": "[TABLE from page 6]\n|  |  |\n| --- | --- |\n|  |  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03178v4_table_p5_t4",
+    "paper_id": "1903.03178v4",
+    "page": 5,
+    "text": "[TABLE from page 6]\n|  |  |\n| --- | --- |\n|  |  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03178v4_table_p6_t0",
+    "paper_id": "1903.03178v4",
+    "page": 6,
+    "text": "[TABLE from page 7]\n|  |  |\n| --- | --- |\n|  |  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03178v4_table_p6_t1",
+    "paper_id": "1903.03178v4",
+    "page": 6,
+    "text": "[TABLE from page 7]\n|  |  |\n| --- | --- |\n|  |  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03178v4_table_p6_t2",
+    "paper_id": "1903.03178v4",
+    "page": 6,
+    "text": "[TABLE from page 7]\n|  |  |\n| --- | --- |\n|  |  |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03178v4_table_p6_t3",
+    "paper_id": "1903.03178v4",
+    "page": 6,
+    "text": "[TABLE from page 7]\n|  |  |\n| --- | --- |\n|  |  |",
+    "token_count": 14,
+    "type": "table"
+  }
+]

@@ -1,0 +1,192 @@
+[
+  {
+    "chunk_id": "1905.05918v1_tabcap_p3_1",
+    "paper_id": "1905.05918v1",
+    "page": 3,
+    "text": "Table 1: C-MAPSS dataset details.",
+    "token_count": 6,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p6_2",
+    "paper_id": "1905.05918v1",
+    "page": 6,
+    "text": "Table 2: Results for di\ufb00erent architectures for subset 1, 100 epochs.",
+    "token_count": 14,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p6_3",
+    "paper_id": "1905.05918v1",
+    "page": 6,
+    "text": "Table 3: Proposed neural network architecture \u03c6(.).",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_figcap_p7_1",
+    "paper_id": "1905.05918v1",
+    "page": 7,
+    "text": "Figure 1: Graphical depiction of the time window used in this framework.",
+    "token_count": 15,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.05918v1_page7_img0.png",
+    "linked_image_chunk_id": "1905.05918v1_img_p7_0"
+  },
+  {
+    "chunk_id": "1905.05918v1_figcap_p8_2",
+    "paper_id": "1905.05918v1",
+    "page": 8,
+    "text": "Figure 2: Window size and stride example.",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.05918v1_page8_img0.png",
+    "linked_image_chunk_id": "1905.05918v1_img_p8_0"
+  },
+  {
+    "chunk_id": "1905.05918v1_figcap_p9_3",
+    "paper_id": "1905.05918v1",
+    "page": 9,
+    "text": "Figure 3: Piece-wise linear degradation for RUL.",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.05918v1_page9_img0.png",
+    "linked_image_chunk_id": "1905.05918v1_img_p9_0"
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p10_4",
+    "paper_id": "1905.05918v1",
+    "page": 10,
+    "text": "Table 4: Allowed values for b per subset.",
+    "token_count": 10,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p11_5",
+    "paper_id": "1905.05918v1",
+    "page": 11,
+    "text": "Table 5: Exhaustive search results for subsets FD001 and F002.",
+    "token_count": 13,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p12_6",
+    "paper_id": "1905.05918v1",
+    "page": 12,
+    "text": "Table 6: Di\ufb00erential evolution hyper-parameters.",
+    "token_count": 6,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p12_7",
+    "paper_id": "1905.05918v1",
+    "page": 12,
+    "text": "Table 7: Data-related parameters for each subset obtained with di\ufb00erential evolution.",
+    "token_count": 14,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p13_8",
+    "paper_id": "1905.05918v1",
+    "page": 13,
+    "text": "Table 8: Data-related parameters for each subset as obtained by DE.",
+    "token_count": 14,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p14_9",
+    "paper_id": "1905.05918v1",
+    "page": 14,
+    "text": "Table 9: Scores for each dataset using the data-related parameters obtained by DE.",
+    "token_count": 16,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_figcap_p15_4",
+    "paper_id": "1905.05918v1",
+    "page": 15,
+    "text": "Figure 4: Comparison of predicted RUL values vs real RUL values for dataset FD001",
+    "token_count": 18,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.05918v1_page15_img0.png",
+    "linked_image_chunk_id": "1905.05918v1_img_p15_0"
+  },
+  {
+    "chunk_id": "1905.05918v1_figcap_p15_5",
+    "paper_id": "1905.05918v1",
+    "page": 15,
+    "text": "Figure 5: Comparison of predicted RUL values vs real RUL values for dataset FD002",
+    "token_count": 18,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.05918v1_page15_img1.png",
+    "linked_image_chunk_id": "1905.05918v1_img_p15_1"
+  },
+  {
+    "chunk_id": "1905.05918v1_figcap_p16_6",
+    "paper_id": "1905.05918v1",
+    "page": 16,
+    "text": "Figure 6: Comparison of predicted RUL values vs real RUL values for dataset FD003",
+    "token_count": 18,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.05918v1_page16_img0.png",
+    "linked_image_chunk_id": "1905.05918v1_img_p16_0"
+  },
+  {
+    "chunk_id": "1905.05918v1_figcap_p16_7",
+    "paper_id": "1905.05918v1",
+    "page": 16,
+    "text": "Figure 7: Comparison of predicted RUL values vs real RUL values for dataset FD004",
+    "token_count": 18,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.05918v1_page16_img1.png",
+    "linked_image_chunk_id": "1905.05918v1_img_p16_1"
+  },
+  {
+    "chunk_id": "1905.05918v1_figcap_p17_8",
+    "paper_id": "1905.05918v1",
+    "page": 17,
+    "text": "Figure 8: Prediction error of the MLP for each dataset.",
+    "token_count": 13,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1905.05918v1_page17_img0.png",
+    "linked_image_chunk_id": "1905.05918v1_img_p17_0"
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p18_10",
+    "paper_id": "1905.05918v1",
+    "page": 18,
+    "text": "Table 10. The Erms value of the proposed method in Table 10 is the mean value of\n10 independent runs. The values of other methods are identical to those reported in\ntheir respective original papers.",
+    "token_count": 45,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1905.05918v1_tabcap_p18_10_1",
+    "paper_id": "1905.05918v1",
+    "page": 18,
+    "text": "Table 10: Performance comparison of the proposed method and the latest related papers on the\nC-MAPSS dataset.",
+    "token_count": 22,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

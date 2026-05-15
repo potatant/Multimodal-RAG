@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "1903.03040v2_table_p9_t0",
+    "paper_id": "1903.03040v2",
+    "page": 9,
+    "text": "[TABLE from page 10]\n| Map | Error (Mean) in % | Error (Std.) in % |\n| --- | --- | --- |\n| (cid:205)6 sin(4\u03c0x )\ni=1 i | 133.95 | 417.83 |\n| (cid:205)6 sin(4\u03c0xi)\ni=1 i3 | 43.66 | 41.26 |",
+    "token_count": 53,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03040v2_table_p15_t0",
+    "paper_id": "1903.03040v2",
+    "page": 15,
+    "text": "[TABLE from page 16]\n| Layer | Width\n(Number of Neurons) | Number of parameters |\n| --- | --- | --- |\n| Hidden Layer 1 | 12 | 84 |\n| Hidden Layer 2 | 12 | 156 |\n| Hidden Layer 3 | 10 | 130 |\n| Hidden Layer 4 | 12 | 132 |\n| Hidden Layer 5 | 10 | 130 |\n| Hidden Layer 6 | 12 | 156 |\n| Hidden Layer 7 | 10 | 130 |\n| Hidden Layer 8 | 10 | 110 |\n| Hidden Layer 9 | 12 | 132 |\n| Output Layer | 1 | 13 |\n|  |  | 1149 |",
+    "token_count": 146,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03040v2_table_p16_t0",
+    "paper_id": "1903.03040v2",
+    "page": 16,
+    "text": "[TABLE from page 17]\n| Obs | Opt | Loss | L1-reg | L2-reg | Selection | BP. Err mean (std) |\n| --- | --- | --- | --- | --- | --- | --- |\n| Lift | ADAM | MSE | 0.0 | 7.8\u00d710\u22126 | wass-train | 0.786 (0.010) |\n| Drag | ADAM | MAE | 0.0 | 7.8\u00d710\u22126 | mean-train | 1.847 (0.022) |",
+    "token_count": 84,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03040v2_table_p18_t0",
+    "paper_id": "1903.03040v2",
+    "page": 18,
+    "text": "[TABLE from page 19]\n|  | Time (in secs) |\n| --- | --- |\n| Sample generation | 24000 |\n| Training (Lift) | 700 |\n| Evaluation (L )\n1 | 9\u00d710\u22126 |\n| Training (Drag) | 840 |\n| Evaluation (L )\n2 | 10\u22125 |",
+    "token_count": 58,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03040v2_table_p21_t0",
+    "paper_id": "1903.03040v2",
+    "page": 21,
+    "text": "[TABLE from page 22]\n| Obs | Err (min) | Err (max) | Err (mean) | Err (std) |\n| --- | --- | --- | --- | --- |\n| Lift | 0.786 | 1.336 | 1.004 | 0.187 |\n| Drag | 1.847 | 8.016 | 3.841 | 2.332 |",
+    "token_count": 62,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03040v2_table_p22_t0",
+    "paper_id": "1903.03040v2",
+    "page": 22,
+    "text": "[TABLE from page 23]\n| Width/Depth | 6 | 12 | 24 |\n| --- | --- | --- | --- |\n| 4 | [1.21,4.37] | [0.83,1.74] | [1.09,2.48] |\n| 8 | [0.84,3.66] | [0.86,2.02] | [0.81,1.69] |\n| 16 | [0.80,\u00ac] | [\u00ac,74.72] | [\u00ac,5.11] |",
+    "token_count": 58,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03040v2_table_p25_t0",
+    "paper_id": "1903.03040v2",
+    "page": 25,
+    "text": "[TABLE from page 26]\n| Observable | Speedup |\n| --- | --- |\n| Lift | 6.64 |\n| Drag | 8.56 |",
+    "token_count": 26,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03040v2_table_p25_t1",
+    "paper_id": "1903.03040v2",
+    "page": 25,
+    "text": "[TABLE from page 26]\n| Observable | Speedup over MC |\n| --- | --- |\n| Lift | 246.02 |\n| Drag | 179.54 |",
+    "token_count": 28,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03040v2_table_p25_t2",
+    "paper_id": "1903.03040v2",
+    "page": 25,
+    "text": "[TABLE from page 26]\n| Obs | Opt | Loss | L1-reg | L2-reg | Selection | BP. Err mean |\n| --- | --- | --- | --- | --- | --- | --- |\n| Lift | SGD | MAE | 0.0 | 7.8\u00d710\u22127 | mean-train | 8.487 |\n| Drag | ADAM | MAE | 7.8\u00d710\u22127 | 0.0 | train | 20.25 |",
+    "token_count": 80,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1903.03040v2_table_p27_t0",
+    "paper_id": "1903.03040v2",
+    "page": 27,
+    "text": "[TABLE from page 28]\n| Obs | Opt | Loss | L1-reg | L2-reg | Selection | BP. Err mean |\n| --- | --- | --- | --- | --- | --- | --- |\n| L\n1 | ADAM | MSE | 7.8\u00d710\u22126 | 0 | wass-train | 2.212 |\n| L\n2 | ADAM | MSE | 7.8\u00d710\u22126 | 0 | wass-train | 6.575 |\n| L\n3 | ADAM | MSE | 7.8\u00d710\u22125 | 0 | mean-train | 5.467 |",
+    "token_count": 104,
+    "type": "table"
+  }
+]

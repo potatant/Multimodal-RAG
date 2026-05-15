@@ -1,0 +1,292 @@
+[
+  {
+    "chunk_id": "2306.11113v2_figcap_p0_1",
+    "paper_id": "2306.11113v2",
+    "page": 0,
+    "text": "Figure 1. Cifar100 Result",
+    "token_count": 5,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page0_img0.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p0_0"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p1_2",
+    "paper_id": "2306.11113v2",
+    "page": 1,
+    "text": "Figure 2. Visualization of zero-evidence region for evidential mod-\nels with ReLU activation in a binary classification setting. Existing\nmodels fail to learn from samples that are mapped to such zero-\nevidence region (shared area at the bottom left quadrant).",
+    "token_count": 52,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page1_img0.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p1_0"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p2_3",
+    "paper_id": "2306.11113v2",
+    "page": 2,
+    "text": "Figure 3. Graphical model for Evidential Deep Learning",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page2_img0.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p2_0"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p4_4",
+    "paper_id": "2306.11113v2",
+    "page": 4,
+    "text": "Figure 4. Evidence space visualization to demonstrate the effec-\ntiveness of the proposed method.",
+    "token_count": 18,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page4_img0.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p4_0"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p5_5",
+    "paper_id": "2306.11113v2",
+    "page": 5,
+    "text": "Figure 5. Toy dataset with 4 data points.",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page5_img0.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p5_0"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p5_6",
+    "paper_id": "2306.11113v2",
+    "page": 5,
+    "text": "Figure 6. Training of standard and evidential models",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p5_7",
+    "paper_id": "2306.11113v2",
+    "page": 5,
+    "text": "Figure 7. Zero-evidence trend during model training",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p6_8",
+    "paper_id": "2306.11113v2",
+    "page": 6,
+    "text": "Figure 8. Impact of different incorrect evidence regularization\nstrengths to the test set accuracy on Cifar100 dataset",
+    "token_count": 22,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page6_img3.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p6_3"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p6_9",
+    "paper_id": "2306.11113v2",
+    "page": 6,
+    "text": "Figure 9. Zero-Evidence Sample Visualization",
+    "token_count": 6,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page6_img0.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p6_0"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p6_10",
+    "paper_id": "2306.11113v2",
+    "page": 6,
+    "text": "Figure 10. Learning trends in complex classification problems",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page6_img1.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p6_1"
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p6_1",
+    "paper_id": "2306.11113v2",
+    "page": 6,
+    "text": "Table 1. Classification performance comparison\nModel\nMNIST\nCifar10\nCifar100\nReLU\n98.19\u00b10.08\n41.43\u00b119.60\n61.27\u00b13.79\nSoftPlus\n98.21\u00b10.05\n95.18\u00b10.11\n74.48\u00b10.17\nexp\n98.79\u00b10.02\n95.11\u00b10.10\n76.12\u00b10.04\nRED(Ours)\n99.10\u00b10.02\n95.24\u00b10.06\n76.43\u00b10.21",
+    "token_count": 32,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p7_11",
+    "paper_id": "2306.11113v2",
+    "page": 7,
+    "text": "Figure 11. Impact of evidential activation functions to the Test\nAccuracy",
+    "token_count": 14,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page7_img4.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p7_4"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p7_12",
+    "paper_id": "2306.11113v2",
+    "page": 7,
+    "text": "Figure 12. Impact of correct evidence regularization to test accu-\nracy: (a), (b) - MNIST Results; (c), (d) - Cifar100 Results",
+    "token_count": 27,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page7_img4.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p7_4"
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p7_2",
+    "paper_id": "2306.11113v2",
+    "page": 7,
+    "text": "Table 2. Zero-Evidence Analysis for Complex Dataset-Setting",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p8_3",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "Table 3. Impact of evidential losses on classification performance",
+    "token_count": 11,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p8_13",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "Figure 13. Impact of evidential losses on test set accuracy",
+    "token_count": 13,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page8_img2.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p8_2"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p8_14",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "Figure 14. Accuracy-Vacuity curve",
+    "token_count": 5,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page8_img2.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p8_2"
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p8_4",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "Table 4. Accuracy on Top-K% confident samples (%)\nModel\n10%\n20%\n30%\n50%\n80%\n100%\nReLU\n98.50\n98.30\n97.27\n90.60\n71.54\n61.27\nSoftPlus\n99.10\n98.75\n98.30\n95.86\n85.56\n74.48\nexp\n99.40\n98.95\n98.50\n96.52\n86.46\n76.12\nRED\n99.60\n99.35\n98.83\n96.24\n86.38\n76.43",
+    "token_count": 55,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p8_5",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "Table 5. Out-of-Distribution sample detection\nModel\nInD Vacuity\nOOD Vacuity (SVHN)\nexp\n0.3227\n0.7681\nRED (Ours)\n0.2729\n0.7552",
+    "token_count": 23,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p8_6",
+    "paper_id": "2306.11113v2",
+    "page": 8,
+    "text": "Table 6. AUROC for Cifar100-SVHN experiment\nModel\nReLU\nSoftPlus\nStandard\nexp\nRED\nAUROC 0.7430\n0.8058\n0.8669\n0.8804\n0.8833",
+    "token_count": 23,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p22_15",
+    "paper_id": "2306.11113v2",
+    "page": 22,
+    "text": "Figure 15. Impact of Evidential Activation to the test set accuracy of the model trained with MSE based evidential loss (Eqn. 21)",
+    "token_count": 28,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p23_16",
+    "paper_id": "2306.11113v2",
+    "page": 23,
+    "text": "Figure 16. Impact of Evidential Activation to test set accuracy of the model trained with cross-entropy based evidential loss (Eqn. 22)",
+    "token_count": 27,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p23_17",
+    "paper_id": "2306.11113v2",
+    "page": 23,
+    "text": "Figure 17. Impact of Evidential Activation to the test set accuracy of the model trained with Type II based evidential loss (Eqn. 23)",
+    "token_count": 29,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p23_18",
+    "paper_id": "2306.11113v2",
+    "page": 23,
+    "text": "Figure 18. Impact of proposed Correct Evidence Regularization to the test set accuracy of the evidential model( Trained with Eqn. 21)",
+    "token_count": 27,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page23_img6.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p23_6"
+  },
+  {
+    "chunk_id": "2306.11113v2_figcap_p24_19",
+    "paper_id": "2306.11113v2",
+    "page": 24,
+    "text": "Figure 19. Impact of proposed Correct Evidence Regularization to the test set accuracy of the evidnetial model (Trained with Eqn. 22)",
+    "token_count": 27,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2306.11113v2_page24_img0.png",
+    "linked_image_chunk_id": "2306.11113v2_img_p24_0"
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p24_7",
+    "paper_id": "2306.11113v2",
+    "page": 24,
+    "text": "Table 7. Few-Shot Classification Accuracy comparison: mini-ImageNet dataset",
+    "token_count": 10,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p25_8",
+    "paper_id": "2306.11113v2",
+    "page": 25,
+    "text": "Table 8. Classification performance comparison: MNIST dataset",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p25_9",
+    "paper_id": "2306.11113v2",
+    "page": 25,
+    "text": "Table 9. Classification performance comparison: Cifar10 Dataset",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2306.11113v2_tabcap_p26_10",
+    "paper_id": "2306.11113v2",
+    "page": 26,
+    "text": "Table 10. Classification performance comparison: Cifar100 dataset",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

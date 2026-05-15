@@ -1,0 +1,154 @@
+[
+  {
+    "chunk_id": "2402.09146v6_table_p1_t0",
+    "paper_id": "2402.09146v6",
+    "page": 1,
+    "text": "[TABLE from page 2]\n| Quantum\nQuantum\nCo CQn ouv n oav lno u lvt u ioo tiln ou nt\nO ut uOp tuu ttuptut\nO p |  |  |  |\n| --- | --- | --- | --- |\n|  | C | Quantum\nQuantum\no CQn ouv n oav lno u lvt u ioo tiln ou nt\nO ut uOp tuu ttuptut\nO p | i |",
+    "token_count": 84,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p1_t1",
+    "paper_id": "2402.09146v6",
+    "page": 1,
+    "text": "[TABLE from page 2]\n| TrainableQuanvolutionalLayers |\n| --- |\n| \u00d7 |\n| \u00d7 |\n| \u00d7 |\n| \u00d7 |\n| \u00d7 |\n| \u00d7 |\n| \u2713 |\n| \u2713 |\n| \u2713 |",
+    "token_count": 42,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p2_t0",
+    "paper_id": "2402.09146v6",
+    "page": 2,
+    "text": "[TABLE from page 3]\n|  |  |  |\n| --- | --- | --- |\n|  | Training |  |\n|  | Validation |  |\n|  |  |  |\n|  |  |  |",
+    "token_count": 37,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p2_t1",
+    "paper_id": "2402.09146v6",
+    "page": 2,
+    "text": "[TABLE from page 3]\n|  |  |  |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |",
+    "token_count": 24,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p2_t2",
+    "paper_id": "2402.09146v6",
+    "page": 2,
+    "text": "[TABLE from page 3]\n|  |  |  |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n|  |  |  |",
+    "token_count": 29,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p2_t3",
+    "paper_id": "2402.09146v6",
+    "page": 2,
+    "text": "[TABLE from page 3]\n|  |  |  |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n|  |  |  |",
+    "token_count": 29,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p2_t4",
+    "paper_id": "2402.09146v6",
+    "page": 2,
+    "text": "[TABLE from page 3]\n| Gradients of only second quanvolutional layers are available |\n| --- |\n|  |\n|  |\n|  |",
+    "token_count": 24,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p2_t5",
+    "paper_id": "2402.09146v6",
+    "page": 2,
+    "text": "[TABLE from page 3]\n| Gradients of only third quanvolutional layers are available |\n| --- |\n|  |\n|  |\n|  |\n|  |",
+    "token_count": 27,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p3_t0",
+    "paper_id": "2402.09146v6",
+    "page": 3,
+    "text": "[TABLE from page 4]\n| Encode\nUnTrainable Q-Layer(s)\nClassical Postprocessing\nOutput | Encode\nTrainable Q-Layer(s)\nPostprocessing\nClassical Quantum\nOutput | Gradients only\naccessible for\nlast layer when\ntraining two or\nmore\nQuanvolutional\nlayers | ResQuNNs as solution\nto identified challenges | Enhanced\nTrainability\nof\nQuNNs |\n| --- | --- | --- | --- | --- |\n|  |  |  | Determining appropriate\nlocations to place the\nresidual block in\nmulti-layered QuNNs |  |",
+    "token_count": 91,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p4_t0",
+    "paper_id": "2402.09146v6",
+    "page": 4,
+    "text": "[TABLE from page 5]\n| Proposed AppropriatePlacement of\nTrainable QuNNs ResQuNNs Residual Block in ResQuNNs Outcome\nKernel size = 2\u00d7 2, Stride = 2 ures Gradients: Two Quanvolutional Layers Quanvolution Analyzing the ClassicalPostprocessing\nInput Features Feat layer kcolb QCL 1 QCL 2 gradients of each quanvolutionallayer xaMtfoS tuptuO 5\nut p ut O Zero Padding laudiseR QCL 1 QCL 2 QCL 1 QCL 2 and observe which allows gradients 2 . .\nQCL 1 QCL 2 propagation through nettalF Quanvolution\n|0\u27e9 RY RX . . |0\u27e9 RY RX |0\u27e9 RY RX FC Layer QCL 1 QCL 2 Three Quanvolutional Layers Training: ccA all quanvolutional layers QuantumPostprocessing RY RY edutilpmA gnidocnE tuptuO 1 layer 3 . . 6 . .\n|0\u27e9 RY RX QCL 1 QCL 2 QCL 3 ccA . .\nniarT RY 4\nEncoding Trainable Layer Output QCL 1 QCL 2 QCL 3 laV RY |  |  |\n| --- | --- | --- |\n|  |  | Gradients: |\n|  | Two Quanvolutional Layers\nQCL 1 QCL 2 5\nQCL 1 QCL 2\nQCL 1 QCL 2\nQCL 1 QCL 2\nQCL 1 QCL 2 |  |\n|  |  | Analyzing the |\n|  |  | gradients of each\nquanvolutionallayer\nand observe which\nallows gradients\npropagation through\nall quanvolutional\nlayers\nTraining:\nccA\nccA\nniarT\nlaV |\n|  | Three Quanvolutional Layers\n6\nQCL 1 QCL 2 QCL 3\nQCL 1 QCL 2 QCL 3 |  |",
+    "token_count": 304,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p4_t1",
+    "paper_id": "2402.09146v6",
+    "page": 4,
+    "text": "[TABLE from page 5]\n| Kernel size = 2\u00d7 2, Stride = 2\nures\nFeat\nInput Features\nut\np\nut\nO\n1\n|0\u27e9 RY RX . .\n|0\u27e9 RY RX . .\n|0\u27e9 RY RX . .\n|0\u27e9 RY RX . .\nEncoding Trainable Layer | nettalF |  | ClassicalPostprocessing\nxaMtfoS\ntuptuO\n.\n.\n2\nQuantumPostprocessing\n3\nRY\nRY edutilpmA gnidocnE tuptuO\nRY\nRY |  |\n| --- | --- | --- | --- | --- |\n|  |  |  |  |  |",
+    "token_count": 102,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p6_t0",
+    "paper_id": "2402.09146v6",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| InputSize | ResidualConfiguration | OutputFeatureSize |\n| --- | --- | --- |\n| 28\u00d728\u00d71 | Noresidual | 7\u00d77\u00d71 |\n| 28\u00d728\u00d71 | X+O1 | 14\u00d714\u00d71 |\n| 28\u00d728\u00d71 | O1+O2 | 14\u00d714\u00d71 |\n| 28\u00d728\u00d71 | X+O2 | 28\u00d728\u00d71 |\n| 28\u00d728\u00d71 | (X+O1)+O2 | 28\u00d728\u00d71 |",
+    "token_count": 63,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p8_t0",
+    "paper_id": "2402.09146v6",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| DatasetSpecs |  |  |  | BS | Opt | LR | Quanvolutionallayerspecs |  |  | Postprocessing |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Totalclasses | Samples/class | TrainData | TestData |  |  |  | Encoding | Kernelsize | #ofQubits | Classical | Quantum |\n| 10 | 200 | 1600 | 400 | 16 | Adam | 0.01 | Angle(RY) | 2\u00d72 | 4 | Denselayer(10neurons) | - |\n| 4 | 200 | 640 | 160 | 16 | Adam | 0.01 | Angle(RY) | 2\u00d72 | 4 | - | 10-Qubitcircuit(4measured) |",
+    "token_count": 150,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p9_t0",
+    "paper_id": "2402.09146v6",
+    "page": 9,
+    "text": "[TABLE from page 10]\n| X+O1 Gradients of only second quanvolutional layer are available | Gradients of only second quanvolutional layer are available |\n| --- | --- |\n|  |  |\n|  |  |\n|  |  |",
+    "token_count": 44,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p9_t1",
+    "paper_id": "2402.09146v6",
+    "page": 9,
+    "text": "[TABLE from page 10]\n| O1+O2 Gradients available for both quanvolutional layers | Gradients available for both quanvolutional layers |\n| --- | --- |\n|  |  |\n|  |  |\n|  |  |",
+    "token_count": 39,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p9_t2",
+    "paper_id": "2402.09146v6",
+    "page": 9,
+    "text": "[TABLE from page 10]\n| X+O2 | Gradients of only second quanvolutional layer are available |\n| --- | --- |\n|  |  |\n|  |  |\n|  |  |",
+    "token_count": 33,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p9_t3",
+    "paper_id": "2402.09146v6",
+    "page": 9,
+    "text": "[TABLE from page 10]\n| (X+O1)+O2 | Gradients available for both quanvolutional layers |\n| --- | --- |\n|  |  |\n|  |  |\n|  |  |",
+    "token_count": 31,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p11_t0",
+    "paper_id": "2402.09146v6",
+    "page": 11,
+    "text": "[TABLE from page 12]\n| Training (Both Quanvolutional and classical Layers Trained)\nValidation (Both Quanvolutional and classical Layers Trained) | Training (Benchmark Model -Only classical Layer Trained)\nValidation (Benchmark Model -Only classical Layer Trained) |\n| --- | --- |",
+    "token_count": 46,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2402.09146v6_table_p13_t0",
+    "paper_id": "2402.09146v6",
+    "page": 13,
+    "text": "[TABLE from page 14]\n| (O1+O2)+O3 Gradients available for all quanvolutional layers | ((X+O1)+O2))+O3 Gradients available for all quanvolutional layers |\n| --- | --- |\n|  |  |\n|  |  |",
+    "token_count": 36,
+    "type": "table"
+  }
+]

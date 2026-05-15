@@ -1,0 +1,42 @@
+[
+  {
+    "chunk_id": "2603.29261v1_figcap_p1_1",
+    "paper_id": "2603.29261v1",
+    "page": 1,
+    "text": "Fig. 1. Proposed framework",
+    "token_count": 5,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2603.29261v1_page1_img0.png",
+    "linked_image_chunk_id": "2603.29261v1_img_p1_0"
+  },
+  {
+    "chunk_id": "2603.29261v1_figcap_p2_2",
+    "paper_id": "2603.29261v1",
+    "page": 2,
+    "text": "Fig. 2. For simplicity some features are not shown",
+    "token_count": 11,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2603.29261v1_page2_img0.png",
+    "linked_image_chunk_id": "2603.29261v1_img_p2_0"
+  },
+  {
+    "chunk_id": "2603.29261v1_figcap_p3_3",
+    "paper_id": "2603.29261v1",
+    "page": 3,
+    "text": "Fig. 3. Architecture of our proposed DLM",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2603.29261v1_page3_img0.png",
+    "linked_image_chunk_id": "2603.29261v1_img_p3_0"
+  },
+  {
+    "chunk_id": "2603.29261v1_figcap_p3_4",
+    "paper_id": "2603.29261v1",
+    "page": 3,
+    "text": "Fig. 4. Model training and validation loss",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2603.29261v1_page3_img1.png",
+    "linked_image_chunk_id": "2603.29261v1_img_p3_1"
+  }
+]

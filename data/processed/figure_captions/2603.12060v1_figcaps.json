@@ -1,0 +1,12 @@
+[
+  {
+    "chunk_id": "2603.12060v1_figcap_p22_3",
+    "paper_id": "2603.12060v1",
+    "page": 22,
+    "text": "Figure 3: Example images from the handwritten digits data set. Each image shows a digit\n(ground-truth labels above the images) in 8\u00d78 grayscale pixels.",
+    "token_count": 31,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2603.12060v1_page22_img1.png",
+    "linked_image_chunk_id": "2603.12060v1_img_p22_1"
+  }
+]

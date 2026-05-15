@@ -1,0 +1,22 @@
+[
+  {
+    "chunk_id": "2302.04143v2_figcap_p1_1",
+    "paper_id": "2302.04143v2",
+    "page": 1,
+    "text": "Figure 1:\nOverview of the proposed deep learning architecture.\nThe figure details the entire\narchitecture, neighborhood branch modules, spatial attention transformer module (SAT), and cross\nattention transformer module (CAT).",
+    "token_count": 37,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2302.04143v2_page1_img0.png",
+    "linked_image_chunk_id": "2302.04143v2_img_p1_0"
+  },
+  {
+    "chunk_id": "2302.04143v2_tabcap_p2_1",
+    "paper_id": "2302.04143v2",
+    "page": 2,
+    "text": "Table 1: Performance of our current model benchmarked against results from literature as well as\npreviously published models applied to this cohort (Hilbert et al., 2019; Siddiqui et al., 2021).",
+    "token_count": 39,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

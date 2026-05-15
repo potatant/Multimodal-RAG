@@ -1,0 +1,114 @@
+[
+  {
+    "chunk_id": "2001.10696v5_table_p3_t0",
+    "paper_id": "2001.10696v5",
+    "page": 3,
+    "text": "[TABLE from page 4]\n| ing |  | Reshape |\n| --- | --- | --- |",
+    "token_count": 16,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p4_t0",
+    "paper_id": "2001.10696v5",
+    "page": 4,
+    "text": "[TABLE from page 5]\n| Module | Id | Topology | h\nhijklh | h\nmnhopmi | Result |\n| --- | --- | --- | --- | --- | --- |\n| Baseline-FC | I | FC, ;=400 | 400 | 473K | 87.80% |\n|  | II | FC, ;=800 | 800 | 1267K | 90.12% |\n|  | III | FC, ;=1600 | 1600 | 3814K | 91.94% |\n|  | IV | FC, ;=6400 | 6400 | 45977K | 94.88% |\n| Baseline-LC | I | LC, (16,6)\u00d7100 | 900 | 320K | 91.36% |\n|  | II | LC, (16,6)\u00d7400 | 3600 | 2361K | 93.97% |\n|  | III | LC, (16,6)\u00d7800 | 7200 | 7603K | 94.83% |\n|  | IV | LC, (16,6)\u00d71000 | 9000 | 11304K | 95.02% |\n| Sp-Inception | I | FC,;=112\nqLC,(24,4)\u00d7112u\nLC,(16,6)\u00d7112 | 1568 | 778K | 93.36% |\n|  | II | FC,;=224\nqLC,(24,4)\u00d7224u\nLC,(16,6)\u00d7224 | 3136 | 1909K | 94.59% |\n|  | III | (FC,;=300)\u00d74\nv(LC,(24,4)\u00d7300)\u00d72w\nLC,(16,6)\u00d7300 | 6300 | 4904K | 94.86% |\n|  | IV | FC,;=448\nqLC,(24,4)\u00d7448u\nLC,(16,6)\u00d7448 | 6272 | 5224K | 95.57% |\n|  | V | (FC,;=400)\u00d74\nv(LC,(24,4)\u00d7400)\u00d72w\nLC,(16,6)\u00d7400 | 8400 | 7379K | 95.62% |\n|  | VI | FC,;=448\nLC,(24,4)\u00d7448\nx y\nLC,(16,6)\u00d7448\nLC,(10,6)\u00d7448 | 13440 | 9153K | 95.85% |",
+    "token_count": 288,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p5_t0",
+    "paper_id": "2001.10696v5",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| TABLE II. TESTING RESULTS OF A FOUR-MODULE ARCHITECTURE\nNetwork First/stacked Module h h Result\nhijklh mnhopmi\n1st module Sp-Inception I 1568 778K 93.36%\n+2nd module + Sp-Inception II, a=1 4707 3894K 95.17%\n+3rd module + Sp-Inception IV, a=2 10976 11533K 96.03%\n+4th module + Sp-Inception VI, a=2 24416 23818K 96.48% |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| Network | First/stacked Module | h\nhijklh | h\nmnhopmi | Result |\n| 1st module | Sp-Inception I | 1568 | 778K | 93.36% |\n| +2nd module | + Sp-Inception II, a=1 | 4707 | 3894K | 95.17% |\n| +3rd module | + Sp-Inception IV, a=2 | 10976 | 11533K | 96.03% |\n| +4th module | + Sp-Inception VI, a=2 | 24416 | 23818K | 96.48% |",
+    "token_count": 180,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p5_t1",
+    "paper_id": "2001.10696v5",
+    "page": 5,
+    "text": "[TABLE from page 6]\n| Paper | Description | Result |\n| --- | --- | --- |\n| Diehl et al.\n2015 [7] | 3-layer FC SNN (Baseline-FC module) | 95.00% |\n| Saunders et al.\n2019 [8] | 2-layer LC SNN (Baseline-LC module) | 95.07% |\n| Panda et al.\n2017 [9] | 3-layer FC SNN with Adaptive Synaptic\nPlasticity (ASP) | 96.80% |\n| Meng et al.\n2019 [10] | Inception-like multi-pathway 3-layer SNN | 95.64% |\n| She et al.\n2019 [11] | 3-layer FC SNN with stochastic STDP | 96.10% |\n| Lammie et al.\n2018 [12] | 2-layer FC SNN (FPGA neuromorphic\nsystem) | 94.00% |\n| Ours | Single Sp-Inception module | 95.85% |\n| Ours | Multi-layer SNN consisting of four Sp-In-\nception modules | 96.48% |",
+    "token_count": 170,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p6_t0",
+    "paper_id": "2001.10696v5",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| Module | Baseline-FC | Baseline-LC | Sp-Inception | Sp-Inception\n+PRA layer |\n| --- | --- | --- | --- | --- |\n| Output Intensity\n(spikes / iteration) | 7.84 | 58.26 | 142.83 | 2294.87 |\n| Input Intensity\n(spikes / iteration) | 3451.26 | 3284.85 | 2936.65 |  |",
+    "token_count": 68,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p7_t0",
+    "paper_id": "2001.10696v5",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Bichler, Olivier, et al. \"Unsupervised features extraction from |\n| --- |\n| asynchronous silicon retina through spike-timing-dependent plasticity.\" |",
+    "token_count": 27,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p7_t1",
+    "paper_id": "2001.10696v5",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Hyperparameter | Description | Value |\n| --- | --- | --- |\n| L\nGM/) | Postsynaptic learning rate | 0.01 |\n| L\nG-. | Presynaptic learning rate | 0.0001 |\n| % /%\nG-. GM/) | Time constant of N (cid:2)N\nG-. GM/) | 20ms |\n| ,\n)F-./ | Threshold voltage | -52mv |\n| ,\n-./) | Resting voltage | -65mv |\n| ,\n-./.) | Resetting voltage | -65mv |\n| B\nGHI/ | Increment for adaptive threshold | 0.05mv |\n| C\n-.D | Time length of refractory period | 5ms |\n| % (cid:1)\n&/5 | Time constant of \u00e4(1)/4(1) | 100ms/1ms |\n| % (cid:1)\nE | Time constant of adaptive B | 107ms |",
+    "token_count": 162,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p7_t2",
+    "paper_id": "2001.10696v5",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Falez, Pierre, et al. \"Multi-layered spiking neural network with target |\n| --- |\n| timestamp threshold adaptation and stdp.\" 2019 International Joint |",
+    "token_count": 32,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p7_t3",
+    "paper_id": "2001.10696v5",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Pfister, Jean-Pascal, and Wulfram Gerstner. \"Triplets of spikes in a model |\n| --- |\n| of spike timing-dependent plasticity.\" Journal of Neuroscience 26.38 |",
+    "token_count": 33,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p7_t4",
+    "paper_id": "2001.10696v5",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| LeCun, Yann, Corinna Cortes, and Christopher JC Burges. \"The MNIST |\n| --- |\n| database of handwritten digits, 1998.\" URL http://yann. lecun. |",
+    "token_count": 32,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p7_t5",
+    "paper_id": "2001.10696v5",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Neil, Daniel, Michael Pfeiffer, and Shih-Chii Liu. \"Learning to be |\n| --- |\n| efficient: Algorithms for training low-latency, low-compute deep spiking |\n| neural networks.\" Proceedings of the 31st annual ACM symposium on |",
+    "token_count": 48,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p7_t6",
+    "paper_id": "2001.10696v5",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Xing, Fu, et al. \"Homeostasis-Based CNN-to-SNN Conversion of |\n| --- |\n| Inception and Residual Architectures.\" International Conference on |",
+    "token_count": 28,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p7_t7",
+    "paper_id": "2001.10696v5",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Hazan, Hananel, et al. \"Unsupervised learning with self-organizing |\n| --- |\n| spiking neural networks.\" 2018 International Joint Conference on Neural |",
+    "token_count": 31,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2001.10696v5_table_p7_t8",
+    "paper_id": "2001.10696v5",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Szegedy, Christian, et al. \"Going deeper with convolutions.\" Proceedings |\n| --- |\n| of the IEEE conference on computer vision and pattern recognition. 2015. |\n| Szegedy, Christian, et al. \"Rethinking the inception architecture for |\n| computer vision.\" Proceedings of the IEEE conference on computer |",
+    "token_count": 63,
+    "type": "table"
+  }
+]

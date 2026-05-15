@@ -1,0 +1,142 @@
+[
+  {
+    "chunk_id": "2110.03861v3_figcap_p1_1",
+    "paper_id": "2110.03861v3",
+    "page": 1,
+    "text": "Figure 1: An illustration of QNN based on VQC.",
+    "token_count": 11,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2110.03861v3_page1_img0.png",
+    "linked_image_chunk_id": "2110.03861v3_img_p1_0"
+  },
+  {
+    "chunk_id": "2110.03861v3_figcap_p1_2",
+    "paper_id": "2110.03861v3",
+    "page": 1,
+    "text": "Figure 2: Different paradigms for quantum embedding. (a) a dense layer is used to generate low-dimensional vector\nx from a high-dimensional one y; (b) a TTN is used for dimension reduction.",
+    "token_count": 40,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2110.03861v3_figcap_p3_3",
+    "paper_id": "2110.03861v3",
+    "page": 3,
+    "text": "Figure 3: A demonstration of quantum tensor network for quantum embedding.",
+    "token_count": 14,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2110.03861v3_figcap_p5_4",
+    "paper_id": "2110.03861v3",
+    "page": 5,
+    "text": "Figure 4: A framework of variational quantum circuit.",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2110.03861v3_page5_img4.png",
+    "linked_image_chunk_id": "2110.03861v3_img_p5_4"
+  },
+  {
+    "chunk_id": "2110.03861v3_figcap_p5_5",
+    "paper_id": "2110.03861v3",
+    "page": 5,
+    "text": "Figure 5: An illustration of analyzing the representation power of QTN-VQC.",
+    "token_count": 14,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2110.03861v3_page5_img1.png",
+    "linked_image_chunk_id": "2110.03861v3_img_p5_1"
+  },
+  {
+    "chunk_id": "2110.03861v3_tabcap_p7_1",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "Table 1: Empirical results on the MNIST test dataset under the noiseless quantum circuit setting.",
+    "token_count": 19,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2110.03861v3_tabcap_p7_2",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "Table 2: Empirical results on the MNIST test dataset under the noisy quantum circuit setting.",
+    "token_count": 19,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2110.03861v3_tabcap_p7_3",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "Table 3: Comparing performance of QTN-VQC with different activation functions.",
+    "token_count": 13,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2110.03861v3_tabcap_p8_4",
+    "paper_id": "2110.03861v3",
+    "page": 8,
+    "text": "Table 4: Comparing performance of QTN-VQC with more qubits.",
+    "token_count": 11,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2110.03861v3_tabcap_p12_5",
+    "paper_id": "2110.03861v3",
+    "page": 12,
+    "text": "Table 5: Comparing performance of different TT-ranks for QTN-VQC",
+    "token_count": 11,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2110.03861v3_figcap_p12_6",
+    "paper_id": "2110.03861v3",
+    "page": 12,
+    "text": "Figure 6: A comparison of convergence rates for different models.",
+    "token_count": 13,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2110.03861v3_page12_img0.png",
+    "linked_image_chunk_id": "2110.03861v3_img_p12_0"
+  },
+  {
+    "chunk_id": "2110.03861v3_tabcap_p12_6",
+    "paper_id": "2110.03861v3",
+    "page": 12,
+    "text": "Table 6: Comparing performance of different TT-ranks for QTN-VQC",
+    "token_count": 11,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2110.03861v3_tabcap_p13_7",
+    "paper_id": "2110.03861v3",
+    "page": 13,
+    "text": "Table 7: Simulation results on the LFW test dataset under a noiseless circuit condition.",
+    "token_count": 18,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2110.03861v3_tabcap_p13_8",
+    "paper_id": "2110.03861v3",
+    "page": 13,
+    "text": "Table 8: Empirical results on the LFW test dataset under the noisy quantum circuit setting.",
+    "token_count": 19,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

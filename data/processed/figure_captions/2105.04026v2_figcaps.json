@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "2105.04026v2_tabcap_p6_1",
+    "paper_id": "2105.04026v2",
+    "page": 6,
+    "text": "Table 1: List of commonly used activation functions.",
+    "token_count": 10,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "2105.04026v2_figcap_p11_1.3",
+    "paper_id": "2105.04026v2",
+    "page": 11,
+    "text": "Figure 1.3: Examples of the dynamics of gradient descent (left) and stochastic gradient descent (right) for an\nobjective function with one non-global minimum next to the global minimum. We see that depending on the\ninitial condition and also on \ufb02uctuations in the stochastic part of SGD the algorithm can fail or succeed in\n\ufb01nding the global minimum.",
+    "token_count": 74,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2105.04026v2_page11_img4.png",
+    "linked_image_chunk_id": "2105.04026v2_img_p11_4"
+  },
+  {
+    "chunk_id": "2105.04026v2_figcap_p19_1.5",
+    "paper_id": "2105.04026v2",
+    "page": 19,
+    "text": "Figure 1.5: Two-dimensional projection of the loss landscape of a neural network with four layers and ReLU\nactivation function on four di\ufb00erent scales. From top-left to bottom-right, we zoom into the global minimum\nof the landscape.",
+    "token_count": 46,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2105.04026v2_page19_img2.png",
+    "linked_image_chunk_id": "2105.04026v2_img_p19_2"
+  },
+  {
+    "chunk_id": "2105.04026v2_figcap_p27_2.1",
+    "paper_id": "2105.04026v2",
+    "page": 27,
+    "text": "Figure 2.1: This illustration shows the classical, underparametrized regime in green, where the u-shaped curve\ndepicts the bias-variance trade-o\ufb00as explained in Section 1.2. Starting with complexity of our algorithm\nA larger than the interpolation threshold we can achieve zero empirical risk bRs(fs) (training error), where\nfs = A(s). Within this modern interpolation regime, the risk R(fs) (test error) might be even lower than\nat the classical sweet spot. Whereas complexity(A) traditionally refers to the complexity of the hypothesis\nset F, there is evidence that also the optimization scheme and the data is in\ufb02uencing the complexity\nleading to de\ufb01nitions like complexity(A) := max\n\b\nm \u2208N: E\n\u0002 bRS(A(S))\n\u0003\n\u2264\u03b5 with S \u223cPm\nZ\n\t\n, for suitable\n\u03b5 > 0 [NKB+20]. This illustration is based on [BHMM19].",
+    "token_count": 165,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2105.04026v2_page27_img0.png",
+    "linked_image_chunk_id": "2105.04026v2_img_p27_0"
+  },
+  {
+    "chunk_id": "2105.04026v2_figcap_p32_3.4",
+    "paper_id": "2105.04026v2",
+    "page": 32,
+    "text": "Figure 3.4: Shape of the trajectory t 7\u2192\u03a6((2,n,...,n,2),\u03f1R)(\u03b3(t), \u03b8) of the output of a randomly initialized\nnetwork with 0, 3, 10 hidden layers. The input curve \u03b3 is the circle given in the leftmost image. The hidden\nlayers have n = 20 neurons and the variance of the initialization is taken as 4/n.",
+    "token_count": 68,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2105.04026v2_page32_img0.png",
+    "linked_image_chunk_id": "2105.04026v2_img_p32_0"
+  },
+  {
+    "chunk_id": "2105.04026v2_figcap_p33_4.1",
+    "paper_id": "2105.04026v2",
+    "page": 33,
+    "text": "Figure 4.1:\nIllustration of a one-\ndimensional manifold M embedded\nin R3. For every point x \u2208M there\nexists a neighborhood in which the\nmanifold can be linearly projected\nonto its tangent space at x such that\nthe corresponding inverse function is\ndi\ufb00erentiable.",
+    "token_count": 55,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2105.04026v2_page33_img0.png",
+    "linked_image_chunk_id": "2105.04026v2_img_p33_0"
+  },
+  {
+    "chunk_id": "2105.04026v2_figcap_p41_5.3",
+    "paper_id": "2105.04026v2",
+    "page": 41,
+    "text": "Figure 5.3: Four networks with architecture ((1, n, n, 1), \u03f1R) and n \u2208{20, 100, 500, 2500} neurons per hidden\nlayer were trained by gradient descent to \ufb01t four points that are shown in the middle \ufb01gure as black dots.\nWe depict on the left the relative Euclidean distance of the parameters from the initialization through the\ntraining process. In the middle, we show the \ufb01nal trained NNs. On the right we show the behavior of the\ntraining error.",
+    "token_count": 102,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2105.04026v2_page41_img0.png",
+    "linked_image_chunk_id": "2105.04026v2_img_p41_0"
+  },
+  {
+    "chunk_id": "2105.04026v2_figcap_p59_8.1",
+    "paper_id": "2105.04026v2",
+    "page": 59,
+    "text": "Figure 8.1: By sharing layers across di\ufb00erent nuclear geometries one can e\ufb03ciently compute di\ufb00erent\ngeometries in one single training step [SRG+21]. Left: Potential energy surface of H10 chain computed by the\ndeep-learning-based algorithm from [SRG+21]. The lowest energy is achieved when pairs of H atoms enter\ninto a covalent bond to form \ufb01ve H2 molecules. Right: The method of [SRG+21] is capable of accurately\ncomputing forces between nuclei which allows for molecular dynamics simulations from \ufb01rst principles.",
+    "token_count": 100,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2105.04026v2_page59_img0.png",
+    "linked_image_chunk_id": "2105.04026v2_img_p59_0"
+  }
+]

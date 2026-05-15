@@ -1,0 +1,533 @@
+[
+  {
+    "chunk_id": "1812.10761v3_chunk_0",
+    "paper_id": "1812.10761v3",
+    "page": 0,
+    "text": "[Body] Improving Generalization of Deep Neural Networks by Leveraging Margin Distribution Author: Shen-Huan LYU, Lu WANG, and Zhi-Hua ZHOU (Corresponding author) A pre-printed manuscript which is accepted by Neural Networks LAMDA Group Department of Computer Science and Technology National Key Laboratory for Novel Software Technology Nanjing University Nanjing, China Citation: Shen-Huan Lyu, Lu Wang, and Zhi-Hua Zhou. Improving generalization of deep neural networks by leveraging margin distribution. Neural Networks, 2022. doi: https://doi.org/10.1016/j.neunet.2022.03.019. arXiv:1812.10761v3  [cs.LG]  29 Mar 2022 Contents",
+    "token_count": 164,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_1",
+    "paper_id": "1812.10761v3",
+    "page": 1,
+    "text": "[3 Notations 3] 4 Margin distribution rather than minimum margin 4 4.1 Error-resilience assumptions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 4.2 Existed results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 4.3 Main results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 5 Proofs 9 5.1 Proof of Lemma 4.9 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10 5.2 Proof of Lemma 4.10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12 5.3 Proof of Theorem 4.11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13",
+    "token_count": 303,
+    "type": "text",
+    "section": "3 Notations 3"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_2",
+    "paper_id": "1812.10761v3",
+    "page": 1,
+    "text": "[6 Optimizing margin distribution measure 14] 7 Experiments 14 7.1 Con\ufb01guration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 7.2 Ablation study . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 7.3 Feature visualization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 7.4 Controlling capacity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16 7.5 In\ufb02uence of the hyper-parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16",
+    "token_count": 242,
+    "type": "text",
+    "section": "6 Optimizing margin distribution measure 14"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_3",
+    "paper_id": "1812.10761v3",
+    "page": 2,
+    "text": "[8 Conclusion 17] Improving Generalization of Deep Neural Networks by Leveraging Margin Distribution* Shen-Huan Lyu\u2020 Lu Wang\u2021 Zhi-Hua Zhou\u00a7",
+    "token_count": 31,
+    "type": "text",
+    "section": "8 Conclusion 17"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_4",
+    "paper_id": "1812.10761v3",
+    "page": 2,
+    "text": "[Abstract] Recent research has used margin theory to analyze the generalization performance for deep neu- ral networks (DNNs). The existed results are almost based on the spectrally-normalized minimum margin. However, optimizing the minimum margin ignores a mass of information about the en- tire margin distribution, which is crucial to generalization performance. In this paper, we prove a generalization upper bound dominated by the statistics of the entire margin distribution. Compared with the minimum margin bounds, our bound highlights an important measure for controlling the complexity, which is the ratio of the margin standard deviation to the expected margin. We utilize a convex margin distribution loss function on the deep neural networks to validate our theoretical results by optimizing the margin ratio. Experiments and visualizations con\ufb01rm the effectiveness of our approach and the correlation between generalization gap and margin ratio.",
+    "token_count": 170,
+    "type": "text",
+    "section": "Abstract"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_5",
+    "paper_id": "1812.10761v3",
+    "page": 2,
+    "text": "[1 Introduction] Deep neural networks (DNNs) are making major advances in solving problems that have resisted the best attempts of the arti\ufb01cial intelligence community for many years [LBH15], especially in the \ufb01eld of computer vision [Gor22]. Recently, many research try to explain the practical success of DNNs via generalization, which is the ability of a classi\ufb01er to perform well on unseen samples. However, some new empirical evidence has started to question this explanation. Adversarial training samples can cause the model to misclassify seriously by slight feature perturbation [GSS15; Pap+17]. On the other hand, Zhang et al. [Zha+21] \ufb01nd that the deep neural networks have enough complexity to \ufb01t an arbitrarily corrupted data, and a small geometric transformation may cause networks deteriorating in performance [AW19]. This complex and fragile nature of DNNs leads to a key problem, how to use the data distribu- tion and network parameters to estimate the generalization ability of DNNs. Although several regular- ization techniques, such as dropout [Sri+14], batch normalization [IS15], and weight decay [KH92], do improve the generalization performance of the over-parameterized deep models, Zhang et al. [Zha+21] show that these regularizers cannot solve this problem either. Consequently, several recent works [NTS15; BFT17; NBS18; Aro+18] have started to address this question, proving that we can control the capacity of DNNs via different upper bounds based on the minimum margin. However, the generalization bounds based on analyses of model complexity and noise stability only focus on the minimum margin, which is based on the closest distance of the training points to the decision boundary. This notion is brittle and sensitive to outliers due to a lack of the entire margin distribution information. Jiang et al. [Jia+19] propose a measure by looking at the entire distribution of distances, and conduct empirical studies on how well it can predict the generalization gap. However, how the margin distribution information affects the generalization error of the model still *This is a preprinted manuscript. \u2020Nanjing University. E-mail: lvsh@lamda.nju.edu.cn \u2021Nanjing University. E-mail: wangl@lamda.nju.edu.cn \u00a7Corresponding author. Nanjing University. E-mail: zhouzh@lamda.nju.edu.cn",
+    "token_count": 512,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_6",
+    "paper_id": "1812.10761v3",
+    "page": 3,
+    "text": "[1 Introduction] E-mail: lvsh@lamda.nju.edu.cn \u2021Nanjing University. E-mail: wangl@lamda.nju.edu.cn \u00a7Corresponding author. Nanjing University. E-mail: zhouzh@lamda.nju.edu.cn 1 needs more speci\ufb01c theoretical analysis, which will lead us to optimize the entire margin distribution appropriately. The margin distribution has been shown to correspond to generalization properties in the literature on linear models and boosting algorithms, Schapire et al. [Sch+97] \ufb01rst introduce it to explain the phenomenon that AdaBoost seems resistant to over\ufb01tting problem. Two years later, Breiman [Bre99] indicates that the minimum margin is crucial for margin theory. Reyzin and Schapire [RS06] conjecture that the margin distribution, rather than the minimum margin, plays a key role. The debate has been \ufb01nally solved by Gao and Zhou [GZ13] who theoretically proved that the AdaBoost process attempts to maximize the margin mean and minimize margin variance simultaneously; highlighting for the \ufb01rst time that two factors rather than a single factor are crucial for margin theory. These two factors are the \ufb01rst and second-order statistics describing the margin distribution, while in most cases the higher- order one is less useful. Their result successfully explains why AdaBoost seems resistant to over\ufb01tting: even when the training error reaches zero, the margin mean can be increased and/or the margin variance can be decreased further, leading to the improvement of generalization performance; it also discloses that AdaBoost will \ufb01nally over\ufb01t: when the margin mean cannot be increased and margin variance cannot be decreased further. The long march of the theoretical exploration of AdaBoost is summarized in Zhou [Zho14], and Gao and Zhou [GZ13]\u2019s result has been theoretically con\ufb01rmed by Gr\u00f8nlund et al. [Gr\u00f8+19]. Inspired by Gao and Zhou [GZ13]\u2019s \ufb01nding, powerful learning machines can be built by maximizing the margin mean and minimizing margin variance simultaneously, rather than simply maximizing the minimum margin like in traditional large-margin machines. Zhang and Zhou [ZZ19] propose the optimal margin distribution machine (ODM) for binary classi\ufb01cation. In Zhang and Zhou [ZZ17; ZZ18a; ZZ18c], Tan et al.",
+    "token_count": 504,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_7",
+    "paper_id": "1812.10761v3",
+    "page": 3,
+    "text": "[1 Introduction] Zhang and Zhou [ZZ19] propose the optimal margin distribution machine (ODM) for binary classi\ufb01cation. In Zhang and Zhou [ZZ17; ZZ18a; ZZ18c], Tan et al. [Tan+20], and Zhang, Zhao, and Jin [ZZJ20], ODM is extended to many forms. In this paper, we study a d-layer feed-forward network with ReLU activation functions. Our theo- retical result states that the statistics of margin distribution play an important role in the generalization estimation rather than the traditional minimum margin. This result is consistent with the previous results on boosting and linear algorithms [Sch+97; GZ13; ZZ19]. It also inspires us to understand the similari- ties between deep learning and traditional machine learning from the perspective of margin distribution. Specially, we propose a new loss function to optimize the statistics-based measure in the theoretical re- sults. A strong correlation between generalization and our measure is empirically shown by studying a wide range of network structures trained on the MNIST, CIFAR-10 and ImageNet datasets. The detailed contributions of this paper are as follows: PAC guarantee Our bound shows that we can restrict the capacity of deep nets by the ratio of second- to \ufb01rst-order statistic of margin distribution at the last layer. Compared with the existing results based on minimum margin [BFT17; NBS18; Aro+18], our bound contains more information on the entire margin distribution to estimate the generalization error. Moreover, the empirical evaluation shows that optimizing the margin ratio can control the model capacity to alleviate the over\ufb01tting risk. Optimization Inspired by our theoretical result, we encourage DNNs to optimize the margin ratio for better generalization performance. Therefore, we propose a new approach called margin distribution Networks (mdNet), which utilizes a convex margin distribution loss function to optimize the \ufb01rst- and second-order statistics of margin. Moreover, we empirically evaluate our loss function on deep neural networks across different image datasets and model structures. Speci\ufb01cally, empirical results demon- strate the effectiveness of the proposed method in learning tasks with limited training data. The rest of paper is organized as follows. The related work is introduced in Section 2. Some notations are introduced in Section 3. In Section 4, we present a generalization bound leveraging margin distribution rather than minimum margin and demonstrate that the ratio of the margin standard deviation 2",
+    "token_count": 508,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_8",
+    "paper_id": "1812.10761v3",
+    "page": 3,
+    "text": "[1 Introduction] The rest of paper is organized as follows. The related work is introduced in Section 2. Some notations are introduced in Section 3. In Section 4, we present a generalization bound leveraging margin distribution rather than minimum margin and demonstrate that the ratio of the margin standard deviation 2 to the expected margin is the key to control the model capacity. Section 5 list the detailed proofs for our theorems and lemmas. In Section 6, we formulate the convex loss function to optimize the margin ratio. Section 7 reports our experimental studies and empirical observations. Finally, Section 8 concludes with future work.",
+    "token_count": 125,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_9",
+    "paper_id": "1812.10761v3",
+    "page": 4,
+    "text": "[2 Related work] Recently, margin-based deep learning algorithms have developed rapidly. Schroff, Kalenichenko, and Philbin [SKP15] use the triplet loss to encourage a distance constraint similar to the contrastive loss. Similarly, Chan et al. [Cha+15] enhance the supervision of the learned \ufb01lters by incorporating the in- formation of class labels in the training data and learn the \ufb01lters based on the idea of multi-class linear discriminant analysis (LDA) for classi\ufb01cation task. Liu et al. [Liu+16] propose a generalized large- margin softmax loss which explicitly encourages intra-class compactness and inter-class separability in the learned representation space. It would be interesting to theoretically study feature space trans- formation which might be a key to understanding mysteries behind the successes of deep neural net- works [Zho21]. Since Bartlett, Foster, and Telgarsky [BFT17] and Arora et al. [Aro+18] associate the generalization of deep neural networks with the minimum margin, a line of work establishes that \ufb01rst- order methods can automatically maximizing the minimum margin in the settings of logistic regression [Gun+18a], deep linear networks [Sou+18; Gun+18b; JT19; LMZ18], and symmetric matrix factoriza- tion [LMZ18]. However, Wei et al. [Wei+18] point that how to extend these results to non-linear neural networks remains unclear. Recently, Wu et al. [Wu+21] propose to understand the model dynamics from the perspective of control theory. Another line of algorithm-dependent analysis of generalization [HRS16; Mou+18; CJY18] uses stability of speci\ufb01c optimization algorithms that satisfy certain generic properties like convexity, smoothness, etc. Specially, Keskar et al. [Kes+17], Dinh et al. [Din+17], and Zhu et al. [Zhu+19] make a connection between the sharpness of the solution obtained using the SGD algorithm and its ability to generalize well. The notion of sharpness corresponds to robustness to adversarial perturbations of parameters. Furthermore, Neyshabur et al. [Ney+17] and Neyshabur, Bho- janapalli, and Srebro [NBS18] draw a connection to the PAC-Bayesian theory for sharpness.",
+    "token_count": 498,
+    "type": "text",
+    "section": "2 Related work"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_10",
+    "paper_id": "1812.10761v3",
+    "page": 4,
+    "text": "[2 Related work] Furthermore, Neyshabur et al. [Ney+17] and Neyshabur, Bho- janapalli, and Srebro [NBS18] draw a connection to the PAC-Bayesian theory for sharpness. The margin distribution measure presented in this paper is closely related to sharpness [Kes+17], because we use the statistics of the margin distribution to theoretically describe the value of the allowable perturbation. Compared with the sharpness measure which is dif\ufb01cult to optimize, the margin distribution measure proposed in this paper is easy to calculate, and can be directly optimized through the SGD algorithm by designing a convex loss function. Recently, Jiang et al. [Jia+19] present abundant empirical evidence to validate that the generalization in deep learning can be estimated from the margin statistics. In addi- tion, the relevant theories of domain adaptation [MMR09; ZZY12; MS14] are also used to improve the generalization capability of deep learning [Pan+09; BCF13; KTP17; RSF19]. Domain generalization cannot see existing training source domains during training. This makes domain generalization more challenging than domain adaptation but more realistic and favorable in practical applications [Ghi+15; Dub+21; Wan+21; Mat+22].",
+    "token_count": 268,
+    "type": "text",
+    "section": "2 Related work"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_11",
+    "paper_id": "1812.10761v3",
+    "page": 5,
+    "text": "[3 Notations] Consider the multi-class task with feature domain X and label domain Y. Let D be an unknown (un- derlying) distribution over X \u00d7 Y. A training set S = {(x1, y1), . . . , (xm, ym)} and a validation set S\u2032 = {(x1, y1), . . . , (xm\u2032, ym\u2032)} are drawn identically and independently according to D. We denote a labeled sample as (x, y) \u2208D. Let fw : XB,n \u2192Y\u2032 be the function represented by a d-layer feed-forward network with parameters w = {W1, W2, . . . , Wd} 3 and output domain Y\u2032 = Rk. The entire network can be formulated as fw(x) = Wd\u03c6(Wd\u22121\u03c6(. . . \u03c6(W1x))), where \u03c6 is the ReLU activation function and let \u03c1 be an upper bound on the number of output units in each layer. We can de\ufb01ne the fully connected networks (FNNs) recursively: x1 = W1x and xi = Wi\u03c6(xi\u22121), where xi denotes the output of the i-th layer. The predicted label is denoted by h(x) = arg max j fw,j(x) \u2208H, where h: X \u2192Y is a map from the feature domain to the label domain and fw,j is the j-th element of the score vector. In the multi-class setting [MRT18a, Chapter 9.2], the label associated to point x is the one resulting in the largest score h(x) = arg maxi fw,i(x). This naturally leads to the following de\ufb01nition of the margin \u03b3h(x, y) of the function h at a labeled example (x, y): \u03b3h(x, y) = fw,y(x) \u2212max j\u0338=y fw,j(x). (1) Thus, h misclassi\ufb01es (x, y) iff \u03b3h(x, y) < 0.",
+    "token_count": 421,
+    "type": "text",
+    "section": "3 Notations"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_12",
+    "paper_id": "1812.10761v3",
+    "page": 5,
+    "text": "[4 Margin distribution rather than minimum margin] In Subsection 4.1, we list error-resilience assumptions that will be used. In Subsection 4.2, we introduce the existed results based on the minimum margin. In Subsection 4.3, we present our main results based on the entire margin distribution.",
+    "token_count": 59,
+    "type": "text",
+    "section": "4 Margin distribution rather than minimum margin"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_13",
+    "paper_id": "1812.10761v3",
+    "page": 5,
+    "text": "[4.1 Error-resilience assumptions] Here we formalize the error-resilience properties for deep neural networks. Arora et al. [Aro+18] show that if we inject a scaled Gaussian noise to the input of deep nets, as it propagates up, the noise has rapidly decreasing effect on higher layers. This fact implies compressibility of deep nets, i.e., low rank of parameters\u2019 matrix. The empirical version of noise-sensitivity parameters are \ufb01rst proposed by Arora et al. [Aro+18]. It inspires us to bound the perturbation caused by Gaussian noise with the validation- based version of noise-sensitivity parameters below. Assumption 4.1. (Layer Cushion). The layer cushion of layer i is de\ufb01ned to be largest number \u00b5i such that for any validation data x \u2208S\u2032: \u00b5i\u2225Wi\u2225F \u2225\u03c6(xi\u22121)\u22252 \u2264\u2225xi\u22252. (2) Assumption 4.2. (Interlayer Cushion). For any two layers i < j, we de\ufb01ne the interlayer cushion \u00b5i,j, as the largest number such that for any validation data x \u2208S\u2032: \u00b5i,j\u2225Ji,j xi \u2225F \u2225\u03c6(xi\u22121)\u22252 \u2264\u2225xj\u22252. (3) 4 Furthermore, for any layer i we de\ufb01ne the minimal interlayer cushion as \u00b5i\u2192= mini\u2264j\u2264L \u00b5i,j = min{ 1 \u221a\u03c1, mini\u2264j\u2264L \u00b5i,j}. For any two layer i < j, denote by Mi,j the operator for composition of these layers and Ji,j x be the Jacobian matrix (the partial derivative) of this operator at input x. Therefore, we have xj = Mi,j(xi). Furthermore, since the activation functions are ReLU (hence piece-wise linear), we have Mi,j(xi) = Ji,j xi xi. Assumption 4.3. (Interlayer Smoothness). For any two layers i < j, we de\ufb01ne the interlayer smooth- ness \u03c1\u03b4 as the smallest number such that with probability 1 \u2212\u03b4 over noise \u03b7 for any validation data x \u2208S\u2032: \u2225Mi,j(xi + \u03b7) \u2212Ji,j xi (xi + \u03b7)\u2225\u2264\u2225\u03b7\u2225\u2225xj\u2225",
+    "token_count": 503,
+    "type": "text",
+    "section": "4.1 Error-resilience assumptions"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_14",
+    "paper_id": "1812.10761v3",
+    "page": 6,
+    "text": "[4.1 Error-resilience assumptions] \u2225Mi,j(xi + \u03b7) \u2212Ji,j xi (xi + \u03b7)\u2225\u2264\u2225\u03b7\u2225\u2225xj\u2225 \u03c1\u03b4\u2225xi\u2225 (4) For a single layer, \u03c1\u03b4 captures the ratio of input/weight alignment to noise/weight alignment. Arora et al. [Aro+18] show that the interlayer smoothness is indeed good: 1/\u03c1\u03b4 is a small constant. The next two conditions qualify a common appearance: if the input in the activation and margin calculations is well-distributed and the calculations do not correlate with the magnitude of the input, then one would expect that, the effect of applying activation at any layer and margin at last layer is to decrease the norm of the vector by at most some small constant factor, i.e., c and \u03b1. Assumption 4.4. (Activation Contraction). The activation contraction c is de\ufb01ned as the smallest num- ber such that for any layer i and any validation data x \u2208S\u2032: c\u2225\u03c6(xi)\u22252 \u2265\u2225xi\u22252. (5) Assumption 4.5. (Margin Contraction). The margin contraction \u03b1 is de\ufb01ned as the smallest number such that for any validation data x \u2208S\u2032: \u03b1\u2225\u03b3h(x, y)\u22252 \u2265\u2225xd\u22252. (6) In this paper, we only use the noise-sensitivity parameters in Assumptions 4.1 - 4.5 as descriptions of error-resilience properties, from which the margin distribution term of our bound is derived. Therefore, we just need estimate these parameters based on validation data to show the magnitude of our bound rather than optimizing these parameters in the training process like Arora et al. [Aro+18] did.",
+    "token_count": 383,
+    "type": "text",
+    "section": "4.1 Error-resilience assumptions"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_15",
+    "paper_id": "1812.10761v3",
+    "page": 6,
+    "text": "[4.2 Existed results] In the deep learning theory community, great efforts have been made to explain why over-parameterized deep neural networks can success, which is contrary to the classical VC dimension analysis [BMM98; HLM17]. Bartlett, Foster, and Telgarsky [BFT17] and Neyshabur, Bhojanapalli, and Srebro [NBS18] made an important stride by showing minimum margin based bounds for multi-layer neural networks. These bounds do not depend directly on the number of parameters of the network but depends on the normalized minimum margin. Theorem 4.6 provides a uni\ufb01ed description of these bound. The only difference between them lies in the value of constants and the type of norms. Theorem 4.6. [BFT17; NBS18] For any d, \u03c1 > 0 and \u2225x\u22252 \u2264B, let fw : X \u2192Rk be a d-layer feed- forward network with ReLU activation. Then, for any \u03b4 > 0, with probability \u22651 \u2212\u03b4 over a training set of size m, for any w = {W1, W2, . . . , Wd}, we have: L0 (fw) \u2264bL\u03b3 (fw) + O \uf8eb \uf8ec \uf8ec \uf8ed v u u tB2d2\u03c1 ln(dh)\u03a0d i=1 \u2225Wi\u22252 2 Pd i=1 \u2225Wi\u22252 F \u2225Wi\u22252 2 + ln dm \u03b4 \u03b32m \uf8f6 \uf8f7 \uf8f7 \uf8f8, (7) where L0(\u00b7) is the 0-1 loss, bL\u03b3(\u00b7) = PrS [\u03b3h(x, y) \u2264\u03b3] is the empirical estimation of \u03b3-margin loss and O(\u00b7) describes the limiting behavior of a function. 5 Based on this margin theory view, Arora et al. [Aro+18] provide an improved bound by considering the compressibility of deep nets as follows: Theorem 4.7. [Aro+18] For any d > 0, let fw : X \u2192Rk be a d-layer feed-forward network with ReLU activation.",
+    "token_count": 469,
+    "type": "text",
+    "section": "4.2 Existed results"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_16",
+    "paper_id": "1812.10761v3",
+    "page": 7,
+    "text": "[4.2 Existed results] [Aro+18] provide an improved bound by considering the compressibility of deep nets as follows: Theorem 4.7. [Aro+18] For any d > 0, let fw : X \u2192Rk be a d-layer feed-forward network with ReLU activation. Then, for any \u03b4 > 0, with probability \u22651 \u2212\u03b4 over a training set of size m, for any w = {W1, W2, . . . , Wd}, we have: L0 (fw) \u2264bL\u03b3 (fw) + O \uf8eb \uf8ec \uf8ed v u u tc2d2 maxx\u2208S \u2225fw(x)\u22252 2 Pd i=1 1 \u00b52 i \u00b52 i\u2192 \u03b32m \uf8f6 \uf8f7 \uf8f8 (8) where \u00b5i, \u00b5i\u2192, c, \u03b1 are layer cushion, interlayer cushion, activation contraction and interlayer smooth- ness de\ufb01ned in Assumptions 4.1, 4.2, 4.4 and 4.5 respectively These existed results follow the traditional margin theory, so they only focus on the minimum margin \u03b3. Because they lack the description of the entire margin distribution, they can only take the minimum margin \u03b3 as the optimization target to improve the generalization performance. These methods ignore the information of the entire margin distribution. In the next subsection, we expect to prove a bound related to the entire margin distribution, so as to inspire us to directly optimize margin distribution for improving the generalization performance for DNNs.",
+    "token_count": 329,
+    "type": "text",
+    "section": "4.2 Existed results"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_17",
+    "paper_id": "1812.10761v3",
+    "page": 7,
+    "text": "[4.3 Main results] We begin with an intuitive comparison of the minimum margin based classi\ufb01er and the margin distribu- tion based classi\ufb01er. Figure 1(a) shows that maximizing the minimum margin will make the classi\ufb01er easy to be misled by a small number of samples, thus ignoring the distribution information of samples, while the margin distribution based classi\ufb01er considers the mean and variance of samples and general- izes better. (a) The minimum margin based classi- \ufb01er (red line) and the margin distribution based classi\ufb01er (black line). The blue triangle and green square represent the two classes of instances, while the dotted ellipses represent their underlying distri- bution. \ud835\udc5f\ud835\udc5f \ud835\udc5f\ud835\udc5f+ \ud835\udf03\ud835\udf03 \ud835\udc5f\ud835\udc5f\u2212\ud835\udf03\ud835\udf03 \ud835\udefe\ud835\udefe\u210e \ud835\udc3f\ud835\udc3f\ud835\udc5f\ud835\udc5f,\ud835\udf03\ud835\udf03 confidence zone overfitting zone underfitting zone misclassified zone \ud835\udefe\ud835\udefe\ud835\udc64\ud835\udc64 \ud835\udefe\ud835\udefe\ud835\udc64\ud835\udc64+\ud835\udc62\ud835\udc62 \ud835\udefe\ud835\udefe\ud835\udc64\ud835\udc64 \ud835\udefe\ud835\udefe\ud835\udc64\ud835\udc64+\ud835\udc62\ud835\udc62 0 1 (b) The (r, \u03b8)-margin distribution loss function (red line). The green dotted lines represent the con\ufb01dence area of margins, which has zero loss. Lemma 4.10 shows that the perturbation caused by u (blue ar- row) is related to the generalization error. \ud835\udefe\u210e \u2113\ud835\udc5f,\ud835\udf03 0 1 \ud835\udc5f \ud835\udc5f+ \ud835\udf03 \ud835\udc5f\u2212\ud835\udf03 (c) The convex margin distribution loss function (red line). This convex func- tion is used as an alternative function of (r, \u03b8)-margin distribution loss func- tion, so that the deep neural networks can optimize the margin distribution through SGD algorithm. Figure 1: Illustration of the margin distribution analysis and loss functions. In order to utilize the mean and variance information into the theoretical analysis, we design a new margin loss, which uses r to adjust the mean of margin and \u03b8 to adjust the variance of margin.",
+    "token_count": 490,
+    "type": "text",
+    "section": "4.3 Main results"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_18",
+    "paper_id": "1812.10761v3",
+    "page": 8,
+    "text": "[4.3 Main results] Figure 1: Illustration of the margin distribution analysis and loss functions. In order to utilize the mean and variance information into the theoretical analysis, we design a new margin loss, which uses r to adjust the mean of margin and \u03b8 to adjust the variance of margin. For any parameter r > \u03b8 > 0, we can de\ufb01ne a (r, \u03b8)-margin distribution loss function (see Figure 1(b)), which penalizes h with a cost of 1 when it predicts x with a margin smaller than r \u2212\u03b8, but also penalizes h 6 when it predicts x with a margin larger than r + \u03b8. The margin distribution bound is presented in terms of this loss function, which is formally de\ufb01ned as follows. De\ufb01nition 4.8. (Expected margin distribution loss function). For any r > \u03b8 > 0, the (r, \u03b8)-margin loss is the function Lr,\u03b8(\u00b7) de\ufb01ned for all h \u2208H as: Lr,\u03b8(h) = Pr D [\u03b3h(x, y) \u2264r \u2212\u03b8] + Pr D [\u03b3h(x, y) > r + \u03b8] . (9) Intuitively, our (r, \u03b8)-margin distribution loss function looks for a classi\ufb01er h which forces as many data points as possible into the zero-loss band (r \u2212\u03b8 \u2264\u03b3h(x, y) < r + \u03b8). Therefore, we let r \u2243 ED[\u03b3h(x, y)], \u03b82 \u2243VarD[\u03b3h(x, y)], which implies that the expected margin is larger than the standard deviation. Actually, \u03b8 just need to be a second-order statistic, so we can re-scale \u03b82 = a\u00b7VarD[\u03b3h(x, y)] to satisfy r > \u03b8. In this way, the (r, \u03b8)-margin distribution loss is a surrogate loss function. In particular, for r = \u03b8 and \u03b8 \u2192\u221e, the zero-loss band is the positive area (\u03b3h(x, y) > 0) and Lr,\u03b8 corresponds to the 0-1 loss L0. Let bLr,\u03b8(fw) be the empirical estimate of the expected margin distribution loss.",
+    "token_count": 479,
+    "type": "text",
+    "section": "4.3 Main results"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_19",
+    "paper_id": "1812.10761v3",
+    "page": 8,
+    "text": "[4.3 Main results] Let bLr,\u03b8(fw) be the empirical estimate of the expected margin distribution loss. So we also denote the expected risk and the empirical risk as L0(fw) and bL0(fw), which are bounded between 0 and 1. We begin with bounding the change of output caused by the noise on the classi\ufb01er u with the noise- sensitivity parameters and the statistics of margin distribution: Lemma 4.9. Let fw : X \u2192Rk be a d-layer network. For any d > 0, and vec({Ui}d i=1) = (U1, U2, . . . , Ud) is a vector of perturbation parameters with Ui = \u03b2i\u2225Wi\u2225F , and \u03b2 = vec({\u03b2i}d i=1) = (\u03b21, \u03b22, . . . , \u03b2d) is a vector of random vectors with E[\u03b2\u03b2\u22a4] = \u03c32I, the change of the output of the network can be bounded with a \ufb01xed probability (\u03b4 = 1/2): max x\u2208X |fw+u(x) \u2212fw(x)|2 2 \u2264O d X i=1 d\u03b12c2\u03c32(r + \u03b8)2 \u00b52 i \u00b52 i\u2192 ! . (10) The result shows that the perturbation caused by u increases with the variance \u03c32 is related to the outermost edge of margin distribution r + \u03b8, that is, the right green dotted line in Figure 1(b). The next Lemma shows that we can bound the generalization gap through a Kullback-Leibler divergence term, if we can guarantee that the perturbation caused by u is smaller than r\u2212\u03b8 8 with a constant probability. Therefore, the allowable value of \u03c32 under the (r, \u03b8)-margin distribution assumption is consistent with the intuitive understanding (see Figure 3), i.e., \u03c32 \u221dr\u2212\u03b8 r+\u03b8 = 1\u2212\u03bb 1+\u03bb, where \u03bb = \u03b8/r \u2208(0, 1). When the margin distribution is more compact (smaller \u03bb), the larger noise \u03c32 can be allowed, that is, it is not easy to cause misclassi\ufb01cation. When the margin distribution is more loose (larger \u03bb), even a small noise have misclassi\ufb01cation risk. Lemma 4.10.",
+    "token_count": 504,
+    "type": "text",
+    "section": "4.3 Main results"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_20",
+    "paper_id": "1812.10761v3",
+    "page": 8,
+    "text": "[4.3 Main results] When the margin distribution is more loose (larger \u03bb), even a small noise have misclassi\ufb01cation risk. Lemma 4.10. Let fw : X \u2192Rk be any predictor with parameters w, and P be any distribution on the parameters that is independent of the training data. Then, for any r > \u03b8 > 0, \u03b4 > 0, with probability at least 1 \u2212\u03b4 over the training set of size m, for any w, and any random perturbation u s.t. Pru \u0002 maxx\u2208X |fw+u(x) \u2212fw(x)|2 < r\u2212\u03b8 8 \u0003 \u22651 2, we have: L0(fw) \u2264bLr,\u03b8(fw) + 4 s DKL(w + u\u2225P) + ln 6m \u03b4 m \u22121 . (11) The detailed proof is presented in Section 5.2. This Lemma improves the result of Neyshabur, Bhojanapalli, and Srebro [NBS18, Lemma 1], especially using two parameters \u03b8, r to describe the entire margin distribution instead of using one parameter \u03b3 to describe the minimum margin. Based on this result, we can derive the following generalization bound, with proof deferred to Section 5.3 showing that the Kullback-Leibler divergence term is inversely proportional to \u03c32. 7 Theorem 4.11. For any d, \u03c1 > 0, let fw : X \u2192Rk be a d-layer feed-forward network with ReLU activation. Then, for any \u03b4 > 0, with probability \u22651 \u2212\u03b4 over a training set of size m, for any w, we have: L0(fw) \u2264bLr,\u03b8(fw) + O \uf8eb \uf8ec \uf8ec \uf8ed v u u t \u0010 1+\u03bb 1\u2212\u03bb \u00112 \u0010Pd i=1 d\u03b12c2 \u00b52 i \u00b52 i\u2192 \u0011 + ln 6m \u03b4 m \uf8f6 \uf8f7 \uf8f7 \uf8f8. (12) where the margin ratio is de\ufb01ned by \u03bb = \u03b8/r.",
+    "token_count": 460,
+    "type": "text",
+    "section": "4.3 Main results"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_21",
+    "paper_id": "1812.10761v3",
+    "page": 9,
+    "text": "[4.3 Main results] \u0011 + ln 6m \u03b4 m \uf8f6 \uf8f7 \uf8f7 \uf8f8. (12) where the margin ratio is de\ufb01ned by \u03bb = \u03b8/r. We prove an upper bound on generalization gap related to the margin ratio term, where \u03bb is a pa- rameter denoting the ratio of the margin standard deviation \u03b8 to the expected margin r over the un- derlying distribution, and the error-resilience term relies on the noise sensitivity [Aro+18] quanti\ufb01ed by \u00b5i, \u00b5i\u2192, c, \u03b1 (See Assumptions 4.1, 4.2, 4.4 and 4.5). Theorem 4.11 states that the entire margin distribution has much leverage in generalization performance rather than the minimum margin. Specif- ically, restricting a smaller \u03bb (larger r and smaller \u03b8) can effectively control the capacity of models, so as to reduce the risk of over\ufb01tting. It inspires us that optimizing margin distribution can get better generalization performance than the traditional minimum margin maximization algorithm. 150 175 200 225 250 275 Epoch 0.18 0.20 0.22 0.24 0.26 Error bound of Arora et al. [1] bound of our paper generalization error Figure 2: Comparing our bound and [1] to empirical generalization error during training. All bounds are rescaled to be within the same range as the generalization error together. Discussion. The main difference between Arora et al. [Aro+18] and our paper: Arora et al. [Aro+18] proved that the generalization performance of deep neural network is related to the sparsity of its pa- rameters, focusing on how to compress the parameters of the trained model. Our paper studies the relationship between DNN generalization performance and margin distribution under the condition that DNN parameters is sparsity, focusing on optimizing margin distribution during training. Figure 2 shows that the improvement of our bound relative to Arora et al. [Aro+18] (the shaded part in the \ufb01gure) is be- cause the margin ratio will gradually decrease during the training process. The main difference between Jiang et al. [Jia+19] and our paper: Jiang et al. [Jia+19] conjectured that the generalization performance of DNN may be related to the interval distribution.",
+    "token_count": 507,
+    "type": "text",
+    "section": "4.3 Main results"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_22",
+    "paper_id": "1812.10761v3",
+    "page": 10,
+    "text": "[4.3 Main results] The main difference between Jiang et al. [Jia+19] and our paper: Jiang et al. [Jia+19] conjectured that the generalization performance of DNN may be related to the interval distribution. The correlation between generalization and R2 [GS01] is calculated experimentally, and no theoretical proof is given. Our paper proves theoretically that the generalization performance of DNNs can be bound by the margin ratio and gives the improved algorithm. 8 \ud835\udf06 1 \ud835\udf0e2 0 1 (a) \u03c32 \u221d \u0010 1\u2212\u03bb 1+\u03bb \u00112 . \ud835\udc96 (b) Fixed r, larger \u03b8, larger \u03bb, smaller \u03c32. \ud835\udc96 (c) Fixed r, smaller \u03b8, smaller \u03bb, larger \u03c32. Figure 3: Illustration of the relationship between margin distribution and allowable perturbation.",
+    "token_count": 181,
+    "type": "text",
+    "section": "4.3 Main results"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_23",
+    "paper_id": "1812.10761v3",
+    "page": 10,
+    "text": "[5 Proofs] In this section, we provide the detailed proofs for the main theorem and lemmas. First, we present a useful lemma as follows: Lemma 5.1. Let Q be a probability distribution over the reals. For any random variable v, v1, v2, . . . , vm\u2032 \u223c Q identically and independently (i.i.d.), we have Pr v\u223cQ \u0014 v \u2265 max v1,...,vm\u2032\u223cQ{v1, v2, . . . , vm\u2032} \u0015 = 1 m\u2032 + 1. (13) Proof of Lemma 5.1: Let the Cumulative Distribution Function (CDF) and Probability Density Function (PDF) of random variable v be F(x) and f(x), and we denote the maximum of a set of m\u2032 random variables by v(m\u2032) = maxv1,...,vm\u2032\u223cQ{v1, v2, . . . , vm\u2032}. Then Pr v1,...,vm\u2032\u223cQ h v(m\u2032) \u2264x i (14) = Pr v1,...,vm\u2032\u223cQ [(v1 \u2264x) \u2227\u00b7 \u00b7 \u00b7 \u2227(vm\u2032 \u2264x)] (15) = Pr Q [v1 \u2264x] \u00d7 \u00b7 \u00b7 \u00b7 \u00d7 Pr Q [vm\u2032 \u2264x] = F m\u2032(x). (16) In other word, the CDF and PDF of the minimum v(m\u2032) are F m\u2032(x) and m\u2032F m\u2032\u22121(x)f(x). Then we can use the minimum value of the sample\u2019s set to bound the random variable v with a probability m\u2032 m\u2032+1, which converges to 1 with a rate O(1/m\u2032): Pr v,v1,...,vm\u2032\u223cQ h v \u2264v(m\u2032)i (17) = Pr v,v1,...,vm\u2032\u223cQ h v \u2212v(m\u2032) \u22640 i (18) = ZZ x\u2264y f(x)F m\u2032\u22121(y)f(y) dx dy (19) = Z +\u221e \u2212\u221e m\u2032F m\u2032\u22121(y)f(y) dy Z y \u2212\u221e f(x) dx (20) = Z +\u221e \u2212\u221e m\u2032F m\u2032(y)f(y) dy (21) =m\u2032F m\u2032+1(y) |+\u221e \u2212\u221e\u2212 Z +\u221e",
+    "token_count": 509,
+    "type": "text",
+    "section": "5 Proofs"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_24",
+    "paper_id": "1812.10761v3",
+    "page": 11,
+    "text": "[5 Proofs] \u2212\u221e f(x) dx (20) = Z +\u221e \u2212\u221e m\u2032F m\u2032(y)f(y) dy (21) =m\u2032F m\u2032+1(y) |+\u221e \u2212\u221e\u2212 Z +\u221e \u2212\u221e m\u20322F m\u2032(y)f(y) dy. (22) 9 According to Eq. (21) and Eq. (22), we have Pr v,v1,...,vm\u2032\u223cQ h v \u2264v(m\u2032)i = m\u2032 m\u2032 + 1. (23) 5.1 Proof of Lemma 4.9 We begin with a lemma as follows: Lemma 5.2. For any layer i, the point-wise compressibility of the layer-wise parameters can holds with a probability 1 \u2212 1 m\u2032+1 over x \u2208D as follows: \u00b5i\u2225Wi\u2225F \u2225\u03c6(xi\u22121)\u22252 \u2264\u2225xi\u22252, (24) \u00b5i,j\u2225Ji,j xi \u2225F \u2225\u03c6(xi\u22121)\u22252 \u2264\u2225xj\u22252, (25) \u2225Mi,j(xi + \u03b7) \u2212Ji,j xi (xi + \u03b7)\u2225\u2264\u2225\u03b7\u2225\u2225xj\u2225 \u03c1\u03b4\u2225xi\u2225 (26) c\u2225\u03c6(xi)\u22252 \u2265\u2225xi\u22252, (27) \u03b1\u2225\u03b3h(x, y)\u22252 \u2265\u2225xd\u22252, (28) where m\u2032 is the size of the validation set. Proof of Lemma 5.2: According the independence between S and S\u2032, we can regard the noise-sensitivity parameters 1 \u00b5i , 1 \u00b5i,j , c and \u03b1 as random variables over reals relying on the randomness of variable x \u2208S\u2032. Then, the cushion parameters de\ufb01ned in Assumptions 4.1, 4.2, 4.3, 4.4 and 4.5 can be interpreted as choosing the maximum of multiple independent samples. We \ufb01rst prove Lemma 5.1 on the tail of a random variable v \u223cQ by choosing the maximum of multiple independent samples of the random vari- able.",
+    "token_count": 482,
+    "type": "text",
+    "section": "5 Proofs"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_25",
+    "paper_id": "1812.10761v3",
+    "page": 11,
+    "text": "[5 Proofs] We \ufb01rst prove Lemma 5.1 on the tail of a random variable v \u223cQ by choosing the maximum of multiple independent samples of the random vari- able. Speci\ufb01cally, using the following simple lemma based on the distribution of the maximum, we can guarantee the point-wise compressibility of the learned parameters over the underlying data distribution D with a high probability by calculating the maximum of the empirical dataset, i.e., 1 \u00b5i , 1 \u00b5i,j , c and \u03b1. Proof of Lemma 4.9: First, we need to bound the perturbation of linear operator caused by injecting a scaled Gaussian noise U = \u03b2\u2225W \u2225F , E[\u03b2\u03b2\u22a4] = \u03c3I. For any \ufb01xed vectors a, v, we have E\u03b2\u2225a\u22a4(W + U)v \u2212a\u22a4W v\u22252 = E\u03b2\u2225v\u22252\u2225a\u22a4UU \u22a4a\u22252 = E\u03b2\u2225W \u2225F \u2225v\u22252\u2225a\u22a4\u03b2\u03b2\u22a4a\u22252 (29) = \u03c3\u2225W \u2225F \u2225a\u22252\u2225v\u22252. (30) According the Markov inequality, we have Pr \u03b2 h \u2225a\u22a4(W + U)v \u2212a\u22a4W v\u22252 \u2265\u03c3 \u221a d/ \u221a \u03b4\u2225W \u2225F \u2225a\u22252\u2225v\u22252 i \u2264 \u03c32\u2225W \u22252 F \u2225a\u22252 2\u2225v\u22252 2 (d\u03c32/\u03b4)\u2225W \u22252 F \u2225a\u22252 2\u2225v\u22252 2 = \u03b4 d. (31) Now, we will bound the perturbation of the d-layer deep nets by induction. For any layer i \u22650, let xj be the output at layer j with original net and bxj i be the output at layer j if the weights W1, . . . , Wi in the \ufb01rst layers are replaced with W1 + U1, . . . , Wi + Ui. The induction hypothesis is then following: 10 Consider any 0 < \u03f5 \u22641, the following is true with probability 1 \u2212i\u03b4",
+    "token_count": 501,
+    "type": "text",
+    "section": "5 Proofs"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_26",
+    "paper_id": "1812.10761v3",
+    "page": 12,
+    "text": "[5 Proofs] The induction hypothesis is then following: 10 Consider any 0 < \u03f5 \u22641, the following is true with probability 1 \u2212i\u03b4 d over W1 + U1, . . . , Wi + Ui for any j \u2265i: \u2225bxj i \u2212xj\u22252 2 \u2264 i X l=1 c2d\u03c32 \u03b4\u00b52 l \u00b52 l\u2192 \u2225xj\u22252 2. (32) For the base case i = 0, since we are not perturbing the input, the inequality is trivial. Now assuming that the induction hypothesis is true for i \u22121, we consider what happens at layer i. \u2225bxj i \u2212xj\u22252 2 = \u2225(bxj i \u2212bxj i\u22121) + (bxj i\u22121 \u2212xj)\u22252 2 \u22642\u2225(bxj i \u2212bxj i\u22121)\u22252 2 + 2\u2225bxj i\u22121 \u2212xj\u22252 2 (33) The second term in Eq. (33) can be bounded by Pi\u22121 l=1 c2\u03c32 \u00b52 l \u00b52 l\u2192\u2225xj\u22252 2 by induction hypothesis. There- fore, it is enough to show that the \ufb01rst term in Eq. (33) is bounded by c2\u03c32 \u00b52 i \u00b52 i\u2192\u2225xj\u22252 2. We decompose the error into two error terms one of which corresponds to the error propagation through the network if activation were \ufb01xed and the other one is the error caused by change in the activations: \u2225(bxj i \u2212bxj i\u22121)\u2225 (34) = \u2225Mi,j((Wi + Ui)\u03c6(bxi\u22121)) \u2212Mi,j(Wi\u03c6(bxi\u22121))\u2225 (35) = \u2225Mi,j((Wi + Ui)\u03c6(bxi\u22121)) \u2212Mi,j(Wi\u03c6(bxi\u22121)) + Ji,j xi (U i\u03c6(bxi\u22121)) \u2212Ji,j xi (U i\u03c6(bxi\u22121))\u2225 (36) \u2264\u2225Ji,j xi (U i\u03c6(bxi\u22121))\u2225+ \u2225Mi,j((Wi + Ui)\u03c6(bxi\u22121))",
+    "token_count": 496,
+    "type": "text",
+    "section": "5 Proofs"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_27",
+    "paper_id": "1812.10761v3",
+    "page": 12,
+    "text": "[5 Proofs] \u2264\u2225Ji,j xi (U i\u03c6(bxi\u22121))\u2225+ \u2225Mi,j((Wi + Ui)\u03c6(bxi\u22121)) \u2212Mi,j(Wi\u03c6(bxi\u22121)) \u2212Ji,j xi (U i\u03c6(bxi\u22121))\u2225. (37) The \ufb01rst term in Eq. (37) is bounded by: \u2225Ji,j xi U i\u03c6(bxi\u22121)\u22252 (38) \u2264( \u221a d\u03c3/ \u221a 6\u03b4)\u2225Ji,j xi \u22252\u2225Wi\u2225F \u2225\u03c6(bxi\u22121)\u22252 (39) \u2264( \u221a d\u03c3/ \u221a 6\u03b4)\u2225Ji,j xi \u22252\u2225Wi\u2225F \u2225bxi\u22121\u22252 (40) \u2264( \u221a d\u03c3/ \u221a 3\u03b4)\u2225Ji,j xi \u22252\u2225Wi\u2225F \u2225xi\u22121\u22252 (41) \u2264(c \u221a d\u03c3/ \u221a 3\u03b4)\u2225Ji,j xi \u22252\u2225Wi\u2225F \u2225\u03c6(xi\u22121)\u22252 (42) \u2264(c \u221a d\u03c3/ \u221a 3\u03b4\u00b5i)\u2225Ji,j xi \u22252\u2225Wi\u03c6(xi\u22121)\u22252 (43) \u2264(c \u221a d\u03c3/ \u221a 3\u03b4\u00b5i\u00b5i\u2192)\u2225xj\u22252. (44) where Equation (38) is bounded by Eq. (31), Equation (39) is bounded by Lipschitzness of the activation function, Equation (40) is bounded by inductive hypothesis, Equation (41) is bounded by activation contraction, Equation (42) is bounded by layer cushion, and Equation (44) is bounded by interlayer cushion. The second term in Eq. (37) can be bounded as: \u2225Mi,j((Wi + Ui)\u03c6(bxi\u22121)) \u2212Mi,j(Wi\u03c6(bxi\u22121)) \u2212Ji,j xi (U i\u03c6(bxi\u22121))\u22252 (45) = \u2225(Mi,j \u2212Ji,j xi )((Wi + Ui)\u03c6(bxi\u22121)) \u2212(Mi,j \u2212Ji,j xi )(Wi\u03c6(bxi\u22121))\u22252 (46) 11",
+    "token_count": 512,
+    "type": "text",
+    "section": "5 Proofs"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_28",
+    "paper_id": "1812.10761v3",
+    "page": 13,
+    "text": "[5 Proofs] = \u2225(Mi,j \u2212Ji,j xi )((Wi + Ui)\u03c6(bxi\u22121)) \u2212(Mi,j \u2212Ji,j xi )(Wi\u03c6(bxi\u22121))\u22252 (46) 11 = \u2225(Mi,j \u2212Ji,j xi )((Wi + Ui)\u03c6(bxi\u22121))\u22252 + \u2225(Mi,j \u2212Ji,j xi )(Wi\u03c6(bxi\u22121))\u22252. (47) Both terms in Eq. (47) can be bounded using Assumption 4.3. By notations we \ufb01nd W i\u03c6(bxi\u22121) = bxi i\u22121. By induction hypothesis, we have that \u2225W i\u03c6(bxi\u22121) \u2212xi\u22252 2 \u2264Pi\u22121 l=1 c2d\u03c32 \u03b4\u00b52 l \u00b52 l\u2192\u2225xi\u22252 2. Now by inter- layer smoothness property, \u2225(Mi,j\u2212Ji,j xi )(W i\u03c6(bxi\u22121)\u22252 2 \u2264 Pi\u22121 l=1 c2d\u03c32 \u03b4\u00b52 l \u00b52 l\u2192 \u2225xj\u2225 \u03c1\u03b4 \u2264(Pi\u22121 l=1 c2d\u03c32 \u03b4\u00b52 l \u00b52 l\u2192)\u2225xj\u22252 2/(3d) \u2243 i\u22121 3d c2d\u03c32 \u03b4\u00b52 i \u00b52 i\u2192\u2225xj\u22252 2. Similar to this term, \u2225(Mi,j\u2212Ji,j xi )((W i+Ui)\u03c6(bxi\u22121))\u2225\u2264(Pi l=1 c2d\u03c32 \u03b4\u00b52 l \u00b52 l\u2192)\u2225xj\u2225/(3d) \u2243 i 3d c2d\u03c32 \u03b4\u00b52 i \u00b52 i\u2192\u2225xj\u22252 2. Putting everything together completes the induction with probability at least 1 \u2212\u03b4 (if i = d). Instead of assuming that the input domain X is bounded by a constant B, we assume that the input boundary is relative to the expected value which implies the data-distribution information: maxx \u2225xd\u22252 \u2264 O(ED\u2225xd\u22252).",
+    "token_count": 482,
+    "type": "text",
+    "section": "5 Proofs"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_29",
+    "paper_id": "1812.10761v3",
+    "page": 13,
+    "text": "[5 Proofs] Instead of assuming that the input domain X is bounded by a constant B, we assume that the input boundary is relative to the expected value which implies the data-distribution information: maxx \u2225xd\u22252 \u2264 O(ED\u2225xd\u22252). According to the margin contraction property, we can use the \ufb01rst- and second-statistics of the margin in the last layer ED[\u03b3h(x, y)] = r, VarD[\u03b3h(x, y)] = \u03b82 to bound the perturbation instead of the worst situation: max x \u2225xd\u22252 2 \u2264O(ED\u2225xd\u22252 2) \u2264O(\u03b12ED\u2225\u03b3h(x, y)\u22252 2) (48) \u2264O(\u03b12(r2 + \u03b82)) \u2264O(\u03b12 (r + \u03b8)2) (49) Connecting these two inequalities we prove that the equality holds with a probability at least 1/2: |fw+u(x) \u2212fw(x)|2 2 \u2264O d X i=1 d\u03b12c2(r + \u03b8)2\u03c32 \u00b52 i \u00b52 i\u2192 ! . (50) 5.2 Proof of Lemma 4.10 Proof of Lemma 4.10: Let w\u2032 = w +u, Let Sw be the set of perturbations with the following property: Sw \u2286 \u001a w\u2032 \f\f\f\f max x\u2208X |fw\u2032(x) \u2212fw(x)|2 < r \u2212\u03b8 8\u221a\u03c1 \u001b , (51) then we will have maxx\u2208X |fw\u2032(x) \u2212fw(x)|\u221e< \u221a\u03c1 maxx\u2208X |fw\u2032(x) \u2212fw(x)|2 < r\u2212\u03b8 8 . Let q be the probability density function over the parameters w\u2032. We construct a new distribution \u02dcQ over predictors f \u02dc w where \u02dcw is restricted to Sw with the probability density function: \u02dcq( \u02dcw) = 1 Z ( q( \u02dcw) \u02dcw \u2208Sw 0 otherwise (52) According to the lemma assumption, we have Z = P [w\u2032 \u2208Sw] \u22651",
+    "token_count": 476,
+    "type": "text",
+    "section": "5 Proofs"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_30",
+    "paper_id": "1812.10761v3",
+    "page": 14,
+    "text": "[2 Therefore, we can bound the change of the margins for any instance:] max i,j\u2208[k],x\u2208X |(|f \u02dc w(x)[i] \u2212f \u02dc w(x)[j]|) \u2212(|fw(x)[i] \u2212fw(x)[j]|)| < r \u2212\u03b8 2 (53) Here we de\ufb01ne a perturbed loss function as: L\u2032 r,\u03b8(h) = Pr D \u0014 \u03b3h(x, y) \u2264r \u2212\u03b8 2 \u0015 + Pr D \u0014 \u03b3h(x, y) > r + \u03b8 + r \u2212\u03b8 2 \u0015 . (54) 12 We can get the following: L0 (fw) \u2264L\u2032 r,\u03b8 (f \u02dc w) (55) bL\u2032 r,\u03b8 (f \u02dc w) \u2264bLr,\u03b8 (fw) (56) Finally, using the proof of Neyshabur, Bhojanapalli, and Srebro [NBS18, Lemma 1], with probability 1 \u2212\u03b4 over the training set we have: L0 (fw) \u2264E \u02dc w \u0002 L\u2032 r,\u03b8 (f \u02dc w) \u0003 (57) \u2264E \u02dc w h bL\u2032 r,\u03b8 (f \u02dc w) i + 2 s 2 \u0000 DKL( \u02dcw\u2225P) + ln 2m \u03b4 \u0001 m \u22121 (58) \u2264bLr,\u03b8 (fw) + 2 s 2 \u0000 DKL( \u02dcw\u2225P) + ln 2m \u03b4 \u0001 m \u22121 (59) \u2264bLr,\u03b8 (fw) + 4 s DKL (w\u2032\u2225P) + ln 6m \u03b4 m \u22121 (60) 5.3 Proof of Theorem 4.11 Proof of Theorem 4.11: Since Lemma 4.9 proves that the perturbation caused by random vector u is bounded by a term relative to the variance \u03c3, we can preset the value of \u03c3 to make the random perturbation satisfy the condition for Lemma 4.10. Bounding the Kullback-Leibler divergence term by \u2225w\u22252 2/\u2225u\u22252 2 in PAC-Bayesian theorem, we can attain the generalization bound based on a speci\ufb01c margin distribution. The proof involves chie\ufb02y two steps.",
+    "token_count": 509,
+    "type": "text",
+    "section": "2 Therefore, we can bound the change of the margins for any instance:"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_31",
+    "paper_id": "1812.10761v3",
+    "page": 14,
+    "text": "[2 Therefore, we can bound the change of the margins for any instance:] The proof involves chie\ufb02y two steps. In the \ufb01rst step we bound the maximum value of perturbation of parameters to satisfy the condition that the change of output restricted by hyper-parameters of margin r and \u03b8, using Lemma 4.9. In the second step we prove the \ufb01nal margin generalization bound through Lemma 4.10 with the value of Kullback-Leibler divergence term calculated based on the bound in the \ufb01rst step. |fw+u(x) \u2212fw(x)|2 2 \u2264O d X i=1 d\u03b12c2(r + \u03b8)2\u03c32 \u00b52 i \u00b52 i\u2192 ! = (r \u2212\u03b8 8\u221a\u03c1 )2 We can derive \u03c3 = r\u2212\u03b8 8\u03b1cd\u221a\u03c1(r+\u03b8) rPd i=1 1 \u00b52 i \u00b52 i\u2192 from the above inequality. Naturally, we can calculate the Kullback-Leibler divergence in Lemma 4.9 with the chosen distributions for P \u223cN(0, \u03c32I). DKL(w + u\u2225P) \u2264 |w|2 2|w|2|\u03b7\u03b7\u22a4|2 = 1 2\u03c32 (61) \u2264O (r + \u03b8)2 (r \u2212\u03b8)2 d X i=1 d\u03c1\u03b12c2 \u00b52 i \u00b52 i\u2192 ! (62) 13 Put it in Lemma 4.10 and let \u03bb = \u03b8/r, with probability at least 1 \u2212\u03b4 and for all w such that, we have: L0(h) \u2264bLr,\u03b8(h) + O \uf8eb \uf8ec \uf8ed s (1+\u03bb)2 (1\u2212\u03bb)2 Pd i=1 d\u03c1\u03b12c2 \u00b52 i \u00b52 i\u2192+ ln dm \u03b4 m \uf8f6 \uf8f7 \uf8f8. (63)",
+    "token_count": 406,
+    "type": "text",
+    "section": "2 Therefore, we can bound the change of the margins for any instance:"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_32",
+    "paper_id": "1812.10761v3",
+    "page": 15,
+    "text": "[6 Optimizing margin distribution measure] The generalization theory shows the importance of optimizing the margin distribution ratio \u03bb. The result inspires us to \ufb01nd a margin distribution band (r \u2212\u03b8 \u2264\u03b3h(x, y) < r + \u03b8) containing as many training samples as possible to minimize the empirical estimate loss bLr,\u03b8, but also a ratio \u03bb = \u03b8/r as small as possible to minimize the generalization gap L0(h) \u2212bLr,\u03b8(h). This type of loss function was \ufb01rst proposed by Zhang and Zhou [ZZ19] to optimize the \ufb01rst- and second-order statistics of margin distribution. We formulate a convex margin distribution loss function for DNNs: De\ufb01nition 6.1. (Convex margin distribution loss function). For a labeled sample (x, y) \u2208D, we denote its margin by \u03b3h which is de\ufb01ned as Eq. (1). We de\ufb01ne the margin distribution loss for networks (mdNet loss) as: \u2113r,\u03b8,\u03b7(h(x), y) = \uf8f1 \uf8f4 \uf8f4 \uf8f2 \uf8f4 \uf8f4 \uf8f3 (r\u2212\u03b8\u2212\u03b3h)2 (r\u2212\u03b8)2 \u03b3h \u2264r \u2212\u03b8 0 r \u2212\u03b8 < \u03b3h \u2264r + \u03b8 \u03b7(r+\u03b8\u2212\u03b3h)2 (r+\u03b8)2 \u03b3h > r + \u03b8, (64) where r is the margin mean parameter, \u03b8 is the margin variance parameter and \u03b7 is a parameter to trade off two different kinds of deviation (keeping the balance on both sides of the margin mean). Figure 1(c) shows the shape of this convex loss function. Equation (64) will produce a square loss when the margin satis\ufb01es \u03b3h \u2264r \u2212\u03b8 or \u03b3h \u2265r + \u03b8. Therefore, our margin loss function will force the zero-loss band to contain as many sample points as possible. The ratio of hyper-parameters \u03bb = \u03b8/r can control the capacity measure, which implies our measure is dependent to our speci\ufb01c learning algorithm (loss function with speci\ufb01c hyper-parameters). Since our loss function aims at \ufb01nding a decision boundary which is determined by the entire margin distribution, instead of the minority samples that have minimum margins, we name our method as margin distribution Networks (mdNet).",
+    "token_count": 495,
+    "type": "text",
+    "section": "6 Optimizing margin distribution measure"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_33",
+    "paper_id": "1812.10761v3",
+    "page": 15,
+    "text": "[7 Experiments] In Subsection 7.1, we introduce the con\ufb01guration of datasets and models. In Subsection 7.2, We design an ablation experiment to verify the superiority of our method. In Subsection 7.3, we show the corre- lation between separability of representations and margin ratio via visualization. In Subsection 7.4, we design experiments to con\ufb01rm that our method can control the capacity of deep nets. In Subsection 7.5, we discuss the in\ufb02uence of the different hyper-parameters on the test accuracy. 7.1 Con\ufb01guration Since our method only works on the loss function part of deep models and does not change the archi- tecture of deep neural networks, we can verify the effectiveness of mdNet on the classic CNNs (con- volutional neural networks) and image classi\ufb01cation benchmark datasets. We consider the following 14 architectures and datasets: a LeNet architecture for MNIST dataset [LeC+98], an AlexNet architecture [KSH12] for CIFAR-10 dataset [Kri09] and a ResNet-18 architecture [He+16] for ImageNet dataset [Rus+15]. From the literature, these datasets come pre-divided into training and testing sets, therefore in our experiments, we use them in their original format. The loss functions used for comparison in the experiments are as follows: cross-entropy loss (abbr., xent), hinge loss and soft hinge loss. Hinge loss [CV95] and soft hinge loss [Liu+16] are loss functions specially proposed to optimize the minimum margin, both of them are inspired the traditional margin theory. As for details about the architecture, we remove the weight decay [KH92], dropout [Sri+14] and batch normalization (BN) [IS15] from all the models, because the batch normalization operation and weight decay will shift the data distribution. The notable dropout technique, in which some neurons are dropped from the DNNs in each iteration, can also be viewed as an ensemble method composed of different neural networks, with different dropped neurons [BS13]. It is hard to analyze the in\ufb02uence of the ensemble structure on the margin distribution, so we remove this technique in these architectures in the experiments except to understand the contribution of the components to the whole models in the ablation study.",
+    "token_count": 500,
+    "type": "text",
+    "section": "7 Experiments"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_34",
+    "paper_id": "1812.10761v3",
+    "page": 16,
+    "text": "[7 Experiments] It is hard to analyze the in\ufb02uence of the ensemble structure on the margin distribution, so we remove this technique in these architectures in the experiments except to understand the contribution of the components to the whole models in the ablation study. For special hyper-parameters, including the expected margin parameter and margin variance param- eter for mdNet loss model, and margin parameter for hinge loss model, we perform hyper-parameter search. We hold out 5000 samples of the training set as a validation set, and use the remaining sam- ples to train models with different special hyper-parameters values on all datasets. As for the common hyper-parameters, such as learning rate and momentum, we set them as the default commonly used values in PyTorch [Pas+19] for all the models. We chose batch stochastic gradient descent as the op- timizer. We run all the experiments on four K80 GPU machines. As for the in\ufb02uence of the different hyper-parameters on the test accuracy, we discuss it empirically in Subsection 7.5.",
+    "token_count": 222,
+    "type": "text",
+    "section": "7 Experiments"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_35",
+    "paper_id": "1812.10761v3",
+    "page": 16,
+    "text": "[7.2 Ablation study] Since the optimization algorithm proposed in this paper only focuses on the improvement of loss func- tion, we design an ablation experiment to study the performance of our proposed mdnet method and the traditional benchmark loss functions under different regularizations in Table 1. The mdNet loss outper- forms the others consistently across different situations, no matter whether dropout, batch normalization or the entire dataset are used or not. The experiments are evaluated on three MNIST (LeNet), CIFAR-10 (AlexNet) and ImageNet (ResNet-18) datasets. Speci\ufb01cally, when the amount of training samples is small, the advantage of mdNet loss is signi\ufb01cant. Moreover, the mdNet loss function can cooperate with both batch normalization and dropout, achieving the best performance in Table 1, which is highlighted in bold red text. Unlike dropout and batch normalization which lack solid theoretical grounds, the mdNet loss function is inspired by the margin distribution bound in Theorem 4.11, which guides us to \ufb01nd a suitable margin ratio to restrict the model capacity and alleviate the over\ufb01tting problem ef\ufb01ciently.",
+    "token_count": 236,
+    "type": "text",
+    "section": "7.2 Ablation study"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_36",
+    "paper_id": "1812.10761v3",
+    "page": 16,
+    "text": "[7.3 Feature visualization] In this experiment, we use t-SNE method to visualize the learned representations on the last hidden layer. Figure 4(a), 4(b) and 4(c) plot the 2D t-SNE [MH08] embedding image on limited datasets, in- cluding MNIST (LeNet), CIFAR-10 (AlexNet) and 10-class ImageNet (ResNet-18). Consistently, we can \ufb01nd that the result of mdNet loss model is better than all the others, the distribution of samples which have the same label are more compact. To quantify the degree of separability of data distribution, we perform a variance decomposition on the data in the embedding space. By comparing the ratio of inter-class variance SE to intra-class variance SA in Figure 4(d), 4(e) and 4(f), we see that the mdNet loss always attain the most separable distribution among these four loss functions. Moreover, the visu- alization result is consistent with the margin distribution ratio 1/\u03bb of these four models, which means that optimizing the margin distribution (searching an appropriate margin ratio \u03bb) is helpful to attain a 15 good learned representation space. This representation features space can further alleviate the over\ufb01tting problem of deep learning, we verify empirically that a network trained with mdNet loss shows stronger clustering. Specially, Figure 4(d), 4(e) and 4(f) show the relationship between the margin ratio and test error. Moreover, Figure 5 plots the test error of mdNet and the margin ratio across the different epochs. We can see that more compact margin distribution gets better prediction performance across different models and epochs. This exhibits that optimizing margin distribution can indeed improve the learning ability of deep nets.",
+    "token_count": 362,
+    "type": "text",
+    "section": "7.3 Feature visualization"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_37",
+    "paper_id": "1812.10761v3",
+    "page": 17,
+    "text": "[7.4 Controlling capacity] The \ufb01rst two experiments have demonstrated that our mdNet can outperform other classical loss func- tions and our method can learn a more separable feature representation, as the corresponding margin ratio is also smaller. However, it leads to the last question: Can smaller margin ratio reduce the capacity of models and accelerate the convergence of general- ization gap? Let\u2019s go back to the theoretical result obtained by Theorem 4.11. The generalization gap of the model is bounded by \u039b\u03bb,w/\u221am, where the margin distribution measure \u039b\u03bb,w \u221d1+\u03bb 1\u2212\u03bb determines the worse case of generalization gap when the number of samples are equal: Generalization Gap \u2264O(\u039b\u03bb,w \u221am ). (65) Therefore, we design experiments to compare the empirical value of generalization gap with the increase of training samples under different loss functions. In Figure 6, it shows that the red dotted line representing the convergence curve of our method always convergences faster than the other lines under different datasets and models. It also demonstrates that our method can effectively control the capacity of the model by optimizing the margin distribution ratio, so that the trained model has better generalization performance. Given a \ufb01xed number of samples m, we \ufb01nd that the worst case of generalization gap is proportional to the model capacity. When m is large enough, the scale factor 1/\u221am will be close to 0, and the difference of sample complexity is not signi\ufb01cant. The advantage of optimizing margin distribution is relatively signi\ufb01cant when \u221am is relatively small. Therefore, in the right of Figure 6 (the ImageNet experiment), we specially truncate the most signi\ufb01cant result of convergence rate (form 0.1\u2030 to 5\u2030 of training set), which shows that optimizing margin distribution can control the capacity of the model even on such a complex dataset. 7.5 In\ufb02uence of the hyper-parameters Figure 7 plots the 3D surface \ufb01gure for the test accuracy on the MNIST, CIFAR-10 and ImageNet datasets varying with two hyper-parameter r and \u03b8. It shows that the ratio 1/\u03bb = r/\u03b8 (the lower surface with rainbow colors) increases with r increasing and \u03b8 decreasing.",
+    "token_count": 483,
+    "type": "text",
+    "section": "7.4 Controlling capacity"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_38",
+    "paper_id": "1812.10761v3",
+    "page": 17,
+    "text": "[7.4 Controlling capacity] It shows that the ratio 1/\u03bb = r/\u03b8 (the lower surface with rainbow colors) increases with r increasing and \u03b8 decreasing. As for the test accuracy (the upper surface with warm-cool colors), we \ufb01nd that its trend is consistent with the ratio 1/\u03bb. Therefore, the in\ufb02uence of the hyper-parameters demonstrates that our theoretical result. Within a certain range, getting a smaller ratio \u03bb through speci\ufb01c optimization (the margin distribution loss function) will effectively reduce the size of the hypothesis set for deep nets (returned by the speci\ufb01c algorithm), so as to improve the generalization ability of the learned model. In other words, the test accuracy changes consistently with the ratio of hyper-parameters (an estimation of the ratio of margin distribution). The parameter \u03b7 to trade off two different kinds of deviation (keep the balance on both sides of the margin mean) is always \ufb01xed to 0.1 in practice. 16",
+    "token_count": 206,
+    "type": "text",
+    "section": "7.4 Controlling capacity"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_39",
+    "paper_id": "1812.10761v3",
+    "page": 18,
+    "text": "[8 Conclusion] This paper proves generalization bound for deep neural networks by considering the margin distribution at the last layer instead of the minimum margin. The theoretical result inspires us to utilize a margin distribution loss function to improve the generalization performance of neural networks. Experimen- tal results show that our method can effectively control the model capacity by optimizing the margin distribution measure, so that the trained model learns more separable representations and has better gen- eralization performance. In future work, we will explore the effectiveness of regularization methods from a margin theory perspective.",
+    "token_count": 108,
+    "type": "text",
+    "section": "8 Conclusion"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_40",
+    "paper_id": "1812.10761v3",
+    "page": 18,
+    "text": "[Acknowledgement] This research was supported by the National Science Foundation of China (61921006) and the Collab- orative Innovation Center of Novel Software Technology and Industrialization. The authors would like to thank the anonymous reviewers for constructive suggestions, as well as Yi-Xiao He and Yi-He Chen for helpful discussions.",
+    "token_count": 62,
+    "type": "text",
+    "section": "Acknowledgement"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_41",
+    "paper_id": "1812.10761v3",
+    "page": 18,
+    "text": "[References] [Aro+18] Sanjeev Arora, Rong Ge, Behnam Neyshabur, and Yi Zhang. \u201cStronger Generalization Bounds for Deep Nets via a Compression Approach\u201d. In: Proceedings of the 35th Interna- tional Conference on Machine Learning. 2018, pp. 254\u2013263 (Cited on pages 1\u20136, 8). [AW19] Aharon Azulay and Yair Weiss. \u201cWhy do deep convolutional networks generalize so poorly to small image transformations?\u201d In: Journal of Machine Learning Research 20.184 (2019), pp. 1\u201325 (Cited on page 1). [BS13] Pierre Baldi and Peter J Sadowski. \u201cUnderstanding dropout\u201d. In: Advances in Neural In- formation Processing Systems 27. 2013, pp. 2814\u20132822 (Cited on page 15). [BMM98] Peter L Bartlett, Vitaly Maiorov, and Ron Meir. \u201cAlmost linear VC-dimension bounds for piecewise polynomial networks\u201d. In: Neural Computation 10.8 (1998), pp. 2159\u20132173 (Cited on page 5). [BM02] Peter L Bartlett and Shahar Mendelson. \u201cRademacher and Gaussian complexities: Risk bounds and structural results\u201d. In: Journal of Machine Learning Research 3 (2002), pp. 463\u2013 482. [BFT17] Peter L. Bartlett, Dylan J. Foster, and Matus J. Telgarsky. \u201cSpectrally-normalized margin bounds for neural networks\u201d. In: Advances in Neural Information Processing Systems 31. 2017, pp. 6241\u20136250 (Cited on pages 1\u20133, 5). [BCF13] Carlos J. Becker, C. Mario Christoudias, and Pascal Fua. \u201cNon-Linear Domain Adapta- tion with Boosting\u201d. In: Advances in Neural Information Processing Systems 26. 2013, pp. 485\u2013493 (Cited on page 3). [BE02] Olivier Bousquet and Andr\u00b4e Elisseeff. \u201cStability and generalization\u201d. In: Journal of Ma- chine Learning Research 2.Mar (2002), pp. 499\u2013526. [Bre99] Leo Breiman. \u201cPrediction Games and Arcing Algorithms\u201d.",
+    "token_count": 505,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_42",
+    "paper_id": "1812.10761v3",
+    "page": 19,
+    "text": "[References] [BE02] Olivier Bousquet and Andr\u00b4e Elisseeff. \u201cStability and generalization\u201d. In: Journal of Ma- chine Learning Research 2.Mar (2002), pp. 499\u2013526. [Bre99] Leo Breiman. \u201cPrediction Games and Arcing Algorithms\u201d. In: Neural Computation 11.7 (1999), pp. 1493\u20131517 (Cited on page 2). [Cha+15] Tsung-Han Chan, Kui Jia, Shenghua Gao, Jiwen Lu, Zinan Zeng, and Yi Ma. \u201cPCANet: A simple deep learning baseline for image classi\ufb01cation?\u201d In: IEEE Transactions on Image Processing 24.12 (2015), pp. 5017\u20135032 (Cited on page 3). 17 [Che+19] Hao Chen, Zhanfeng Mo, Zhouwang Yang, and Xiao Wang. \u201cTheoretical Investigation of Generalization Bound for Residual Networks\u201d. In: Proceedings of the 28th International Joint Conference on Arti\ufb01cial Intelligence. 2019, pp. 2081\u20132087. [CJY18] Yuansi Chen, Chi Jin, and Bin Yu. \u201cStability and convergence trade-off of iterative opti- mization algorithms\u201d. In: CoRR abs/1804.01619 (2018) (Cited on page 3). [CV95] Corinna Cortes and Vladimir Vapnik. \u201cSupport-Vector Networks\u201d. In: Machine Learning 20.3 (1995), pp. 273\u2013297 (Cited on page 15). [Din+17] Laurent Dinh, Razvan Pascanu, Samy Bengio, and Yoshua Bengio. \u201cSharp Minima Can Generalize For Deep Nets\u201d. In: Proceedings of the 34th International Conference on Ma- chine Learning. Vol. 70. 2017, pp. 1019\u20131028 (Cited on page 3). [Dru+97] Harris Drucker, Christopher J. C. Burges, Linda Kaufman, Alex J. Smola, and Vladimir Vapnik. \u201cSupport Vector Regression Machines\u201d. In: Advances in Neural Information Pro- cessing Systems 10. 1997, pp. 155\u2013161.",
+    "token_count": 489,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_43",
+    "paper_id": "1812.10761v3",
+    "page": 19,
+    "text": "[References] [Dru+97] Harris Drucker, Christopher J. C. Burges, Linda Kaufman, Alex J. Smola, and Vladimir Vapnik. \u201cSupport Vector Regression Machines\u201d. In: Advances in Neural Information Pro- cessing Systems 10. 1997, pp. 155\u2013161. [Dub+21] Abhimanyu Dubey, Vignesh Ramanathan, Alex Pentland, and Dhruv Mahajan. \u201cAdaptive Methods for Real-World Domain Generalization\u201d. In: IEEE Conference on Computer Vi- sion and Pattern Recognition. 2021, pp. 14340\u201314349 (Cited on page 3). [Els+18] Gamaleldin Elsayed, Dilip Krishnan, Hossein Mobahi, Kevin Regan, and Samy Bengio. \u201cLarge Margin Deep Networks for Classi\ufb01cation\u201d. In: Advances in Neural Information Processing Systems 31. 2018, pp. 850\u2013860. [GZ13] Wei Gao and Zhi-Hua Zhou. \u201cOn the Doubt About Margin Explanation of Boosting\u201d. In: Arti\ufb01cial Intelligence 203 (2013), pp. 1\u201318 (Cited on page 2). [Ghi+15] Muhammad Ghifary, W. Bastiaan Kleijn, Mengjie Zhang, and David Balduzzi. \u201cDomain Generalization for Object Recognition with Multi-task Autoencoders\u201d. In: IEEE Interna- tional Conference on Computer Vision. 2015, pp. 2551\u20132559 (Cited on page 3). [GS01] Stanton Glantz and Bryan Slinker. Primer of Applied Regression & Analysis of Variance, ed. McGraw-Hill, Inc., New York, 2001 (Cited on page 8). [GSS15] Ian J. Goodfellow, Jonathon Shlens, and Christian Szegedy. \u201cExplaining and Harnessing Adversarial Examples\u201d. In: 3rd International Conference on Learning Representations. 2015 (Cited on page 1). [Gor22] Marco Gori. \u201cTen Questions for a Theory of Vision\u201d. In: Frontiers in Computer Science 3 (2022), p. 701248. DOI: 10.3389/fcomp.2021.701248 (Cited on page 1).",
+    "token_count": 502,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_44",
+    "paper_id": "1812.10761v3",
+    "page": 19,
+    "text": "[References] [Gor22] Marco Gori. \u201cTen Questions for a Theory of Vision\u201d. In: Frontiers in Computer Science 3 (2022), p. 701248. DOI: 10.3389/fcomp.2021.701248 (Cited on page 1). [Gr\u00f8+19] Allan Gr\u00f8nlund, Lior Kamma, Kasper Green Larsen, Alexander Mathiasen, and Jelani Nel- son. \u201cMargin-Based Generalization Lower Bounds for Boosted Classi\ufb01ers\u201d. In: Advances in Neural Information Processing Systems 32. 2019, pp. 11940\u201311949 (Cited on page 2). [Gun+18a] Suriya Gunasekar, Jason D. Lee, Daniel Soudry, and Nathan Srebro. \u201cCharacterizing Im- plicit Bias in Terms of Optimization Geometry\u201d. In: Proceedings of the 35th International Conference on Machine Learning. Vol. 80. 2018, pp. 1827\u20131836 (Cited on page 3). [Gun+18b] Suriya Gunasekar, Jason D. Lee, Daniel Soudry, and Nati Srebro. \u201cImplicit Bias of Gra- dient Descent on Linear Convolutional Networks\u201d. In: Advances in Neural Information Processing Systems 31. 2018, pp. 9482\u20139491 (Cited on page 3). [HRS16] Moritz Hardt, Ben Recht, and Yoram Singer. \u201cTrain faster, generalize better: Stability of stochastic gradient descent\u201d. In: Proceedings of the 33nd International Conference on Ma- chine Learning. Vol. 48. 2016, pp. 1225\u20131234 (Cited on page 3). 18 [HLM17] Nick Harvey, Christopher Liaw, and Abbas Mehrabian. \u201cNearly-tight VC-dimension bounds for piecewise linear neural networks\u201d. In: Proceedings of the 30th Annual Conference on Learning Theory. 2017, pp. 1064\u20131068 (Cited on page 5). [He+16] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. \u201cDeep Residual Learning for Image Recognition\u201d. In: Proceedings of the IEEE Computer Society Conference on Com- puter Vision and Pattern Recognition. 2016, pp. 770\u2013778 (Cited on page 15).",
+    "token_count": 512,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_45",
+    "paper_id": "1812.10761v3",
+    "page": 20,
+    "text": "[References] In: Proceedings of the IEEE Computer Society Conference on Com- puter Vision and Pattern Recognition. 2016, pp. 770\u2013778 (Cited on page 15). [HSS12] Geoffrey Hinton, Nitish Srivastava, and Kevin Swersky. \u201cNeural networks for machine learning lecture 6a overview of mini-batch gradient descent\u201d. In: (2012). [Hua+18] Furong Huang, Jordan Ash, John Langford, and Robert Schapire. \u201cLearning Deep ResNet Blocks Sequentially using Boosting Theory\u201d. In: Proceedings of the 35th International Conference on Machine Learning. 2018, pp. 2058\u20132067. [IS15] Sergey Ioffe and Christian Szegedy. \u201cBatch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift\u201d. In: Proceedings of the 32nd International Conference on Machine Learning. 2015, pp. 448\u2013456 (Cited on pages 1, 15). [JT19] Ziwei Ji and Matus Telgarsky. \u201cGradient descent aligns the layers of deep linear networks\u201d. In: 7th International Conference on Learning Representations. 2019 (Cited on page 3). [Jia+19] Yiding Jiang, Dilip Krishnan, Hossein Mobahi, and Samy Bengio. \u201cPredicting the Gener- alization Gap in Deep Networks with Margin Distributions\u201d. In: 7th International Confer- ence on Learning Representations. 2019 (Cited on pages 1, 3, 8). [Kes+17] Nitish Shirish Keskar, Dheevatsa Mudigere, Jorge Nocedal, Mikhail Smelyanskiy, and Ping Tak Peter Tang. \u201cOn Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima\u201d. In: 5th International Conference on Learning Representations. 2017 (Cited on page 3). [KB15] Diederik P. Kingma and Jimmy Ba. \u201cAdam: A Method for Stochastic Optimization\u201d. In: 3rd International Conference on Learning Representations. 2015. [KTP17] Piotr Koniusz, Yusuf Tas, and Fatih Porikli. \u201cDomain Adaptation by Mixture of Align- ments of Second-or Higher-Order Scatter Tensors\u201d.",
+    "token_count": 502,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_46",
+    "paper_id": "1812.10761v3",
+    "page": 20,
+    "text": "[References] In: 3rd International Conference on Learning Representations. 2015. [KTP17] Piotr Koniusz, Yusuf Tas, and Fatih Porikli. \u201cDomain Adaptation by Mixture of Align- ments of Second-or Higher-Order Scatter Tensors\u201d. In: IEEE Conference on Computer Vision and Pattern Recognition. 2017, pp. 7139\u20137148 (Cited on page 3). [Kri09] Alex Krizhevsky. Learning Multiple Layers of Features from Tiny Images. Tech. rep. 2009 (Cited on page 15). [KSH12] Alex Krizhevsky, Ilya Sutskever, and Geoffrey E Hinton. \u201cImageNet Classi\ufb01cation with Deep Convolutional Neural Networks\u201d. In: Advances in Neural Information Processing Systems 26. 2012, pp. 1097\u20131105 (Cited on page 15). [KH92] Anders Krogh and John A Hertz. \u201cA simple weight decay can improve generalization\u201d. In: Advances in Neural Information Processing Systems 5. 1992, pp. 950\u2013957 (Cited on pages 1, 15). [LBH15] Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. \u201cDeep learning\u201d. In: Nature 521.7553 (2015), p. 436 (Cited on page 1). [LeC+98] Yann LeCun, L\u00b4eon Bottou, Yoshua Bengio, and Patrick Haffner. \u201cGradient-based learning applied to document recognition\u201d. In: Proceedings of the IEEE 86.11 (1998), pp. 2278\u2013 2324 (Cited on page 15). [LMZ18] Yuanzhi Li, Tengyu Ma, and Hongyang Zhang. \u201cAlgorithmic Regularization in Over- parameterized Matrix Sensing and Neural Networks with Quadratic Activations\u201d. In: Con- ference On Learning Theory. Vol. 75. 2018, pp. 2\u201347 (Cited on page 3). 19 [Liu+16] Weiyang Liu, Yandong Wen, Zhiding Yu, and Meng Yang. \u201cLarge-Margin Softmax Loss for Convolutional Neural Networks\u201d.",
+    "token_count": 481,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_47",
+    "paper_id": "1812.10761v3",
+    "page": 21,
+    "text": "[References] Vol. 75. 2018, pp. 2\u201347 (Cited on page 3). 19 [Liu+16] Weiyang Liu, Yandong Wen, Zhiding Yu, and Meng Yang. \u201cLarge-Margin Softmax Loss for Convolutional Neural Networks\u201d. In: Proceedings of the 33rd International Conference on Machine Learning. 2016, pp. 507\u2013516 (Cited on pages 3, 15). [MH08] Laurens van der Maaten and Geoffrey Hinton. \u201cVisualizing data using t-SNE\u201d. In: Journal of Machine Learning Research 9.11 (2008), pp. 2579\u20132605 (Cited on page 15). [Mac+14] Lester Mackey, Michael I Jordan, Richard Y Chen, Brendan Farrell, Joel A Tropp, et al. \u201cMatrix concentration inequalities via the method of exchangeable pairs\u201d. In: The Annals of Probability 42.3 (2014), pp. 906\u2013945. [MMR09] Yishay Mansour, Mehryar Mohri, and Afshin Rostamizadeh. \u201cDomain Adaptation: Learn- ing Bounds and Algorithms\u201d. In: The 22nd Conference on Learning Theory. 2009 (Cited on page 3). [MS14] Yishay Mansour and Mariano Schain. \u201cRobust domain adaptation\u201d. In: Annals of Mathe- matics and Arti\ufb01cial Intelligence 71.4 (2014), pp. 365\u2013380 (Cited on page 3). [Mat+22] Alex Matskevych, Adrian Wolny, Constantin Pape, and Anna Kreshuk. \u201cFrom Shallow to Deep: Exploiting Feature-Based Classi\ufb01ers for Domain Adaptation in Semantic Segmen- tation\u201d. In: Frontiers in Computer Science 4 (2022), p. 805166. DOI: 10.3389/fcomp. 2022.805166 (Cited on page 3). [McA03] David McAllester. \u201cSimpli\ufb01ed PAC-Bayesian Margin Bounds\u201d. In: Learning Theory and Kernel Machines. 2003, pp. 203\u2013215. [MRT18a] Mehryar Mohri, Afshin Rostamizadeh, and Ameet Talwalkar. Foundations of Machine Learning.",
+    "token_count": 509,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_48",
+    "paper_id": "1812.10761v3",
+    "page": 21,
+    "text": "[References] In: Learning Theory and Kernel Machines. 2003, pp. 203\u2013215. [MRT18a] Mehryar Mohri, Afshin Rostamizadeh, and Ameet Talwalkar. Foundations of Machine Learning. MIT press, 2018 (Cited on page 4). [MRT18b] Mehryar Mohri, Afshin Rostamizadeh, and Ameet Talwalkar. Foundations of Machine Learning. MIT press, 2018. [Mou+18] Wenlong Mou, Liwei Wang, Xiyu Zhai, and Kai Zheng. \u201cGeneralization Bounds of SGLD for Non-convex Learning: Two Theoretical Viewpoints\u201d. In: Conference On Learning The- ory. Vol. 75. 2018, pp. 605\u2013638 (Cited on page 3). [MBS13] Krikamol Muandet, David Balduzzi, and Bernhard Sch\u00a8olkopf. \u201cDomain Generalization via Invariant Feature Representation\u201d. In: Proceedings of the 30th International Conference on Machine Learning. Vol. 28. JMLR.org, 2013, pp. 10\u201318. [Ney+17] Behnam Neyshabur, Srinadh Bhojanapalli, David McAllester, and Nati Srebro. \u201cExploring Generalization in Deep Learning\u201d. In: Advances in Neural Information Processing Systems 30, 2017, pp. 5947\u20135956 (Cited on page 3). [NBS18] Behnam Neyshabur, Srinadh Bhojanapalli, and Nathan Srebro. \u201cA PAC-Bayesian Ap- proach to Spectrally-Normalized Margin Bounds for Neural Networks\u201d. In: 6th Interna- tional Conference on Learning Representations. 2018 (Cited on pages 1\u20133, 5, 7, 13). [NTS15] Behnam Neyshabur, Ryota Tomioka, and Nathan Srebro. \u201cNorm-based capacity control in neural networks\u201d. In: Proceedings of the 28th Annual Conference on Learning Theory. 2015, pp. 1376\u20131401 (Cited on page 1). [Pan+09] Sinno Jialin Pan, Ivor W. Tsang, James T.",
+    "token_count": 506,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_49",
+    "paper_id": "1812.10761v3",
+    "page": 21,
+    "text": "[References] In: Proceedings of the 28th Annual Conference on Learning Theory. 2015, pp. 1376\u20131401 (Cited on page 1). [Pan+09] Sinno Jialin Pan, Ivor W. Tsang, James T. Kwok, and Qiang Yang. \u201cDomain Adaptation via Transfer Component Analysis\u201d. In: Proceedings of the 21st International Joint Conference on Arti\ufb01cial Intelligence. 2009, pp. 1187\u20131192 (Cited on page 3). [Pap+17] Nicolas Papernot, Patrick D. McDaniel, Ian J. Goodfellow, Somesh Jha, Z. Berkay Ce- lik, and Ananthram Swami. \u201cPractical Black-Box Attacks against Machine Learning\u201d. In: Proceedings of the 2017 ACM on Asia Conference on Computer and Communications Security. 2017, pp. 506\u2013519 (Cited on page 1). 20 [Pas+19] Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban Desmaison, An- dreas Kopf, Edward Yang, Zachary DeVito, Martin Raison, Alykhan Tejani, Sasank Chil- amkurthy, Benoit Steiner, Lu Fang, Junjie Bai, and Soumith Chintala. \u201cPyTorch: An Im- perative Style, High-Performance Deep Learning Library\u201d. In: Advances in Neural Infor- mation Processing Systems 32. 2019, pp. 8024\u20138035 (Cited on page 15). [RS06] Lev Reyzin and Robert E. Schapire. \u201cHow Boosting the Margin Can Also Boost Classi\ufb01er Complexity\u201d. In: Proceedings of the 23rd International Conference on Machine Learning. 2006, pp. 753\u2013760 (Cited on page 2). [RSF19] Artem Rozantsev, Mathieu Salzmann, and Pascal Fua. \u201cBeyond Sharing Weights for Deep Domain Adaptation\u201d. In: IEEE Transactions on Pattern Analysis and Machine Intelligence 41.4 (2019), pp. 801\u2013814 (Cited on page 3).",
+    "token_count": 496,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_50",
+    "paper_id": "1812.10761v3",
+    "page": 22,
+    "text": "[References] In: IEEE Transactions on Pattern Analysis and Machine Intelligence 41.4 (2019), pp. 801\u2013814 (Cited on page 3). [Rud16] Sebastian Ruder. \u201cAn overview of gradient descent optimization algorithms\u201d. In: CoRR abs/1609.04747 (2016). [Rus+15] Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, Sanjeev Satheesh, Sean Ma, Zhi- heng Huang, Andrej Karpathy, Aditya Khosla, Michael Bernstein, Alexander C. Berg, and Li Fei-Fei. \u201cImageNet Large Scale Visual Recognition Challenge\u201d. In: International Jour- nal of Computer Vision 115.3 (2015), pp. 211\u2013252 (Cited on page 15). [Sch+97] Robert E. Schapire, Yoav Freund, Peter Barlett, and Wee Sun Lee. \u201cBoosting the margin: A new explanation for the effectiveness of voting methods\u201d. In: Proceedings of the 14th International Conference on Machine Learning. 1997, pp. 322\u2013330 (Cited on page 2). [SKP15] Florian Schroff, Dmitry Kalenichenko, and James Philbin. \u201cFacenet: A uni\ufb01ed embed- ding for face recognition and clustering\u201d. In: Proceedings of the IEEE Computer Society Conference on Computer Vision and Pattern Recognition. 2015, pp. 815\u2013823 (Cited on page 3). [SZ15] Karen Simonyan and Andrew Zisserman. \u201cVery Deep Convolutional Networks for Large- Scale Image Recognition\u201d. In: 3rd International Conference on Learning Representations. 2015. [Sou+18] Daniel Soudry, Elad Hoffer, Mor Shpigel Nacson, Suriya Gunasekar, and Nathan Srebro. \u201cThe Implicit Bias of Gradient Descent on Separable Data\u201d. In: Journal of Machine Learn- ing Research 19.70 (2018), pp. 1\u201357 (Cited on page 3). [Sri+14] Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhut- dinov. \u201cDropout: a simple way to prevent neural networks from over\ufb01tting\u201d.",
+    "token_count": 501,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_51",
+    "paper_id": "1812.10761v3",
+    "page": 22,
+    "text": "[References] [Sri+14] Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhut- dinov. \u201cDropout: a simple way to prevent neural networks from over\ufb01tting\u201d. In: Journal of Machine Learning Research 15.1 (2014), pp. 1929\u20131958 (Cited on pages 1, 15). [Sun+14] Yi Sun, Yuheng Chen, Xiaogang Wang, and Xiaoou Tang. \u201cDeep learning face represen- tation by joint identi\ufb01cation-veri\ufb01cation\u201d. In: Advances in Neural Information Processing Systems 28. 2014, pp. 1988\u20131996. [Tan+20] Zhi-Hao Tan, Peng Tan, Yuan Jiang, and Zhi-Hua Zhou. \u201cMulti-label optimal margin dis- tribution machine\u201d. In: Machine Learning 109.3 (2020), pp. 623\u2013642 (Cited on page 2). [Tro12] Joel A Tropp. \u201cUser-friendly tail bounds for sums of random matrices\u201d. In: Foundations of Computational Mathematics 12.4 (2012), pp. 389\u2013434. [Vap98] Vladimir Vapnik. Statistical Learning Theory. Wiley press, 1998. 21 [Wan+21] Jindong Wang, Cuiling Lan, Chang Liu, Yidong Ouyang, and Tao Qin. \u201cGeneralizing to Unseen Domains: A Survey on Domain Generalization\u201d. In: Proceedings of the 30th In- ternational Joint Conference on Arti\ufb01cial Intelligence. 2021, pp. 4627\u20134635 (Cited on page 3). [Wan+11] Liwei Wang, Masashi Sugiyama, Zhaoxiang Jing, Cheng Yang, Zhi-Hua Zhou, and Jufu Feng. A Re\ufb01ned Margin Analysis for Boosting Algorithms via Equilibrium Margin. 2011. [Wei+18] Colin Wei, Jason D. Lee, Qiang Liu, and Tengyu Ma. \u201cOn the Margin Theory of Feedfor- ward Neural Networks\u201d. In: CoRR abs/1810.05369 (2018) (Cited on page 3).",
+    "token_count": 486,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_52",
+    "paper_id": "1812.10761v3",
+    "page": 23,
+    "text": "[References] [Wei+18] Colin Wei, Jason D. Lee, Qiang Liu, and Tengyu Ma. \u201cOn the Margin Theory of Feedfor- ward Neural Networks\u201d. In: CoRR abs/1810.05369 (2018) (Cited on page 3). [Wu+21] Wei Wu, Xiaoyuan Jing, Wencai Du, and Guoliang Chen. \u201cLearning dynamics of gradient descent optimization in deep neural networks\u201d. In: Science China Information Science 64.5 (2021), p. 15102. DOI: 10.1007/s11432-020-3163-0 (Cited on page 3). [ZZY12] Chao Zhang, Lei Zhang, and Jieping Ye. \u201cGeneralization bounds for domain adaptation\u201d. In: Advances in Neural Information Processing Systems 25 4 (2012), p. 3320 (Cited on page 3). [Zha+21] Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht, and Oriol Vinyals. \u201cUnder- standing deep learning (still) requires rethinking generalization\u201d. In: Communications of the ACM 64.3 (2021), pp. 107\u2013115 (Cited on page 1). [ZZJ20] Teng Zhang, Peng Zhao, and Hai Jin. \u201cOptimal Margin Distribution Learning in Dynamic Environments\u201d. In: Proceedings of the 34th AAAI Conference on Arti\ufb01cial Intelligence. 2020, pp. 6821\u20136828 (Cited on page 2). [ZZ17] Teng Zhang and Zhi-Hua Zhou. \u201cMulti-Class Optimal Margin Distribution Machine\u201d. In: Proceedings of the 34th International Conference on Machine Learning. 2017, pp. 4063\u2013 4071 (Cited on page 2). [ZZ18a] Teng Zhang and Zhi-Hua Zhou. \u201cOptimal Margin Distribution Clustering\u201d. In: Proceed- ings of the 32nd AAAI Conference on Arti\ufb01cial Intelligence. 2018, pp. 4474\u20134481 (Cited on page 2). [ZZ18b] Teng Zhang and Zhi-Hua Zhou. \u201cOptimal Margin Distribution Clustering\u201d.",
+    "token_count": 480,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_53",
+    "paper_id": "1812.10761v3",
+    "page": 23,
+    "text": "[References] [ZZ18b] Teng Zhang and Zhi-Hua Zhou. \u201cOptimal Margin Distribution Clustering\u201d. In: Proceed- ings of the Thirty-Second AAAI Conference on Arti\ufb01cial Intelligence. 2018, pp. 4474\u2013 4481. [ZZ18c] Teng Zhang and Zhi-Hua Zhou. \u201cSemi-Supervised Optimal Margin Distribution Machines\u201d. In: Proceedings of the 27th International Joint Conference on Arti\ufb01cial Intelligence. 2018, pp. 3104\u20133110 (Cited on page 2). [ZZ19] Teng Zhang and Zhi-Hua Zhou. \u201cOptimal margin distribution machine\u201d. In: IEEE Transac- tions on Knowledge and Data Engineering 32.6 (2019), pp. 1143\u20131156 (Cited on pages 2, 14). [Zho14] Zhi-Hua Zhou. \u201cLarge Margin Distribution Learning\u201d. In: Arti\ufb01cial Neural Networks in Pattern Recognition. 2014, pp. 1\u201311 (Cited on page 2). [Zho21] Zhi-Hua Zhou. \u201cWhy over-parameterization of deep neural networks does not over\ufb01t?\u201d In: Science China Information Sciences 64.1 (2021), pp. 1\u20133 (Cited on page 3). [Zhu+19] Zhanxing Zhu, Jingfeng Wu, Bing Yu, Lei Wu, and Jinwen Ma. \u201cThe Anisotropic Noise in Stochastic Gradient Descent: Its Behavior of Escaping from Sharp Minima and Regulariza- tion Effects\u201d. In: Proceedings of the 36th International Conference on Machine Learning. Vol. 97. 2019, pp. 7654\u20137663 (Cited on page 3). 22 Table 1: Test accuracy of LeNet on MNIST, AlexNet on CIFAR-10 and ResNet-18 on ImageNet datasets with different regularization methods and different fractions of training set. The best accuracy on each training dataset is highlighted in bold red type. The bold black text indicates the better accuracy between the two losses with the same regularization. MNSIT Accuracy(%) xent hinge soft hinge mdNet Batch Normalization",
+    "token_count": 469,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_54",
+    "paper_id": "1812.10761v3",
+    "page": 24,
+    "text": "[References] The best accuracy on each training dataset is highlighted in bold red type. The bold black text indicates the better accuracy between the two losses with the same regularization. MNSIT Accuracy(%) xent hinge soft hinge mdNet Batch Normalization 100% Dropout 99.095 \u00b1 0.083 98.593 \u00b1 0.164 99.148 \u00b1 0.039 99.161 \u00b1 0.073 100% Non Dropout 98.384 \u00b1 0.072 97.571 \u00b1 0.178 98.475 \u00b1 0.064 98.837 \u00b1 0.091 5% Dropout 97.001 \u00b1 0.131 96.527 \u00b1 0.219 97.112 \u00b1 0.092 97.268 \u00b1 0.113 5% Non Dropout 83.364 \u00b1 0.452 83.292 \u00b1 0.721 83.749 \u00b1 0.273 84.483 \u00b1 0.348 Non Batch Normalization 100% Dropout 98.228 \u00b1 0.079 98.029 \u00b1 0.184 98.271 \u00b1 0.055 98.342 \u00b1 0.069 100% Non Dropout 91.728 \u00b1 0.117 90.237 \u00b1 0.318 91.029 \u00b1 0.098 92.274 \u00b1 0.121 5% Dropout 77.842 \u00b1 0.489 76.938 \u00b1 0.827 77.727 \u00b1 0.411 78.173 \u00b1 0.619 5% Non Dropout 58.023 \u00b1 0.951 57.822 \u00b1 1.280 59.384 \u00b1 0.827 61.379 \u00b1 0.588 CIFAR-10 Accuracy(%) xent hinge soft hinge mdNet Batch Normalization 100% Dropout 85.782 \u00b1 0.198 84.234 \u00b1 0.748 86.744 \u00b1 0.294 87.644 \u00b1 0.151 100% Non Dropout 81.491 \u00b1 0.143 80.938 \u00b1 0.812 86.032 \u00b1 0.298 86.233 \u00b1 0.244",
+    "token_count": 469,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_55",
+    "paper_id": "1812.10761v3",
+    "page": 24,
+    "text": "[References] 5% Dropout 61.955 \u00b1 1.945 58.363 \u00b1 2.450 59.441 \u00b1 1.316 67.636 \u00b1 1.633 5% Non Dropout 57.753 \u00b1 2.228 54.289 \u00b1 3.482 56.839 \u00b1 2.318 64.173 \u00b1 1.982 Non Batch Normalization 100% Dropout 83.517 \u00b1 0.322 82.153 \u00b1 1.236 81.961 \u00b1 0.293 84.643 \u00b1 0.255 100% Non Dropout 72.223 \u00b1 1.284 69.379 \u00b1 2.907 75.267 \u00b1 1.027 76.793 \u00b1 1.279 5% Dropout 50.747 \u00b1 3.735 42.739 \u00b1 6.763 52.847 \u00b1 1.823 58.739 \u00b1 1.348 5% Non Dropout 36.293 \u00b1 4.872 30.984 \u00b1 7.736 43.265 \u00b1 4.263 47.056 \u00b1 3.927 ImageNet xent hinge soft hinge mdNet Accuracy(%) Batch Normalization 100% Dropout 70.238 \u00b1 1.221 69.782 \u00b1 1.933 70.284 \u00b1 1.022 70.758 \u00b1 1.014 100% Non Dropout 68.484 \u00b1 1.265 67.918 \u00b1 2.166 68.83 \u00b1 1.151 69.447 \u00b1 1.124 5\u2030 Dropout 60.176 \u00b1 2.045 57.475 \u00b1 2.023 61.379 \u00b1 1.053 65.080 \u00b1 2.373 5\u2030 Non Dropout 59.574 \u00b1 2.747 56.621 \u00b1 2.253 60.068 \u00b1 1.773 63.529 \u00b1 2.012 Non Batch Normalization 100% Dropout 66.924 \u00b1 1.552 67.387 \u00b1 1.764 67.462 \u00b1 1.017 68.655 \u00b1 1.732 100% Non Dropout 64.481 \u00b1 2.183 61.820 \u00b1 2.947 64.334 \u00b1 2.367 65.838 \u00b1 2.481",
+    "token_count": 503,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_56",
+    "paper_id": "1812.10761v3",
+    "page": 25,
+    "text": "[References] 5\u2030 Dropout 54.961 \u00b1 3.382 52.543 \u00b1 3.722 55.757 \u00b1 2.357 58.774 \u00b1 3.841 5\u2030 Non Dropout 47.374 \u00b1 3.265 45.741 \u00b1 5.349 48.798 \u00b1 3.392 53.727 \u00b1 4.235 23 5.0 2.5 0.0 2.5 5.0 6 4 2 0 2 4 Cross-entropy Loss 2.5 0.0 2.5 5.0 4 2 0 2 4 6 Hinge Loss 5 0 4 2 0 2 4 Soft Hinge Loss 4 2 0 2 4 10 8 6 4 2 0 2 4 mdNet Loss (a) The t-SNE visualization of learned representations of different models for MNIST. 20 0 20 40 30 20 10 0 10 20 30 Cross-entropy Loss 20 0 20 30 20 10 0 10 20 Hinge Loss 20 0 20 30 20 10 0 10 20 30 Soft Hinge Loss 40 20 0 20 40 40 20 0 20 mdNet Loss (b) The t-SNE visualization of learned representations of different models for CIFAR-10. 10 0 10 10 5 0 5 10 Cross-entropy Loss 10 0 10 10 5 0 5 10 Hinge Loss 10 0 10 15 10 5 0 5 10 15 Soft Hinge Loss 10 0 10 15 10 5 0 5 10 15 mdNet Loss (c) The t-SNE visualization of learned representations of different models for ImageNet. 3.2 3.5 3.8 4.1 4.4 4.7 5.0 5.3 0 10 20 30 40 50 60 70 80 xent hinge soft hinge mdNet SE/SA 1/\u03bb Error 0.10 0.09 0.07 0.03 (d) The variance decomposition of learned representations of different models for MNIST. 1.9 2.1 2.3 2.5 2.7 2.9 3.1 3.3 0 10 20 30 40 50 60 70 80 xent hinge soft hinge mdNet SE/SA 1/\u03bb Error 0.34 0.42 0.41 0.40 (e) The variance decomposition of learned representations of different models for CIFAR-10. 1.1 1.3 1.5 1.7 1.9",
+    "token_count": 512,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_57",
+    "paper_id": "1812.10761v3",
+    "page": 26,
+    "text": "[References] 60 70 80 xent hinge soft hinge mdNet SE/SA 1/\u03bb Error 0.34 0.42 0.41 0.40 (e) The variance decomposition of learned representations of different models for CIFAR-10. 1.1 1.3 1.5 1.7 1.9 2.1 2.3 2.5 0 10 20 30 40 50 60 70 80 xent hinge soft hinge mdNet SE/SA 1/\u03bb Error 0.35 0.43 0.40 0.39 (f) The variance decomposition of learned representations of different models for ImageNet. Figure 4: The quality of feature representations generated by different models on the MNIST, CIFAR-10 and ImageNet datasets. 24 0 0.1 0.2 0.3 0.4 0.5 2 2.5 3 3.5 4 4.5 5 5.5 10 20 30 40 50 Epoch 1/\u03bb Error (a) LeNet for MNIST. 0.15 0.25 0.35 0.45 0.55 0.65 0.75 1 1.5 2 2.5 3 3.5 50 100 150 200 250 Epoch 1/\u03bb Error (b) AlexNet for CIFAR-10. 0.25 0.35 0.45 0.55 0.65 0.75 0.85 0.95 0.4 0.9 1.4 1.9 2.4 50 100 150 200 250 Epoch 1/\u03bb Error (c) ResNet-18 for ImageNet. Figure 5: Test error and margin ratio across epochs on mdNet models for MNIST, CIFAR-10 and Ima- geNet datasets. Figure 6: Compare the convergence rate of generalization gap with the increase of training samples under different loss functions on MNIST, CIFAR-10 and ImageNet datasets. r 1 2 3 4 0 1 2 3 4 2 0 2 4 6 (a) LeNet for MNIST. r 1 2 3 4 0 1 2 3 4 0 5 10 15 (b) AlexNet for CIFAR-10. r 1 2 3 4 0 1 2 3 4 0 5 10 15 (c) ResNet-18 for ImageNet. Figure 7: The test accuracy varying with two hyper-parameter r and \u03b8 on MNIST, CIFAR-10 and Ima- geNet datasets.",
+    "token_count": 510,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1812.10761v3_chunk_58",
+    "paper_id": "1812.10761v3",
+    "page": 26,
+    "text": "[References] r 1 2 3 4 0 1 2 3 4 0 5 10 15 (c) ResNet-18 for ImageNet. Figure 7: The test accuracy varying with two hyper-parameter r and \u03b8 on MNIST, CIFAR-10 and Ima- geNet datasets. The logarithm of ratio ln(1/\u03bb) = ln(r/\u03b8) is the lower surface with rainbow colors and the test accuracy is the upper surface with warm-cool colors. The test accuracy is rescaled to be within the same rage as the ratio. 25",
+    "token_count": 114,
+    "type": "text",
+    "section": "References"
+  }
+]

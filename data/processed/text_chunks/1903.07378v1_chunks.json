@@ -1,0 +1,110 @@
+[
+  {
+    "chunk_id": "1903.07378v1_chunk_0",
+    "paper_id": "1903.07378v1",
+    "page": 0,
+    "text": "[Body] arXiv:1903.07378v1  [cs.LG]  18 Mar 2019 On-line learning dynamics of ReLU neural networks using statistical physics techniques Michiel Straat1 and Michael Biehl1 \u2217 1- Bernoulli Institute for Mathematics, Computer Science and Arti\ufb01cial Intelligence, University of Groningen Nijenborgh 9, 9747AG Groningen, The Netherlands Abstract. We introduce exact macroscopic on-line learning dynamics of two-layer neural networks with ReLU units in the form of a system of di\ufb00erential equations, using techniques borrowed from statistical physics. For the \ufb01rst experiments, numerical solutions reveal similar behavior com- pared to sigmoidal activation researched in earlier work. In these experi- ments the theoretical results show good correspondence with simulations. In overrealizable and unrealizable learning scenarios, the learning behavior of ReLU networks shows distinctive characteristics compared to sigmoidal networks.",
+    "token_count": 197,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_1",
+    "paper_id": "1903.07378v1",
+    "page": 0,
+    "text": "[1 Introduction] Statistical physics techniques have been used successfully in the theoretical anal- ysis of various machine learning models, including neural networks [1\u20133] and prototype-based models [3, 4]. In the context of neural networks, several learn- ing scenarios have been studied, e.g., on-line gradient descent learning [1, 5\u20137], learning in non-stationary environments [3] and batch learning [8]. Macroscopic quantities, the so-called order parameters of the system, aggregate and summa- rize the usually large number of individual parameters of the machine learning model. In model situations, Central Limit Theorems (CLT) in combination with the consideration of the thermodynamic limit facilitate an exact descrip- tion of the macroscopic dynamics in the form of a system of ordinary di\ufb00erential equations (ODE). It provides a useful tool to study the behavior of learning the- oretically, in order to gain a deeper understanding of the learning process, which could potentially be used to improve algorithms used in practical scenarios. In the context of deep learning, Recti\ufb01ed Linear Unit (ReLU) activation has become popular mainly due to improved empirical performance compared to sigmoidal activation, e.g., see [9]. Here we formulate and study exact macroscopic gradi- ent descent learning dynamics for the Soft Committee Machine (SCM), with the aim of increasing theoretical understanding of the behavior of ReLU activation in neural networks. \u2217We acknowledge \ufb01nancial support through the Northern Netherlands Region of Smart Factories (RoSF) consortium, see http://www.rosf.nl.",
+    "token_count": 330,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_2",
+    "paper_id": "1903.07378v1",
+    "page": 1,
+    "text": "[2 Macroscopic ReLU learning dynamics of the SCM] We consider regression where for an input \u03be \u2208RN a teacher SCM with M hidden units computes the target output \u03c4(\u03be) \u2208R and a student SCM with K hidden units computes the hypothesis \u03c3(\u03be) \u2208R : \u03c4(\u03be) = M X n=1 g(yn) yn = Bn \u00b7 \u03be, \u03c3(\u03be) = K X i=1 g(xi) xi = Ji \u00b7 \u03be . (1) Above, Bn \u2208RN and yn \u2208R denote teacher weight vectors and pre-activations, respectively. In case of the student, those are denoted by Ji \u2208RN and xi \u2208R. We consider for the activation function g(x): ReLU(x) = x\u03b8(x), where \u03b8(x) is the unit step function. The student weights J are adaptable and we assume that the teacher weights B stay constant, i.e., the target rule remains \ufb01xed. In the on-line learning scenario at step \u00b5, a new independent example \u03be\u00b5 is presented from a stream. The direct error for \u03be\u00b5 and the generalization error are de\ufb01ned as: \u01eb(J, \u03be\u00b5) = 1 2(\u03c3\u00b5 \u2212\u03c4\u00b5)2, \u01ebg(J) = \u27e8\u01eb(J, \u03be)\u27e9\u03be , (2) where \u27e8\u00b7\u27e9\u03be denotes averaging over the input distribution. One estimates the input distribution in practice, but here we consider i.i.d. Gaussian random components \u03bei \u223cN(0, 1). For each presentation \u03be\u00b5, the adaptation of the student weight vector Ji is guided by gradient descent on \u01eb(J\u00b5, \u03be\u00b5) with respect to Ji, resulting in the update rule: J\u00b5+1 i = J\u00b5 i + \u03b7 N \u03b4\u00b5 i \u03be\u00b5, \u03b4\u00b5 i = (\u03c4 \u00b5 \u2212\u03c3\u00b5)g\u2032(x\u00b5 i ) (3) where \u03b7 is the so-called learning rate which is scaled with the input dimension N. Note that from Equation (3), g(x) should be di\ufb00erentiable. ReLU\u2032(0) is unde\ufb01ned, but in practice one chooses a value for this rare case. The choice of i.i.d. components \u03bei makes the CLT apply for large input dimension N.",
+    "token_count": 490,
+    "type": "text",
+    "section": "2 Macroscopic ReLU learning dynamics of the SCM"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_3",
+    "paper_id": "1903.07378v1",
+    "page": 2,
+    "text": "[2 Macroscopic ReLU learning dynamics of the SCM] ReLU\u2032(0) is unde\ufb01ned, but in practice one chooses a value for this rare case. The choice of i.i.d. components \u03bei makes the CLT apply for large input dimension N. Hence, for large N, the pre-activations xi and yn become zero- mean Gaussian variables with properties: \u27e8xixj\u27e9= Ji \u00b7 Jj = Qij, \u27e8xiyn\u27e9= Ji \u00b7 Bn = Rin, \u27e8ynym\u27e9= Bn \u00b7 Bm = Tnm . (4) The variables Rin, Qik and Tnm are macroscopic variables of the system, so- called order parameters. Here we \ufb01x the rule properties to Tnm = \u03b4nm. Com- bining the above equations with gradient update Equation (3) yields stochastic update equations for the order parameters directly. In the thermodynamic limit N \u2192\u221e, the normalized time variable \u03b1 = \u00b5/N can be considered continuous and the order parameters self-average as proved in [10]. Hence, averaging leads to a system of ODEs, e.g., shown in [2], describing exact macroscopic dynamics in the thermodynamic limit. For g(x) = ReLU(x), the system is: dRin d\u03b1 = \u03b7 \uf8ee \uf8f0 M X m=1 \u27e8\u03b8(xi)ynym\u03b8(ym)\u27e9\u2212 K X j=1 \u27e8\u03b8(xi)ynxj\u03b8(xj)\u27e9 \uf8f9 \uf8fb, dQik d\u03b1 = \u03b7 \uf8ee \uf8f0 M X m=1 \u27e8\u03b8(xi)xkym\u03b8(ym)\u27e9\u2212 K X j=1 \u27e8\u03b8(xi)xkxj\u03b8(xj)\u27e9 \uf8f9 \uf8fb + \u03b7\u27e8xk\u03b4i\u27e9+ \u03b72\u27e8\u03b4i\u03b4k\u27e9, (5) where the term \u03b7\u27e8xk\u03b4i\u27e9in the second equation is the same as the \ufb01rst term for i and k interchanged. The averages of the form \u27e8\u03b8(u)vw\u03b8(w)\u27e9are taken with respect to the 3D joint Gaussian distribution P(x, \u03a3), for variable vector x = (u, v, w)T and covariance matrix \u03a3 = \u27e8xxT \u27e9, which is populated with relevant variances and covariances from Equations (4). Integration yields the closed form expression:",
+    "token_count": 501,
+    "type": "text",
+    "section": "2 Macroscopic ReLU learning dynamics of the SCM"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_4",
+    "paper_id": "1903.07378v1",
+    "page": 2,
+    "text": "[2 Macroscopic ReLU learning dynamics of the SCM] Integration yields the closed form expression: \u27e8\u03b8(u)vw\u03b8(w)\u27e9\u03be = \u03c312 p \u03c311\u03c333 \u2212\u03c32 13 2\u03c0\u03c311 + \u03c323 sin\u22121 \u0010 \u03c313 \u221a\u03c311\u03c333 \u0011 2\u03c0 + \u03c323 4 , (6) where \u03c3ij denotes the corresponding element of matrix \u03a3. For general K and M, the term \u03b72\u27e8\u03b4i\u03b4k\u27e9consists of averages of the form \u27e8wz\u03b8(u)\u03b8(v)\u03b8(w)\u03b8(z)\u27e9\u03be. For now, we only include the \u03b72 term for K = M = 1. For general K and M, we study the dynamics for \u03b7 \u21920, neglecting the \u03b72 term. Combining Equation (6) and (5) gives the closed form macroscopics of the ReLU SCM.",
+    "token_count": 187,
+    "type": "text",
+    "section": "2 Macroscopic ReLU learning dynamics of the SCM"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_5",
+    "paper_id": "1903.07378v1",
+    "page": 3,
+    "text": "[3 Experiments] In this section, we show and discuss for di\ufb00erent settings the macroscopic on- line ReLU dynamics as obtained from the theoretical ODEs from Equation (5). Theoretical results are compared with simulations for su\ufb03ciently large N. We \ufb01rst consider perceptron learning: M = K = 1. Initial conditions (R0, Q0) = (0, 0.25) correspond to a random initialization of the student weights J. For a learning rate \u03b7 = 0.1, a numerical solution to the ODE system is shown in Figure 1. One observes an increase in both R and Q, indicating increasing similarity of the student to the rule and increasing weight magnitude. The state (R, Q) = (1, 1) is the perfect solution that corresponds to equality of student and teacher, i.e., J = B. In fact, (R, Q) = (1, 1) is a \ufb01xed point of the system for all meaningful \u03b7. De\ufb01ning (r, q) = (R \u22121, Q \u22121), a linearization of the dynamics is (r\u2032, q\u2032)T = A(\u03b7)(r, q)T , where A(\u03b7) is the Jacobian in the \ufb01xed point. The eigenvalues of A(\u03b7) are given by \u03bb = {\u2212\u03b7/2, 1/2\u03b72 \u2212\u03b7} with corresponding eigenvectors u1 = (1/2, 1)T and u2 = (0, 1)T . As \u03bb2 \u22650 for \u03b7 \u22652, it follows that for \u03b7 < 2 the \ufb01xed point is asymptotically stable and we de\ufb01ne this critical learning rate as \u03b7c = 2. Figure 1 (right) shows the evolution of \u01ebg for several \u03b7. Convergence is slow for \u03b7 << \u03b7c but also for \u03b7 \u2248\u03b7c. 0 20 40 60 80 100 alpha 0 0.2 0.4 0.6 0.8 1 Overlap Rtheory Qtheory Rsim Qsim 0 2 4 6 8 10 alpha 0 0.05 0.1 0.15 0.2 0.25 Gen. error =0.1 =0.5 =0.8 =2.2",
+    "token_count": 503,
+    "type": "text",
+    "section": "3 Experiments"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_6",
+    "paper_id": "1903.07378v1",
+    "page": 3,
+    "text": "[3 Experiments] 0.6 0.8 1 Overlap Rtheory Qtheory Rsim Qsim 0 2 4 6 8 10 alpha 0 0.05 0.1 0.15 0.2 0.25 Gen. error =0.1 =0.5 =0.8 =2.2 Fig. 1: Left: Evolution of order parameters. R and Q with \u03b7 = 0.1, R(0) = 0 and Q(0) = 0.25. Right: Evolution of \u01ebg for di\ufb00erent \u03b7. Note the scale of \u03b1. Lines and symbols show theoretical and simulation results, respectively. N = 1000 is used in the simulations. 0 100 200 300 400 500 alpha 0 0.2 0.4 0.6 0.8 1 Overlap R11/22 R12/R21 Q11/Q22 Q12 0 100 200 300 400 500 alpha 0 0.05 0.1 0.15 0.2 Generalization error Fig. 2: Left: Evolution of order parameters for the case K = M = 2 and \u03b7 = 0.1. Right: Evolution of the generalization error. Symbols show simulation results for N = 104. Figure 2 shows dynamics for the ReLU network with K = M = 2. Initial conditions are Rin = 10\u22123\u03b4in and Q11 = 0.2, Q12 = 0, Q22 = 0.3. The learning process is characterized by a suboptimal plateau in which Rin \u22480.52 for all i, n, i.e., there is no specialization of students towards speci\ufb01c teachers. The symmetric plateaus are a property of learning in soft committee machines[1, 2] and they arise due to a repulsive \ufb01xed point of the system. An expression for the length of the plateau can be found in [11]. From the linearization of the ReLU dynamics, there is one positive eigenvalue that guides the escape: \u03bb5 = 0.24 with corresponding eigenvector u5=(0.5,-0.5,-0.5,0.5,0,0,0)T: It causes the observed specialization of each student towards one teacher. The onset of specialization is associated with a decrease in generalization error, see Figure 2 (right).",
+    "token_count": 505,
+    "type": "text",
+    "section": "3 Experiments"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_7",
+    "paper_id": "1903.07378v1",
+    "page": 4,
+    "text": "[3 Experiments] The onset of specialization is associated with a decrease in generalization error, see Figure 2 (right). Q11(\u221e) Q12(\u221e) Q13(\u221e) Q22(\u221e) Q23(\u221e) Q33(\u221e) ReLU 1.00 0.00 0.00 0.24 0.25 0.27 Erf 1.00 0.00 0.00 0.00 0.00 1.00 In Figure 3 and the table above, results for K = 3 and M = 2 are given 0 200 400 600 800 alpha -0.2 0 0.2 0.4 0.6 0.8 1 Overlap R11 R22 R32 0 1000 2000 3000 4000 alpha -0.2 0 0.2 0.4 0.6 0.8 1 Overlap R11 R22 R32 Fig. 3: Evolution of student-teacher overlap parameters for the case K = 3 and M = 2. Left: ReLU activation. Right: Erf activation. A pair of the same type of curves shows the correlation of one student unit to each of the two teacher units. The legends point to the upper curve of the pair. for ReLU activation (left) and sigmoidal Erf activation (right). For the latter, closed form equations can be found in [1, 2]. Non-zero initial conditions are R11 = 10\u22123, Q11 = 0.2, Q22 = 0.3, Q33 = 0.25. In both cases, J1 specializes to B1. In the ReLU case, J2 and J3 achieve a similar overlap with B2. From Q22 \u2248Q33 \u2248Q23 \u22480.25 and R22 \u2248R32 \u22480.5, it follows that J2 = J3 \u2225B2 i.e., J2 \u2248aB2 and J3 \u2248bB2 for a = b = 0.5 and therefore J2 + J3 = B2. Hence, two units of the ReLU student learn both the same teacher unit apart from a scaling and there are in fact in\ufb01nitely many solutions possible for di\ufb00erent a and b, a + b = 1.",
+    "token_count": 503,
+    "type": "text",
+    "section": "3 Experiments"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_8",
+    "paper_id": "1903.07378v1",
+    "page": 4,
+    "text": "[3 Experiments] Hence, two units of the ReLU student learn both the same teacher unit apart from a scaling and there are in fact in\ufb01nitely many solutions possible for di\ufb00erent a and b, a + b = 1. The observed behavior is a consequence of the piece-wise linear property of the ReLU. Such combinations are not possible for the non-linear Erf: In this case, R22 decreases to zero due to Q22(\u03b1 \u2192\u221e) = 0, equivalent to J2 = 0, e\ufb00ectively removing the unit. In both cases, \u01ebg(\u03b1 \u2192\u221e) = 0 is achieved, since the rule is learned perfectly. 0 200 400 600 800 alpha -0.5 0 0.5 1 1.5 Overlap R11 R12/R13 R21 R22/R23 0 200 400 600 800 alpha -0.5 0 0.5 1 1.5 2 Overlap Q11 Q12 Q22 Fig. 4: Overlaps for the ReLU network with K = 2 and M = 3. Left: Evolution of student-teacher overlaps. Right: Evolution of student-student overlaps. In Figure 4, results of the ReLU network for K = 2 and M = 3 are shown. Initial conditions are R11 = 10\u22123, Rin = 0 for i, j \u0338= 1, Qii = 0.2 and Qi\u0338=j = 0. J1 mainly specializes to B1. As R22 = R23 = 0.94, it is mainly the case that J2 \u2248aB2 + bB3 for a \u2248b. Since the student does not realize the rule, \u01ebg(\u03b1 \u2192 \u221e) > 0.",
+    "token_count": 386,
+    "type": "text",
+    "section": "3 Experiments"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_9",
+    "paper_id": "1903.07378v1",
+    "page": 5,
+    "text": "[4 Discussion] We have formulated macroscopic learning dynamics of two-layer neural networks for ReLU activation. Simulation results for the perceptron and the network with two hidden units show good correspondence. For the perceptron, the optimal solution corresponds to a \ufb01xed point of the equations which becomes unstable at a critical learning rate. Sub-optimal plateaus appear in the networks that cor- respond to \ufb01xed points, of which the repulsion causes eventually specialization. For the overrealizable case, ReLU units are combined to deal with the extra complexity. The \u03b72 term that we omitted here should be included in future research to get exact equations for general \u03b7. This would also make possible the study of learning rate adaptation schemes within the framework.",
+    "token_count": 148,
+    "type": "text",
+    "section": "4 Discussion"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_10",
+    "paper_id": "1903.07378v1",
+    "page": 5,
+    "text": "[References] [1] M. Biehl and H. Schwarze. Learning by on-line gradient descent. Journal of Physics A: Mathematical and General, 28(3):643, 1995. [2] D. Saad and S. A. Solla. On-line learning in soft committee machines. Phys. Rev. E, 52:4225\u20134243, 10 1995. [3] M. Straat, F. Abadi, C. Hammer, and M. Biehl. Statistical mechanics of on-line learning under concept drift. Entropy, 20(10):775, 10 2018. [4] M. Biehl, A. Ghosh, and B. Hammer. Dynamics and generalization ability of LVQ algo- rithms. Journal of Machine Learning Research, 8:323\u2013360, 2007. [5] D. Saad and S. A. Solla. Exact solution for on-line learning in multilayer neural networks. Phys. Rev. Lett., 74:4337\u20134340, May 1995. [6] R. Vicente and N. Caticha. Functional optimization of online algorithms in multilayer neural networks. Journal of Physics A: Mathematical and General, 30(17):L599, 1997. [7] M. Inoue, H. Park, and M. Okada. On-line learning theory of soft committee machines with correlated hidden units-steepest gradient descent and natural gradient descent. Jour- nal of the Physical Society of Japan, 72(4):805\u2013810, 2003. [8] M. Biehl, E. Schl\u00a8osser, and M. Ahr. Phase transitions in soft-committee machines. EPL (Europhysics Letters), 44(2):261, 1998. [9] X. Glorot, A. Bordes, and Y. Bengio. Deep sparse recti\ufb01er neural networks. In Proceedings of the Fourteenth International Conference on Arti\ufb01cial Intelligence and Statistics, pages 315\u2013323. PMLR, 11\u201313 Apr 2011. [10] G. Reents and R. Urbanczik. Self-averaging and on-line learning. Phys. Rev.",
+    "token_count": 496,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "1903.07378v1_chunk_11",
+    "paper_id": "1903.07378v1",
+    "page": 5,
+    "text": "[References] PMLR, 11\u201313 Apr 2011. [10] G. Reents and R. Urbanczik. Self-averaging and on-line learning. Phys. Rev. Lett., 80:5445\u20135448, Jun 1998. [11] M. Biehl, P. Riegler, and C. W\u00a8ohler. Transient dynamics of on-line learning in two-layered neural networks. Journal of Physics A: Mathematical and General, 29(16):4769, 1996.",
+    "token_count": 115,
+    "type": "text",
+    "section": "References"
+  }
+]

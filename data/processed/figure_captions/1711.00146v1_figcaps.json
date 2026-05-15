@@ -1,0 +1,22 @@
+[
+  {
+    "chunk_id": "1711.00146v1_figcap_p1_2",
+    "paper_id": "1711.00146v1",
+    "page": 1,
+    "text": "Fig. 2.\nPascal VOC detection and segmentation samples.",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1711.00146v1_page1_img0.png",
+    "linked_image_chunk_id": "1711.00146v1_img_p1_0"
+  },
+  {
+    "chunk_id": "1711.00146v1_figcap_p1_3",
+    "paper_id": "1711.00146v1",
+    "page": 1,
+    "text": "Fig. 3.\nAerial view detection and segmentation samples.",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1711.00146v1_page1_img2.png",
+    "linked_image_chunk_id": "1711.00146v1_img_p1_2"
+  }
+]

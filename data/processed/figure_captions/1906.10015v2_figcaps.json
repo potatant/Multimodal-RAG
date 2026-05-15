@@ -1,0 +1,182 @@
+[
+  {
+    "chunk_id": "1906.10015v2_figcap_p3_1",
+    "paper_id": "1906.10015v2",
+    "page": 3,
+    "text": "Fig. 1: Artistic pieces representing di\ufb00erent perceptions of the world. (a) Hunted, c\u20dd2019\nHenry Cockburn, a SZ diagnosed artist. (b) Drawing by Nadia Chomyn at the age of 5, a\ngifted ASD diagnosed child, reprinted from [7], c\u20dd2012 Lorna Selfe.",
+    "token_count": 52,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page3_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p3_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p12_2",
+    "paper_id": "1906.10015v2",
+    "page": 12,
+    "text": "Fig. 2: Pruning rule used for the Hop\ufb01eld Network in [53].\nThe connections are pruned\ndepending on the connection weight and the distance between the connected neurons.\nA:\nConnections before pruning. B: Connections after pruning. Reprinted from [53].",
+    "token_count": 49,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page12_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p12_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p14_3",
+    "paper_id": "1906.10015v2",
+    "page": 14,
+    "text": "Fig. 3: Schematic illustration of the proposed model: An ANN models the frontal module,\nreceiving input from internal connections c, external connections from the medial temporal\nlobe e and connections T from distant cortical modules modeled as external noise. Highlighted\nin red are the modi\ufb01cations made on the Hop\ufb01eld network to imitate schizophrenic behavior:\nDecrease of external input projections, and increase of internal projections and external noise.\nAdapted from [85]\n.",
+    "token_count": 92,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page14_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p14_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p16_4",
+    "paper_id": "1906.10015v2",
+    "page": 16,
+    "text": "Fig. 4: Attention and context.\n(a) Stroop card test used for SZ, reprinted from [98] (b)\nNeural network model used for the Stroop task in [19]. Highlighted in red are the neurons\nwith modi\ufb01ed gain.",
+    "token_count": 45,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page16_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p16_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p17_5",
+    "paper_id": "1906.10015v2",
+    "page": 17,
+    "text": "Fig. 5: Continuous performance test. (a) Simpli\ufb01ed CPT Identical Pair test used (b) Neural\nnetwork model for the CPT adapted from [19]. Highlighted in red are the neurons whose gain\nwas decreased to model disturbed processing in the prior stimulus module.",
+    "token_count": 53,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page17_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p17_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p17_6",
+    "paper_id": "1906.10015v2",
+    "page": 17,
+    "text": "Fig. 6: Lexical disambiguation. (a) Task with context dependent meaning word. (b) Neural\nnetwork model reprinted from [19]. Highlighted in red are the (context) neurons whose gain\nwas reduced to 0.6.",
+    "token_count": 40,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page17_img3.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p17_3"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p18_7",
+    "paper_id": "1906.10015v2",
+    "page": 18,
+    "text": "Fig. 7: Auditory hallucinations (a) Neural network model used in [105]. Input of the network\nare simulated phonetic codes, output are semantic features of the input word. Highlighted in\nred are the connections the pruning rule was applied on to imitate schizophrenic symptoms.\n(b) Word detection results depending on connection pruning.\nSpontaneous detections are\nobserved for excessive pruning. Reprinted from [105] with permission.",
+    "token_count": 81,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page18_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p18_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p19_8",
+    "paper_id": "1906.10015v2",
+    "page": 19,
+    "text": "Fig. 8: Visual illusions where the brain infers di\ufb00erent interpretations depending on the prior\ninformation or context. (a) Ortaggi in una ciotola o l\u2019Ortolano. G. c\u20ddArcimboldo 1590. (b)\nTacher illusion [110]. (c) Forever Allways, c\u20ddOctavio Ocampo 1976. (d) Dallenbach\u2019s illusion\n1952 [111].",
+    "token_count": 54,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page19_img3.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p19_3"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p20_9",
+    "paper_id": "1906.10015v2",
+    "page": 20,
+    "text": "Fig. 9: Illustration of Bayesian inference: The posterior belief is generated by inference of\nprior belief and sensory evidence. Depending on the variance (precision) of prior and sensory\nevidence, the posterior belief will be in\ufb02uenced more by one of the previous. Adapted from\n[86].",
+    "token_count": 57,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page20_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p20_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p22_10",
+    "paper_id": "1906.10015v2",
+    "page": 22,
+    "text": "Fig. 10: Prediction sonograms of the auditory signal of a birdsong (left), prediction error\nwith respect to stimulus (middle) and used model (right), when last three chirps are omitted.\nTop row: Unmodi\ufb01ed model generates prediction error increases with the \ufb01rst missing chirp,\nwhich corresponds to normal behavior. Middle row: With reduced precision at second level\nthe model is unable to predict the third chirp, and the prediction error for missing chirps is\nreduced. Bottom row: With compensatory sensory precision reduction in \ufb01rst level, there is a\ncomplete failure of perceptual inference. Despite the wrong predictions, almost no prediction\nerror is generated due to missing precise sensory information. This behavior is compared to\nauditory hallucinations. Reprinted from [86] with kind permission.",
+    "token_count": 156,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page22_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p22_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p25_11",
+    "paper_id": "1906.10015v2",
+    "page": 25,
+    "text": "Fig. 11: (A) Tasks to be performed by the robot: when the object is on the Right move the\nobject backward and forward, when the object is on the Left move the object up and down.\n(B) MTRNN network architecture. Highlighted with a red ellipse are the connections between\nfast and slow context units that are degraded with noise to imitate schizophrenic behavior.\nAdapted from [57].",
+    "token_count": 85,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page25_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p25_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p29_12",
+    "paper_id": "1906.10015v2",
+    "page": 29,
+    "text": "Fig. 12: Semantic network used to explain the conjunctive coding hypothesis. In the hid-\nden layers, the feed-forward neural network generates internal representations of the inputs\n(highlighted in red). Words describing similar concepts should produce similar internal repre-\nsentations that overlap with each other. The author suggests that excessive conjunctive coding\nto avoid these overlaps could produce excessive discrimination, such as in autistic perception.\nAdapted from [120].",
+    "token_count": 87,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page29_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p29_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p31_13",
+    "paper_id": "1906.10015v2",
+    "page": 31,
+    "text": "Fig. 13: Mexican-hat function of the SOM. It de\ufb01nes the strength of lateral connections\ndepending on distance to current neuron. The red arrows point to the part that is modi\ufb01ed\nto simulate autistic perception (excessive lateral feedback inhibition). Adapted from [70].",
+    "token_count": 53,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page31_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p31_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p33_14",
+    "paper_id": "1906.10015v2",
+    "page": 33,
+    "text": "Fig. 14: Left: Overview of the neocognitron\u2019s structure. Right: Detailed view of the connec-\ntions between C-cell layers UC and S-cell layers US. Highlighted in red are the inhibitory con-\nnections that are modi\ufb01ed to in\ufb02uence the ratio between inhibition and excitation. Adapted\nfrom [69].",
+    "token_count": 58,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page33_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p33_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p34_15",
+    "paper_id": "1906.10015v2",
+    "page": 34,
+    "text": "Fig. 15: The neocognitron is fed with a visual stimulus consisting of local patterns (here 3)\nand global patterns (here 2), which are incongruent. In normal conditions the network should\nbe able to detect both local and global patterns.",
+    "token_count": 50,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page34_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p34_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p35_16",
+    "paper_id": "1906.10015v2",
+    "page": 35,
+    "text": "Fig. 16: Three di\ufb00erent networks with di\ufb00erent degrees of randomness. (a) is a locally over-\nconnected network (corresponding to ASD individuals), (b) is a small-world network with\nmany local clusters and a few longer connections (corresponding to typically developed in-\ndividuals), (c) is a random network including many wide-range connections. (d) shows the\nstructure of each single neuron group with excitatory (red) and inhibitory (blue) connections.\nNote that the number of nodes and edges in (a), (b) and (c) remains the same. Reprinted\nwith permission from [59], originally based on [149].",
+    "token_count": 118,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page35_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p35_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p38_17",
+    "paper_id": "1906.10015v2",
+    "page": 38,
+    "text": "Fig. 17: Left: Overview of the interactive tasks the robot must perform. Right: Overview of\nthe ANN model used for the experiments. Highlighted in red are the variance units where a\nconstant K is added to increase or decrease the sensory precision in order to imitate autistic\nbehavior. Adapted from [79].",
+    "token_count": 66,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1906.10015v2_page38_img0.png",
+    "linked_image_chunk_id": "1906.10015v2_img_p38_0"
+  },
+  {
+    "chunk_id": "1906.10015v2_figcap_p41_19",
+    "paper_id": "1906.10015v2",
+    "page": 41,
+    "text": "Fig. 19: E\ufb00ect of changing the external contribution parameter of the S-CTRNN from Fig. 18\non behavioral output (top) and on internal representation quality, evaluated in the two-\ndimenisonal principal components (PC) space (bottom). Adapted from [80].",
+    "token_count": 48,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

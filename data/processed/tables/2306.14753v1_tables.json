@@ -1,0 +1,242 @@
+[
+  {
+    "chunk_id": "2306.14753v1_table_p10_t0",
+    "paper_id": "2306.14753v1",
+    "page": 10,
+    "text": "[TABLE from page 11]\n|  |\n| --- |\n|  |\n|  |",
+    "token_count": 11,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p10_t1",
+    "paper_id": "2306.14753v1",
+    "page": 10,
+    "text": "[TABLE from page 11]\n|  |\n| --- |\n|  |\n|  |",
+    "token_count": 11,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p10_t2",
+    "paper_id": "2306.14753v1",
+    "page": 10,
+    "text": "[TABLE from page 11]\n|  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 53,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p10_t3",
+    "paper_id": "2306.14753v1",
+    "page": 10,
+    "text": "[TABLE from page 11]\n|  |\n| --- |\n|  |\n|  |",
+    "token_count": 11,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p14_t0",
+    "paper_id": "2306.14753v1",
+    "page": 14,
+    "text": "[TABLE from page 15]\n| MLmodel | T\nN | L | N(L) | d(L) | (L) | N\nw |\n| --- | --- | --- | --- | --- | --- | --- |\n| aPC | 10\n100\n1000 | 1\n1\n1 | 1\n1\n1 | 2\n4\n6 | A\nnone\nnone\nnone | L\n10 MSE+\n35 MSE+\n84 MSE+ |\n| DANN | 10\n100\n1000 | 3\n4\n4 | [6,6,1]\n[9,6,3,1]\n[10,8,6,1] | [1,1,1]\n[1,1,1,1]\n[1,1,1,1] | eq. (9)\neq. (9)\neq. (9) | 78 MSE+\n127 MSE+\n189 MSE+ |\n| DaPCNN | 10\n100\n1000 | 2\n3\n3 | [3,1]\n[3,3,1]\n[3,3,1] | [2,2]\n[2,2,2]\n[3,3,2] | eq. (22)\neq. (22)\neq. (22) | 40 MSE+\n70 MSE+\n130 MSE+ |",
+    "token_count": 169,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p16_t0",
+    "paper_id": "2306.14753v1",
+    "page": 16,
+    "text": "[TABLE from page 17]\n|  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "token_count": 49,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p16_t1",
+    "paper_id": "2306.14753v1",
+    "page": 16,
+    "text": "[TABLE from page 17]\n|  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "token_count": 45,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p16_t2",
+    "paper_id": "2306.14753v1",
+    "page": 16,
+    "text": "[TABLE from page 17]\n|  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "token_count": 49,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p16_t3",
+    "paper_id": "2306.14753v1",
+    "page": 16,
+    "text": "[TABLE from page 17]\n| MLmodel | T\nN | L | N(L) | d(L) | (L) | N\nw |  |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| aPC | 100\n500\n1000 | 1\n1\n1 | 1\n1\n1 | 2\n3\n4 | A\nnone\nnone\nnone | 66\n286\n1001 | LF\nMSE+MSW\nMSE+MSW\nMSE+MSW |\n| DANN | 100\n500\n1000 | 4\n4\n4 | [9,6,3,1]\n[15,10,5,1]\n[15,10,5,1] | [1,1,1,1]\n[1,1,1,1]\n[1,1,1,1] | eq. (9)\neq. (9)\neq. (9) | 175\n386\n386 | MSE+MSW\nMSE+MSW\nMSE+MSW |\n| DaPCNN | 100\n500\n1000 | 2\n2\n2 | [5,1]\n[10,1]\n[10,1] | [2,3]\n[2,3]\n[2,3] | eq. (22)\neq. (22)\neq. (22) | 386\n946\n946 | MSE+MSW\nMSE+MSW\nMSE+MSW |",
+    "token_count": 176,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p17_t0",
+    "paper_id": "2306.14753v1",
+    "page": 17,
+    "text": "[TABLE from page 18]\n|  |\n| --- |\n| aPC\nDANN\nDaPC NN |",
+    "token_count": 14,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p18_t0",
+    "paper_id": "2306.14753v1",
+    "page": 18,
+    "text": "[TABLE from page 19]\n|  |  | DAN\nDaP |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |",
+    "token_count": 53,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p18_t1",
+    "paper_id": "2306.14753v1",
+    "page": 18,
+    "text": "[TABLE from page 19]\n| DANN\nDaPC NN |\n| --- |\n|  |\n|  |\n|  |\n|  |\n|  |\n|  |\n|  |",
+    "token_count": 28,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p18_t2",
+    "paper_id": "2306.14753v1",
+    "page": 18,
+    "text": "[TABLE from page 19]\n|  | DA\nDa | NN\nPC | NN |  |\n| --- | --- | --- | --- | --- |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |",
+    "token_count": 83,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p18_t3",
+    "paper_id": "2306.14753v1",
+    "page": 18,
+    "text": "[TABLE from page 19]\n|  |  |  |  |  |\n| --- | --- | --- | --- | --- |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |",
+    "token_count": 45,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p18_t4",
+    "paper_id": "2306.14753v1",
+    "page": 18,
+    "text": "[TABLE from page 19]\n|  |  |  |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |",
+    "token_count": 35,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p18_t5",
+    "paper_id": "2306.14753v1",
+    "page": 18,
+    "text": "[TABLE from page 19]\n|  |  |  |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n|  |  |  |",
+    "token_count": 35,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p19_t0",
+    "paper_id": "2306.14753v1",
+    "page": 19,
+    "text": "[TABLE from page 20]\n| MLmodel | T\nN | L | N(L) | d(L) | (L) | N\nw |  |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| aPC | 100\n500\n1000 | 1\n1\n1 | 1\n1\n1 | 3\n5\n10 | A\nnone\nnone\nnone | 20\n56\n286 | LF\nMSE+MSW\nMSE+MSW\nMSE+MSW |\n| DANN | 100\n500\n1000 | 3\n3\n4 | [8,6,1]\n[8,6,1]\n[10,8,6,1] | [1,1,1,1]\n[1,1,1,1]\n[1,1,1,1] | eq. (9)\neq. (9)\neq. (9) | 93\n93\n189 | MSE+MSW\nMSE+MSW\nMSE+MSW |\n| DaPCNN | 100\n500\n1000 | 2\n2\n2 | [3,1]\n[3,3]\n[3,1] | [2,2]\n[2,2]\n[3,3] | eq. (22)\neq. (22)\neq. (22) | 40\n80\n80 | MSE+MSW\nMSE+MSW\nMSE+MSW |",
+    "token_count": 176,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p20_t0",
+    "paper_id": "2306.14753v1",
+    "page": 20,
+    "text": "[TABLE from page 21]\n| MLmodel | T\nN | L | N(L) | d(L) | (L) | N\nw |  |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| aPC | 27\n216\n1331 | 1\n1\n1 | 1\n1\n1 | 2\n5\n10 | A\nnone\nnone\nnone | 10\n56\n286 | LF\nMSE+MSW\nMSE+MSW\nMSE+MSW |\n| DANN | 27\n216\n1331 | 3\n3\n4 | [8,6,1]\n[8,6,1]\n[10,8,6,1] | [1,1,1,1]\n[1,1,1,1]\n[1,1,1,1] | eq. (9)\neq. (9)\neq. (9) | 93\n93\n189 | MSE+MSW\nMSE+MSW\nMSE+MSW |\n| DaPCNN | 27\n216\n1331 | 2\n2\n2 | [3,1]\n[3,1]\n[3,1] | [2,2]\n[2,2]\n[3,3] | eq. (22)\neq. (22)\neq. (22) | 40\n40\n80 | MSE+MSW\nMSE+MSW\nMSE+MSW |",
+    "token_count": 176,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p20_t1",
+    "paper_id": "2306.14753v1",
+    "page": 20,
+    "text": "[TABLE from page 21]\n|  |  |  |  |  | N |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  | aPC\nDAN | N |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  | DaP\nRefe | C NN\nrence |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 119,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p20_t2",
+    "paper_id": "2306.14753v1",
+    "page": 20,
+    "text": "[TABLE from page 21]\n|  |  |  |  |  | N |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  | aPC\nDAN | N |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  | DaP\nRefe | C NN\nrence |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 119,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p21_t0",
+    "paper_id": "2306.14753v1",
+    "page": 21,
+    "text": "[TABLE from page 22]\n|  |  |  |  |  | N |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  | aPC\nDAN | N |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  | DaP\nRefe | C NN\nrence |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 119,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p21_t1",
+    "paper_id": "2306.14753v1",
+    "page": 21,
+    "text": "[TABLE from page 22]\n|  |  |  |  |  | N |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  | aPC\nDAN | N |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  | DaP\nRefe | C NN\nrence |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 119,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p21_t2",
+    "paper_id": "2306.14753v1",
+    "page": 21,
+    "text": "[TABLE from page 22]\n|  |  |  |  |  | N |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  | aPC\nDAN | N |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  | DaP\nRefe | C NN\nrence |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 119,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p21_t3",
+    "paper_id": "2306.14753v1",
+    "page": 21,
+    "text": "[TABLE from page 22]\n|  |  |  |  |  | N |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  | aPC\nDAN | N |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  | DaP\nRefe | C NN\nrence |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 119,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p21_t4",
+    "paper_id": "2306.14753v1",
+    "page": 21,
+    "text": "[TABLE from page 22]\n|  |  |  |  |  | N |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  | aPC\nDAN | N |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  | DaP\nRefe | C NN\nrence |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 119,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p21_t5",
+    "paper_id": "2306.14753v1",
+    "page": 21,
+    "text": "[TABLE from page 22]\n|  |  |  |  |  | N |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  | aPC\nDAN | N |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  | DaP\nRefe | C NN\nrence |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |\n|  |  |  |  |  |  |",
+    "token_count": 119,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p22_t0",
+    "paper_id": "2306.14753v1",
+    "page": 22,
+    "text": "[TABLE from page 23]\n| 100 100 101 noitaiveD\nrorrE eulaV\naPC\n10-1 derauqS 10-1 naeM 100 dradnatS DANN DaPC NN\naPCFT\nDANN\n10-2 naeM 10-2 D aP a C PC FT ANN fo rorre 10-1 fo DANNFT DaPC NNFT\nDANNFT rorre\netulosbA DaPCANNFT etulosbA\n10-3 10-3 10-2\netulosbA\n10-4 10-4 10-3\n102 103 102 103 102 103\nNumber of model runs / training points Number of model runs / training points Number of model runs / training points |  |  |\n| --- | --- | --- |\n|  |  |  |\n|  | aPC\nDANN\nDaPC NN\naPCFT\nDANNFT |  |\n|  | DaPC NNFT |  |",
+    "token_count": 136,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p22_t1",
+    "paper_id": "2306.14753v1",
+    "page": 22,
+    "text": "[TABLE from page 23]\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 165,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p22_t2",
+    "paper_id": "2306.14753v1",
+    "page": 22,
+    "text": "[TABLE from page 23]\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  | DANN |  |  |  |  |  |  |  |  |  |\n|  |  |  |  | DaPCAN\naPCFT\nDANNFT\nDaPCAN | N\nNF | T |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 165,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2306.14753v1_table_p22_t3",
+    "paper_id": "2306.14753v1",
+    "page": 22,
+    "text": "[TABLE from page 23]\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 165,
+    "type": "table"
+  }
+]

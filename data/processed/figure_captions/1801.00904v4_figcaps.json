@@ -1,0 +1,42 @@
+[
+  {
+    "chunk_id": "1801.00904v4_figcap_p0_1",
+    "paper_id": "1801.00904v4",
+    "page": 0,
+    "text": "Figure 1: ScreenerNet learns the valuation of train-\ning samples for a main network. It regresses the\nsample into its signi\ufb01cance for training; signi\ufb01cant\nif it is hard for the current performance of the main\nnetwork, and non-signi\ufb01cant if it is easy.",
+    "token_count": 54,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1801.00904v4_page0_img2.png",
+    "linked_image_chunk_id": "1801.00904v4_img_p0_2"
+  },
+  {
+    "chunk_id": "1801.00904v4_figcap_p3_3",
+    "paper_id": "1801.00904v4",
+    "page": 3,
+    "text": "Figure 3: Optimization path of a ScreenerNet attached net-\nwork. The numbers in blue boxes show the order of gradient\nupdate.",
+    "token_count": 27,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1801.00904v4_page3_img0.png",
+    "linked_image_chunk_id": "1801.00904v4_img_p3_0"
+  },
+  {
+    "chunk_id": "1801.00904v4_figcap_p6_7",
+    "paper_id": "1801.00904v4",
+    "page": 6,
+    "text": "Figure 7: Confusion matrix only with the failed\nexamples for visual clarity. Each number in\nthe cell shows the number of mis-classi\ufb01cation.\nNote that the diagonal of the matrix is zero be-\ncause successes are excluded for the visualiza-\ntion. (Left) by the network without ScreenerNet\n(Right) by ScreenerNet augmented network.",
+    "token_count": 66,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1801.00904v4_page6_img0.png",
+    "linked_image_chunk_id": "1801.00904v4_img_p6_0"
+  },
+  {
+    "chunk_id": "1801.00904v4_figcap_p6_9",
+    "paper_id": "1801.00904v4",
+    "page": 6,
+    "text": "Figure 9: Weight progress curves and their corre-\nsponding training images in MNIST. In (b) and (c)\nGreen number denotes the ground truth label and\nthe number below denotes the \ufb01nal weight value.",
+    "token_count": 42,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1801.00904v4_page6_img10.png",
+    "linked_image_chunk_id": "1801.00904v4_img_p6_10"
+  }
+]

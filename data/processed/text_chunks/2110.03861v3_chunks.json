@@ -1,0 +1,344 @@
+[
+  {
+    "chunk_id": "2110.03861v3_chunk_0",
+    "paper_id": "2110.03861v3",
+    "page": 0,
+    "text": "[Body] QTN-VQC: AN END-TO-END LEARNING FRAMEWORK FOR QUANTUM NEURAL NETWORKS A PREPRINT Jun Qi Georgia Institute of Technology jqi41@gatech.edu Chao-Han Huck Yang Georgia Institute of Technology huckiyang@gatech.edu Pin-Yu Chen IBM Research pin-yu.chen@ibm.com November 24, 2021",
+    "token_count": 78,
+    "type": "text",
+    "section": "Body"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_1",
+    "paper_id": "2110.03861v3",
+    "page": 0,
+    "text": "[Abstract] The advent of noisy intermediate-scale quantum (NISQ) computers raises a crucial challenge to design quantum neural networks for fully quantum learning tasks. To bridge the gap, this work proposes an end-to-end learning framework named QTN-VQC, by introducing a trainable quantum tensor network (QTN) for quantum embedding on a variational quantum circuit (VQC). The archi- tecture of QTN is composed of a parametric tensor-train network for feature extraction and a tensor product encoding for quantum embedding. We highlight the QTN for quantum embedding in terms of two perspectives: (1) we theoretically characterize QTN by analyzing its representation power of input features; (2) QTN enables an end-to-end parametric model pipeline, namely QTN-VQC, from the generation of quantum embedding to the output measurement. Our experiments on the MNIST dataset demonstrate the advantages of QTN for quantum embedding over other quantum embedding approaches.",
+    "token_count": 188,
+    "type": "text",
+    "section": "Abstract"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_2",
+    "paper_id": "2110.03861v3",
+    "page": 0,
+    "text": "[1 Introduction] The state-of-the-art machine learning (ML), particularly based on deep neural networks (DNN), has enabled a wide spectrum of successful applications ranging from the everyday deployment of speech recognition [1] and computer vision [2] through to the frontier of scienti\ufb01c research in synthetic biology [8]. Despite rapid theoretical and empirical progress in DNN based regression and classi\ufb01cation [9], DNN training algorithms are computationally expensive for many new scienti\ufb01c applications, such as new drug discovery [10], which requires computational resources that are beyond the computational limits of classical hardwares [11]. Fortunately, the imminent advent of quantum computing devices opens up new possibilities of exploiting quantum machine learning (QML) [12, 13, 14, 15, 16, 17] to improve the computational ef\ufb01ciency of ML algorithms in the new scienti\ufb01c domains. Although the exploitation of quantum computing devices to carry out QML is still in its initial exploratory stages, the rapid development in quantum hardware has motivated advances in quantum neural networks (QNN) to run in noisy intermediate-scale quantum (NISQ) devices [18, 19, 20, 21]. A NISQ device means that not enough qubits could be spared for quantum error correction, and the imperfect qubits have to be directly used at the physical layer. Even though, a compromised QNN approach is proposed by employing hybrid quantum-classical models that rely on the optimization of variational quantum circuits (VQC) [22, 23]. The resilience of the VQC based models to certain types of quantum noise errors and high \ufb02exibility concerning coherence time and gate requirements [24] admit many practical implementations of QNN on NISQ devices [25, 26, 27, 28, 29, 30, 31, 32]. One notable limitation in the current QNN training pipeline is that the quantum embedding is not fully realizable in a quantum computer, which may impede the learning of the QNN. Hence, this work proposes QTN-VQC to enable an end-to-end trainable QNN, including data embedding to quantum measurements, that are easily realizable in quantum devices, where QTN stands for the quantum tensor network [33, 34, 12, 35] for generating quantum embedding.",
+    "token_count": 486,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_3",
+    "paper_id": "2110.03861v3",
+    "page": 1,
+    "text": "[1 Introduction] Hence, this work proposes QTN-VQC to enable an end-to-end trainable QNN, including data embedding to quantum measurements, that are easily realizable in quantum devices, where QTN stands for the quantum tensor network [33, 34, 12, 35] for generating quantum embedding. As shown in Figure 1, our QNN builds a unitary linear operator that consists of three main components: (1) quantum embedding generation; (2) variational quantum circuit; (3) measurement. Quantum embedding generation, also known as quantum encoding, applies a \ufb01xed unitary linear operator Hx transforming classical vectors x to quantum states |\u03c8x\u27e9 arXiv:2110.03861v3  [quant-ph]  22 Nov 2021 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT Ux|0\u27e9\u2a02S = |\u03c8x\u27e9 H\u03b8|\u03c8x\u27e9= |g\u03b8(x)\u27e9 |0\u27e9 |0\u27e9 |0\u27e9 Classical data x Variational Quantum Circuit Quantum Embedding Generation z1 z2 zS Measurement H\u03b8 \u2133(|g\u03b8(x)\u27e9) Hx Figure 1: An illustration of QNN based on VQC. Ux|0\u27e9\u2a02S = |\u03c8x\u27e9 |0\u27e9 |0\u27e9 |0\u27e9 Input y (a) A dense layer for dimension reduction Ux|0\u27e9\u2a02S = |\u03c8x\u27e9 |0\u27e9 |0\u27e9 |0\u27e9 (b) A Tensor-Train layer for dimension reduction Quantum  Embedding Quantum  Embedding x Dense TTN x Input y Figure 2: Different paradigms for quantum embedding. (a) a dense layer is used to generate low-dimensional vector x from a high-dimensional one y; (b) a TTN is used for dimension reduction. in a Hilbert space. This step is an important aspect of designing quantum algorithms that directly impact the entire computation cost of VQC and owns a characteristic of quantum superposition. Moreover, the VQC comprises two types of quantum gates: (1) Controlled-NOT (CNOT) gates; (2) learnable parametric quantum gates. The CNOT gates ensure the property of quantum entanglement through mutually connecting the qubits, and the parametric quantum gates can be adjustable to best \ufb01t the quantum input states.",
+    "token_count": 501,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_4",
+    "paper_id": "2110.03861v3",
+    "page": 1,
+    "text": "[1 Introduction] The CNOT gates ensure the property of quantum entanglement through mutually connecting the qubits, and the parametric quantum gates can be adjustable to best \ufb01t the quantum input states. The model parameters of VQC should be optimized by employing variants of gradient descent algorithms during the training process. Those parametric quantum gates of VQC are similar to the weights assigned to DNN, and such quantum circuits have been justi\ufb01ed to be resilient to quantum noises [36, 21, 37]. Besides, the measurement M(|g\u03b8(x)\u27e9) aims at projecting the quantum output states |g\u03b8(x)\u27e9to one classical output zi. This work focuses on quantum embedding generation because it is quite related to the practical usage in machine learning applications in terms of computational cost and representation capability of classical input features. In par- ticular, we design a novel quantum tensor network (QTN) for quantum embedding generation. More speci\ufb01cally, the QTN consists of a tensor-train network (TTN) for dimension reduction and a quantum tensor encoding framework for outputting quantum embeddings. The dimension reduction is a necessary procedure before the quantum encoding because only a small number of qubits could be supported on available NISQ computers at this moment. A typical approach for dimension reduction relies on a classical fully-connected layer, also known as a dense layer, to convert high-dimensional input vectors y into low-dimensional ones x. However, since a dense layer cannot be physically mapped on a quantum computer, much overhead has to be incurred by frequently communicating between classical and quantum devices during the end-to-end training pipeline. As shown in Figure 2 (b), one of our contribution is to leverage a tensor train network (TTN) to replace the dense layer in Figure 2 (a). The bene\ufb01ts of applying TTN arise from two aspects: (1) TTN can maintain the representation power of the dense layer, which will be justi\ufb01ed in our theorems; (2) TTN is a tensor network and can be \ufb02exibly placed in quantum computers, which enables an end-to-end training process fully conducted in a quantum computer.",
+    "token_count": 445,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_5",
+    "paper_id": "2110.03861v3",
+    "page": 1,
+    "text": "[1 Introduction] Moreover, in this work, a tensor product encoding (TPE) is delicately designed for generating quantum embedding, which builds the relationship between a classical vector x and the corresponding quantum state |x\u27e9; Besides, we further investigate the representation of QTN-VQC in terms of model size and non-linear activation function used in TTN. We denote 2 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT a QTN as the combination of TTN and TPE and utilize QTN-VQC as a genuine end-to-end learning framework for QNN.",
+    "token_count": 120,
+    "type": "text",
+    "section": "1 Introduction"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_6",
+    "paper_id": "2110.03861v3",
+    "page": 2,
+    "text": "[2 Related Work] The work [14, 12, 38] demonstrate that VQC shows great promise in surpassing the performance of classical ML. Prominent examples of VQC based models include quantum approximate optimization algorithm (QAOA) [36], and quantum circuit learning (QCL) [23]. Various architectures and geometries of VQC have been shown in tasks ranging from image classi\ufb01cation [39, 40, 41] to reinforcement learning [25]. As for quantum embedding, basis encoding is the process of associating classical input data in the form of binary strings with the computational basis state of a quantum system [42]. Similarly, amplitude encoding is a technique in- volving encoding data into the amplitudes of a quantum state [43]. Unfortunately, the computational cost of both quan- tum embedding and amplitude encoding becomes exponentially expensive with the increasing number of qubits [15]. A new technique of angle embedding makes use of the quantum gates to generate quantum states [44], but it cannot deal with the high-dimensional feature inputs. Therefore, this work exploits the use of TTN for dimension reduction followed by a TPE for generating quantum embedding. In particular, this work employs the TTN for dimensionality reduction. The TTN model based on TT decomposition in neural networks was \ufb01rst proposed in [45], and it could be \ufb02exibly extended the convolutional neural network (CNN) [46] and recurrent neural network (RNN) [47]. The empirical study of TTN on machine learning tasks shows that TTN is capable of maintaining the DNN baseline results [48, 49, 50, 51]. However, to our best knowledge, no existing works have applied TTN to QML. Besides, since the tensor network-based machine learning model like TTN is closely related to quantum machine learning in terms of their model structures [5, 6], the QTN-VQC model can be directly regarded as the classical simulation of the corresponding quantum machine learning. In addition to a classical dense layer, more complicated architectures like AlexNet [3] could be used for dimension reduction, and we also compare the performance between TTN and AlexNet-based models.",
+    "token_count": 446,
+    "type": "text",
+    "section": "2 Related Work"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_7",
+    "paper_id": "2110.03861v3",
+    "page": 2,
+    "text": "[3 Notations] We denote RI as a I-dimensional real coordinate space, and RI1\u00d7I2\u00d7\u00b7\u00b7\u00b7IK refers to a space of K-order tensors. The symbol W \u2208RI1\u00d7I2\u00d7\u00b7\u00b7\u00b7\u00d7IK represents a K-order multi-dimensional tensor in RI1\u00d7I2\u00d7\u00b7\u00b7\u00b7IK, and the symbols v \u2208RI and W \u2208RI\u00d7J represent a vector and a matrix, respectively. For the notations of quantum computing, \u2200v \u2208RI, the symbol |v\u27e9denotes a quantum state associated with a 2I- dimensional vector in a Hilbert space. Particularly, |0\u27e9= [1 0]T and |1\u27e9= [0 1]T . The quantum gate RY (\u03b8) means a Pauli-Y gate with a unitary operator as de\ufb01ned in Eq. (1), which implies a qubit rotates the Bloch sphere along the Y-axis by a given angle \u03b8. RY (\u03b8) = \u0014 cos \u03b8 2 \u2212i sin \u03b8 2 \u2212i sin \u03b8 2 cos \u03b8 2 \u0015 (1) Moreover, the operator \u2297is a tensor product. Given the vectors vi \u2208RI, the tensor product of I vectors is de\ufb01ned as \u2297I i=1vi, which is a 2I-dimensional vector and can provide a compact representation for v1 \u2297v2 \u2297\u00b7 \u00b7 \u00b7 \u2297vI. Similarly, the symbol |0\u27e9\u2297S means a tensor product of S quantum states of |0\u27e9. Furthermore, for a scalar v, the quantum state |v\u27e9can be written as: |v\u27e9= cos v|0\u27e9+ sin v|1\u27e9= \u0014 cos v sin v \u0015 . (2)",
+    "token_count": 366,
+    "type": "text",
+    "section": "3 Notations"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_8",
+    "paper_id": "2110.03861v3",
+    "page": 3,
+    "text": "[4 QTN-VQC: Our Proposed End-to-End Learning Framework] This section introduces our proposed end-to-end learning framework, namely QTN-VQC in this work. As shown in Figure 3, the QTN model includes two components (a) TTN and (b) TPE, which will be separately introduced in Section 4.1 and Section 4.2. Moreover, Figure 4 illustrates the framework of VQC and Section 4.3 is devoted to discussing the details of VQC. 3 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT r1 r2 rK\u22121 rK IK\u22122 IK\u22121 IK I1 I2 I3 r0 rK\u22122 J1 J2 J3 JK\u22122 JK\u22121 JK (a) Tensor-Train Network: given a set of TT-ranks  , a circle  represents a core tensor and each line is related to a dimension. {r1, r2, . . . , rK} |0\u27e9 |0\u27e9 |0\u27e9 (b)   Tensor Product Encoding:   denotes the Pauli-Y rotation gate RY(\u03c0x) RY(\u03c0x1) RY(\u03c0x2) RY(\u03c0xd) Figure 3: A demonstration of quantum tensor network for quantum embedding.",
+    "token_count": 260,
+    "type": "text",
+    "section": "4 QTN-VQC: Our Proposed End-to-End Learning Framework"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_9",
+    "paper_id": "2110.03861v3",
+    "page": 3,
+    "text": "[4.1 Tensor Train Network for Dimension Reduction] We leverage TTN [52] for the dimension reduction of input features. TTN relies on the TT decomposition [45] and has been commonly employed in machine learning tasks like speech processing [53] and computer vision [50]. The TT decomposition assumes that given a set of TT-ranks {r0, r1, ..., rK}, a K-order tensor X \u2208RI1\u00d7I2\u00d7\u00b7\u00b7\u00b7\u00d7IK is factorized into the multiplication of 3-order tensors Xk \u2208Rrk\u22121\u00d7Ik\u00d7rk. In more detail, given a set of indices {i1, i2, ..., iK}, X(i1, i2, ..., iK) is decomposed as: X(i1, i2, ..., iK) = K Y k=1 Xk(ik), (3) where \u2200ik \u2208[Ik], Xk(ik) \u2208Rrk\u22121\u00d7rk. Since r0 = r1 = 1, the term QK k=1 Xk(ik) is a scalar value. TTN employs the TT decomposition in a dense layer and is explicitly demonstrated in Figure 3 (a). In more detail, for an input tensor X \u2208RI1\u00d7I2\u00d7\u00b7\u00b7\u00b7\u00d7IK and an output tensor Y \u2208RJ1\u00d7J2\u00d7\u00b7\u00b7\u00b7\u00d7JK, we achieve Y(j1, j2, ..., jK) = I1 X i1=1 I2 X i2=1 \u00b7 \u00b7 \u00b7 IK X iK=1 W ((i1, j1), (i2, j2), ..., (iK, jK)) X(i1, i2, ..., iK) = I1 X i1=1 I2 X i2=1 \u00b7 \u00b7 \u00b7 IK X iK=1 K Y k=1 Wk(ik, jk) ! \u00b7 K Y k=1 Xk(ik) = K Y k=1 Ik X ik=1 Wk(ik, jk)Xk(ik) ! = K Y k=1 Yk(jk), (4)",
+    "token_count": 434,
+    "type": "text",
+    "section": "4.1 Tensor Train Network for Dimension Reduction"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_10",
+    "paper_id": "2110.03861v3",
+    "page": 3,
+    "text": "[4.1 Tensor Train Network for Dimension Reduction] K Y k=1 Wk(ik, jk) ! \u00b7 K Y k=1 Xk(ik) = K Y k=1 Ik X ik=1 Wk(ik, jk)Xk(ik) ! = K Y k=1 Yk(jk), (4) where Xk(ik) \u2208Rrk\u22121\u00d7rk, and Yk(jk) \u2208Rrk\u22121\u00d7rk which results in a scalar QK k=1 Yk(jk) because of the ranks r0 = r1 = 1; W((i1, j1), (i2, j2), ..., (iK, jK)) is closely associated with W(m1, m2, ..., mK) as de\ufb01ned in Eq. (3), if each index mk = ik \u00d7 jk is set. The multi-dimensional tensor W is decomposed into the multiplication of 4-order tensors Wk \u2208Rrk\u22121\u00d7Ik\u00d7Jk\u00d7rk. A non-linear activation function, e.g., Sigmoid, Tanh, and ReLU, is imposed upon the tensor Y. Compared with a dense layer with QK k=1 IkJk parameters, a TTN owns as few as PK k=1 rkrk\u22121IkJk trainable parameters. When a TTN is utilized for the dimension reduction, the high-dimensional input vector x \u2208RI is \ufb01rst reshaped into a tensor X \u2208RI1\u00d7I2\u00d7\u00b7\u00b7\u00b7\u00d7IK, and then we can represent X as a TT format that goes through TTN. The outputs of TTN can be converted back to a tensor Y \u2208RJ1\u00d7J2\u00d7\u00b7\u00b7\u00b7\u00d7JK, which is further reshaped to a lower dimensional vector y \u2208RJ. Here, we de\ufb01ne QK k=1 Ik = I and QK k=1 Jk = J. Moreover, the computational complexities of TTN and the related dense layer are in the same scale, which is discussed in [50]. Eq. (4) suggests that TTN is a multi-dimensional extension of a dense layer, where the trainable weight matrix of a dense layer is changed to the learnable core tensors. Additionally, many empirical studies demonstrate that a TTN is capable of maintaining the baseline results of the dense layer [53, 50, 52, 48].",
+    "token_count": 496,
+    "type": "text",
+    "section": "4.1 Tensor Train Network for Dimension Reduction"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_11",
+    "paper_id": "2110.03861v3",
+    "page": 4,
+    "text": "[4.1 Tensor Train Network for Dimension Reduction] Additionally, many empirical studies demonstrate that a TTN is capable of maintaining the baseline results of the dense layer [53, 50, 52, 48]. More signi\ufb01cantly, since TTN can be \ufb02exibly mapped into a quantum circuit, the quantumness inherent in TTN brings great advantages over other 4 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT architectures like the dense layer. In other words, although TTN is treated classically, it is possible to substitute equivalent quantum circuits for TTN when more qubits become available [27], which implies that QTN-VQC stands for a genuine end-to-end QNN learning architecture on a quantum computer. Furthermore, since the gradient exploding and diminishing problems are serious issues in the TTN training. To avoid those training problems, we only consider 3-order core tensors and small TT-ranks to con\ufb01gure a simple TTN in our experimental simulations. Our theoretical analysis of QTN-VQC based on Theorem 3 in Section 5 suggests that the representation power is not related to TT-ranks and the tensor order K, thus small TT-ranks and the tensor order K are preferred. In particular, a lower K can signi\ufb01cantly reduce the computational cost and speed up the convergence rate.",
+    "token_count": 277,
+    "type": "text",
+    "section": "4.1 Tensor Train Network for Dimension Reduction"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_12",
+    "paper_id": "2110.03861v3",
+    "page": 4,
+    "text": "[4.2 Tensor Product Encoding] In this subsection, we \ufb01rst introduce Theorem 1, and then we derive our TPE associated with the circuits in Figure 3 (b). Theorem 1. Given the classical vector x = [x1, x2, ..., xI]T \u2208RI, a TPE as shown in Figure 3 (b) can result in a quantum state |x\u27e9with the following complete vector representation as: \u0000 \u2297I i=1RY (2xi) \u0001 |0\u27e9\u2297I = \u0014 cos x1 sin x1 \u0015 \u2297 \u0014 cos x2 sin x2 \u0015 \u2297\u00b7 \u00b7 \u00b7 \u2297 \u0014 cos xI sin xI \u0015 = |x\u27e9. (5) Proof. Since each element xi in the vector x can be written as |xi\u27e9= cos xi|0\u27e9+ sin xi|1\u27e9, the quantum state |x\u27e9can be written as: |x\u27e9= \u0014 cos x1 sin x1 \u0015 \u2297 \u0014 cos x2 sin x2 \u0015 \u2297\u00b7 \u00b7 \u00b7 \u2297 \u0014 cos xI sin xI \u0015 . (6) When the vector x goes through the quantum tensor network, which implies the following as: RY (2xi)|0\u27e9= cosxi|0\u27e9+ sinxi|1\u27e9= |xi\u27e9. (7) The preceding equation, in turn, implies that Eq. (5). Theorem 1 builds a connection between the vector x and the quantum state |x\u27e9, and the resulting |x\u27e9is taken as the quantum embedding as the inputs to VQC. Since \u2297I i=1RY (2xi) is a reversely unitary linear operator, there is no information loss incurred during the stage of quantum encoding. Furthermore, if the input is multiplied with a constant \u03c0 2 , we obtain the following term as: \u0000 \u2297I i=1RY (\u03c0xi) \u0001 |0\u27e9\u2297I = \u0014 cos(\u03c0x1) sin(\u03c0x1) \u0015 \u2297 \u0014 cos(\u03c0x2) sin(\u03c0x2) \u0015 \u2297\u00b7 \u00b7 \u00b7 \u2297 \u0014 cos(\u03c0xI) sin(\u03c0xI) \u0015 , (8) which corresponds to Figure 3 (b).",
+    "token_count": 477,
+    "type": "text",
+    "section": "4.2 Tensor Product Encoding"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_13",
+    "paper_id": "2110.03861v3",
+    "page": 5,
+    "text": "[4.3 The Framework of Variational Quantum Circuit] The framework of VQC is shown in Figure 4 (a), where 4 qubit wires are taken into account, and the CNOT gates aim at mutually entangling the channels such that |x1\u27e9, |x2\u27e9, |x3\u27e9and |x4\u27e9lie in the same entanglement state. The Pauli-X, Y, Z gates RX(\u00b7), RY (\u00b7) and RZ(\u00b7) with learnable parameters (\u03b11, \u03b21, \u03b31), (\u03b12, \u03b22, \u03b32), (\u03b13, \u03b23, \u03b33), (\u03b14, \u03b24, \u03b34) are built to set up the learnable part. Being similar to the unitary operators of RY (\u03b1), RX(\u03b2) and RZ(\u03b3), which are de\ufb01ned in Figure 4 (b), are separately associated with the rotations along X-axis and Z-axis by the given angles of \u03b2 and \u03b3. Besides, the quantum circuits in the dash square can be repeatedly copied to compose a deeper architecture. The outputs of VQC are connected to the measurement which projects the quantum states into a certain quantum basis that becomes a classical scalar zi. As for the end-to-end training paradigm for QTN-VQC, the learnable parameters come from the VQC and TTN models, and they should be updated by applying the back-propagation algorithm based on the Adam optimizer. Given D qubits and H depths, there are totally 3DH trainable parameters for VQC. Consequently, there are PK k=1 rk\u22121rkIkJk + 3DH parameters for QTN-VQC. On the other hand, the Dense-VQC model possesses more model parameters than QTN-VQC (QK k=1 rk\u22121rkIkJk + 3DH vs. PK k=1 rk\u22121rkIkJk + 3DH). 5 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT |0\u27e9 |0\u27e9 |0\u27e9 |0\u27e9 \u2a01 \u00b7\u00b7\u00b7 \u00b7 \u2a01 \u2a01 \u2a01 RX(\u03b11) RY(\u03b21) RZ(\u03b31) RX(\u03b12) RY(\u03b22) RZ(\u03b32) RX(\u03b13) RY(\u03b23) RZ(\u03b33) RX(\u03b14) RY(\u03b24) RZ(\u03b34) Z1",
+    "token_count": 512,
+    "type": "text",
+    "section": "4.3 The Framework of Variational Quantum Circuit"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_14",
+    "paper_id": "2110.03861v3",
+    "page": 5,
+    "text": "[4.3 The Framework of Variational Quantum Circuit] RX(\u03b12) RY(\u03b22) RZ(\u03b32) RX(\u03b13) RY(\u03b23) RZ(\u03b33) RX(\u03b14) RY(\u03b24) RZ(\u03b34) Z1 Z2 Z4 Z3 (a) Variational quantum circuit: the dashed square indicates repeated model with CNOT gates for entangling  quantum states, and  ,  ,   represent Pauli-X, Y, Z gates with free parameters  RX(\u03b1) RY(\u03b2) RZ(\u03b3) \u03b1, \u03b2, \u03b3 RY(\u03b2) = cos \u03b2 2 \u2212sin \u03b2 2 sin \u03b2 2 cos \u03b2 2 RX(\u03b1) = [ cos \u03b1 2 \u2212i sin \u03b1 2 \u2212i sin \u03b1 2 cos \u03b1 2 ] RZ(\u03b3) = exp(\u2212i \u03b3 2 ) 0 0 exp(i \u03b3 2 ) Pauli-X Pauli-Y Pauli-Z = 1 0 0 0 0 1 0 0 0 0 0 1 0 0 1 0 \u2a01\u00b7 CNOT gate (b) Matrix representation for the Quantum gates applied in the VQC Figure 4: A framework of variational quantum circuit. Dimension Reduction (TTN / Dense) Tensor Product Encoder Hx Variational Quantum Circuit H\u03b8 |0\u27e9|0\u27e9|0\u27e9|0\u27e9|0\u27e9|0\u27e9 Figure 5: An illustration of analyzing the representation power of QTN-VQC.",
+    "token_count": 309,
+    "type": "text",
+    "section": "4.3 The Framework of Variational Quantum Circuit"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_15",
+    "paper_id": "2110.03861v3",
+    "page": 5,
+    "text": "[5 Characterizing Representation Power of QTN-VQC] This section focuses on analyzing the representation power of QTN-VQC. As shown in Figure 5, given D qubits and a target quantum state |z\u27e9= \u2297D d=1|zd\u27e9, since H\u03b8 is known as a linear operator and Tx is de\ufb01ned as a de\ufb01nite mapping from input x to the unitary matrix Ux, the representation power of QTN-VQC is determined by how TTN can approximate the classical vector T \u22121 x (H\u22121 \u03b8 |z\u27e9). To understand the expressiveness of TTN, we \ufb01rst start with the discussion on the expressive capability of Dense-VQC (a dense layer is taken for dimension reduction) and then generalize it to QTN-VQC. Based on the universal approximation theorem [54, 55] for a feed-forward neural network, we derive the following theorem as: Theorem 2. Given a target vector T \u22121 x (H\u22121 \u03b8 |z\u27e9), there exists a feed-forward neural network fdense with a dense layer connecting to D qubits, then || T \u22121 x (H\u22121 \u03b8 |z\u27e9) \u2212fdense(y) ||1 \u2264 C \u221a D , (9) where the activation function tanh(\u00b7) is imposed upon the dense layer, and C is a constant associated with the target vector T \u22121 x (H\u22121 \u03b8 |z\u27e9). Since TTN is a compact TT representation of a dense layer, by modifying Theorem 2 for TTN, we can also derive the upper bound on the approximation error as follows: Theorem 3. Given a target vector T \u22121 x (H\u22121 \u03b8 |z\u27e9), there exists a TTN, denoted as fT T N, with a TT layer connecting to D qubits, then || T \u22121 x (H\u22121 \u03b8 |z\u27e9) \u2212fT T N(y) ||1 \u2264 K Y k=1 C \u221aDk , (10) where QK k=1 Dk = D, the Sigmoid activation function is imposed upon the TTN model, K denotes the multi- dimensional order, C is a constant associated with the target vector T \u22121 x (H\u22121 \u03b8 |z\u27e9). 6 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT",
+    "token_count": 495,
+    "type": "text",
+    "section": "5 Characterizing Representation Power of QTN-VQC"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_16",
+    "paper_id": "2110.03861v3",
+    "page": 6,
+    "text": "[5 Characterizing Representation Power of QTN-VQC] 6 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT Comparing the two upper bounds, it is observed that TTN can attain an identical upper bound as the dense layer on the approximation error because QK k=1 Dk = D. That implies that TTN can at least maintain the representation power of a dense layer. Besides, the number of qubits D is a key factor determining the upper bound on the approximation error. However, D is a small \ufb01xed number on a NISQ device, and a larger number of qubits D is expected to further improve the representation power of QTN-VQC. However, the computational costs of classical simulation may grow exponentially with the increasing number of qubits, and a small number of qubits have to be considered in practice.",
+    "token_count": 168,
+    "type": "text",
+    "section": "5 Characterizing Representation Power of QTN-VQC"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_17",
+    "paper_id": "2110.03861v3",
+    "page": 6,
+    "text": "[6.1 Experimental setups] We assess our QTN-VQC based end-to-end learning system on the standard MNIST. MNIST is a dataset for the task of 10 digit classi\ufb01cation, where there are 50000 and 10000 28 \u00d7 28 image data assigned for training and testing, respectively. The full MNIST dataset is challenging for quantum machine learning algorithms, and many works only consider 2-digit classi\ufb01cation on the MNIST task [7, 40]. Moreover, the image data are separately reshaped into 784 dimensional input vectors. Dense-VQC and PCA-VQC are taken as our experimental baselines to compare with our QTN-VQC model. Dense-VQC denotes that a dense layer is used for dimension reduction, and PCA-VQC refers to using principal component analysis (PCA) to extract low-dimensional features before training the VQC parameters. As for the experiments of QTN-VQC, the image data are reshaped into 3-order 7 \u00d7 16 \u00d7 7 tensors. We set small TT-ranks as {1, 2, 2, 1} to reduce the computational cost of TTN. the image data are represented as the TT format according to Eq. (3) before going through the TTN model. Since 8 qubits are used for the quantum encoding, the output of TTN needs to con\ufb01gure the tensor format as 2 \u00d7 2 \u00d7 2, which results in 8 dimensional output vectors. Besides, the model parameters of QTN-VQC are randomly initialized based on the Gaussian distribution, and the back-propagation algorithm is applied to train the models. The Sigmoid function is utilized for the hidden layers of TTN. To be consistent with QTN-VQC, the weight of the dense layer for Dense-VQC is con\ufb01gured as the shape of 784 \u00d7 8. Although Dense-VQC is a hybrid classical-quantum model, the training process of Dense-VQC can also be set as an end-to-end pipeline and the weights of the dense layer are updated during the training stage. The Sigmoid function is used for the dense layer. On the other hand, PCA is employed to reduce the feature dimension to 8, and the resulting low-dimensional features are further encoded into quantum states. Consequently, PCA-VQC admits the VQC parameters solely to be updated during the training stage.",
+    "token_count": 494,
+    "type": "text",
+    "section": "6.1 Experimental setups"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_18",
+    "paper_id": "2110.03861v3",
+    "page": 6,
+    "text": "[6.1 Experimental setups] The Sigmoid function is used for the dense layer. On the other hand, PCA is employed to reduce the feature dimension to 8, and the resulting low-dimensional features are further encoded into quantum states. Consequently, PCA-VQC admits the VQC parameters solely to be updated during the training stage. A standard AlexNet [4] is employed to constitute an AlexNet-VQC to compare the performance. Moreover, 6 VQC layers are constructed to form a deep model, and the outputs of the VQC model are connected to 10 classes with a non-trainable matrix. The back-propagation algorithm based on the Adam optimizer with a learning rate of 0.001 is employed for the model training. The loss of cross-entropy (CE) is utilized as the objective function during the training stage, and it is also taken as the metric to evaluate the model performance. We leverage the tools of Pennylane [57] and PyTorch [58] to simulate the model performance. In particular, we separately simulate the model performance with noiseless quantum circuits and noisy quantum circuits corrupted by quantum noises from IBM quantum machines.",
+    "token_count": 230,
+    "type": "text",
+    "section": "6.1 Experimental setups"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_19",
+    "paper_id": "2110.03861v3",
+    "page": 6,
+    "text": "[6.2 Experimental Results of Noiseless Quantum Circuit] Table 1 shows the \ufb01nal results of the models on the test dataset. QTN-VQC owns much fewer model parameters than Dense-VQC (328 vs. 6416) and attains even higher classi\ufb01cation accuracy than Dense-VQC (91.43% vs. 88.54%) and lower loss values than Dense-VQC (0.3090 vs. 0.4132). However, PCA-VQC with 144 trainable VQC parameters attains the worst performance by all metrics, which implies that a trainable quantum embedding is of signi\ufb01cance to boost experimental performance. Although our empirical results cannot reach the state-of-the-art classi\ufb01cation performance of classical ML algorithms, our empirical results demonstrate the advantages of QTN-VQC over the PCA-VQC and Dense-VQC counterparts. With the development of more powerful quantum devices supporting more qubits, the representation power of QTN-VQC can be improved and better experimental results could be attained. Moreover, AlexNet-VQC achieves better results than QTN-VQC (92.81%vs.91.43%), but it involves more model parameters than QTN-VQC.",
+    "token_count": 240,
+    "type": "text",
+    "section": "6.2 Experimental Results of Noiseless Quantum Circuit"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_20",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "[6.3 Experimental Results of Noisy Quantum Circuit] To empirically validate the effectiveness of our proposed VQC algorithm, we proceed with the simulation of the prac- tical experiments with noisy quantum circuits. More speci\ufb01cally, we follow an established noisy circuit experiment 7 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT Table 1: Empirical results on the MNIST test dataset under the noiseless quantum circuit setting. Models Params CE Acc (%). PCA-VQC 144 0.5877 82.48 \u00b1 1.02 Dense-VQC 6416 0.4132 88.54 \u00b1 0.73 AlexNet-VQC 3.25 \u00d7 106 0.2562 92.81 \u00b1 0.47 QTN-VQC 328 0.3090 91.43 \u00b1 0.51 with the NISQ device suggested by [25]. One major advantage of the setups is to observe the robustness and preserve the quantum advantages of a deployed VQC with physical settings being close to quantum processing unit (QPU) experiments without an executive queuing time. As for the detailed setup, we \ufb01rst use an IBM Q 20-qubit machine to collect channel noise in the real scenario for a deployed VQC and upload the machine noise into our Pennylane- Qiskit simulator (denoted as Accq20. We provide a depolarizing noisy circuit simulation (denoted as Accdepo) based on a depolarizing channel attained from [59] with a noise level of 0.1. As shown in Table 2, the quantum noise brings about the performance degradation of all models, but our proposed QTN-VQC consistently outperforms PCA- VQC and Dense-VQC in the condition of noisy quantum circuits. In particular, QTN-VQC can even outperform the AlexNet-VQC counterpart in noisy circuit conditions. Table 2: Empirical results on the MNIST test dataset under the noisy quantum circuit setting.",
+    "token_count": 412,
+    "type": "text",
+    "section": "6.3 Experimental Results of Noisy Quantum Circuit"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_21",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "[6.3 Experimental Results of Noisy Quantum Circuit] In particular, QTN-VQC can even outperform the AlexNet-VQC counterpart in noisy circuit conditions. Table 2: Empirical results on the MNIST test dataset under the noisy quantum circuit setting. Models Params Accq20 (%) Accdepo (%) PCA-VQC 144 81.23 \u00b1 1.34 81.98 \u00b1 1.17 Dense-VQC 6416 84.55 \u00b1 1.22 86.09 \u00b1 1.04 AlexNet-VQC 3.25 \u00d7 106 87.46 \u00b1 1.34 87.86 \u00b1 1.08 QTN-VQC 328 88.12 \u00b1 1.09 89.32 \u00b1 1.07",
+    "token_count": 152,
+    "type": "text",
+    "section": "6.3 Experimental Results of Noisy Quantum Circuit"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_22",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "[6.4 Further Discussions] The above experimental results show the advantages of QTN-VQC over Dense-VQC and PCA-VQC in the scenarios with noiseless and noisy quantum circuits. Next, we will further discuss the representation power of QTN-VQC based on two factors: (1) the activation function used in TTN; (2) the number of qubits.",
+    "token_count": 70,
+    "type": "text",
+    "section": "6.4 Further Discussions"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_23",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "[6.4.1 The activation function used in TTN] Table 3 compares the results of QTN-VQC based on different activation functions. Our simulation on noiseless quantum circuits shows that the non-linear activation functions can bring more performance gain than a linear one, but the Sigmoid function attains a better performance than the Tanh and ReLU counterparts in our experiments. Our experiments also correspond to the universal approximation theory for QTN-VQC in Theorem 3. Table 3: Comparing performance of QTN-VQC with different activation functions. Models CE Acc (%). QTN-VQC (Linear) 0.4958 86.16 \u00b1 0.65 QTN-VQC (Tanh) 0.4792 87.12 \u00b1 0.51 QTN-VQC (ReLU) 0.3764 89.56 \u00b1 0.49 QTN-VQC (Sigmoid) 0.3090 91.43 \u00b1 0.54",
+    "token_count": 191,
+    "type": "text",
+    "section": "6.4.1 The activation function used in TTN"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_24",
+    "paper_id": "2110.03861v3",
+    "page": 7,
+    "text": "[6.4.2 The number of qubits] Finally, we investigate the effects of the number of qubits on the performance of QTN-VQC by increasing the qubits from 8 to 12 and 16. Accordingly, the output of TTN is con\ufb01gured as a tensor format of 2\u00d73\u00d72, and the model size is increased from 328 to 464 and 600, respectively. Our experiments show that the baseline performance of QTN-VQC can be further improved by increasing the number of qubits, which implies that more qubits are likely to possess higher accuracy. 8 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT Table 4: Comparing performance of QTN-VQC with more qubits. Models Params CE Acc (%) QTN-VQC (8 qubits) 328 0.3090 91.43 \u00b1 0.51 QTN-VQC (12 qubits) 464 0.2679 92.36 \u00b1 0.62 QTN-VQC (16 qubits) 600 0.2355 92.98 \u00b1 0.52",
+    "token_count": 233,
+    "type": "text",
+    "section": "6.4.2 The number of qubits"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_25",
+    "paper_id": "2110.03861v3",
+    "page": 8,
+    "text": "[7 Conclusions] This work proposes a genuine end-to-end learning framework for quantum neural networks based on QTN-VQC. QTN consists of a TTN for dimension reduction and a TPE framework for generating quantum embedding. The TTN model is a compact representation of a dense layer to classically simulate quantum machine learning algorithms. Our theorem on the representation of QTN-VQC shows that the number of qubits is inversely related to the approximation error of QTN-VQC and the non-linear activation plays an important role. Our experiments compare our proposed QTN-VQC with Res-VQC, Dense-VQC, and PCA-VQC. Our simulated results demonstrate that QTN-VQC obtains better experimental performance than Dense-VQC and PCA-VQC with both noiseless and noisy quantum circuits, and it achieves marginally worse performance than AlexNet-VQC. Besides, our results justify our theorem on the representation power of QTN-VQC.",
+    "token_count": 185,
+    "type": "text",
+    "section": "7 Conclusions"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_26",
+    "paper_id": "2110.03861v3",
+    "page": 8,
+    "text": "[References] [1] Li Deng, Jinyu Li, Jui-Ting Huang, Kaisheng Yao, Dong Yu, Frank Seide, Michael Seltzer, Geoff Zweig, Xi- aodong He, Jason Williams, et al. Recent Advances in Deep Learning for Speech Research at Microsoft. In IEEE International Conference on Acoustics, Speech and Signal Processing, pages 8604\u20138608, 2013. [2] Pierre Sermanet, David Eigen, Xiang Zhang, Micha\u00a8el Mathieu, Rob Fergus, and Yann LeCun. Overfeat: Inte- grated Recognition, Localization and Detection Using Convolutional Networks. In International Conference on Learning Representations, 2014. [3] Seth Lloyd, Maria Schuld, Aroosa Ijaz, Josh Izaac, and Nathan Killoran. Quantum Embeddings for Machine Learning. arXiv preprint arXiv:2001.03622, 2020. [4] Forrest N Iandola, Song Han, Matthew W Moskewicz, Khalid Ashraf, William J Dally, and Kurt Keutzer. SqueezeNet: AlexNet-level Accuracy with 50x Fewer Parameters and\u00a1 0.5 MB Model Size. arXiv preprint arXiv:1602.07360, 2016. [5] Jin-Guo Liu and Lei Wang. Differentiable Learning of Quantum Circuit Born Machines. Physical Review A, 98(6):062324, 2018. [6] Xun Gao, Zhengyu Zhang, and Luming Duan. An Ef\ufb01cient Quantum Algorithm for Generative Machine Learn- ing. arXiv preprint arXiv:1711.02038, 2017. [7] Hanrui Wang, Yongshan Ding, Jiaqi Gu, Yujun Lin, David Z Pan, Frederic T Chong, and Song Han. Quantumnas: Noise-Adaptive Search for Robust Quantum Circuits. arXiv preprint arXiv:2107.10845, 2021. [8] John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tun- yasuvunakool, Russ Bates, Augustin \u02c7Z\u00b4\u0131dek, Anna Potapenko, et al. Highly Accurate Protein Structure Prediction with AlphaFold.",
+    "token_count": 512,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_27",
+    "paper_id": "2110.03861v3",
+    "page": 8,
+    "text": "[References] Highly Accurate Protein Structure Prediction with AlphaFold. Nature, 596(7873):583\u2013589, 2021. [9] Ian Goodfellow, Yoshua Bengio, Aaron Courville, and Yoshua Bengio. Deep Learning, volume 1. MIT Press, 2016. [10] Eric Smalley. AI-Powered Drug Discovery Captures Pharma Interest. Nature biotechnology, 35(7):604\u2013606, 2017. [11] David H Freedman. Hunting for New Drugs with AI. Nature, 576(7787):S49\u2013S53, 2019. [12] Jacob Biamonte, Peter Wittek, Nicola Pancotti, Patrick Rebentrost, Nathan Wiebe, and Seth Lloyd. Quantum Machine Learning. Nature, 549(7671):195\u2013202, 2017. [13] Maria Schuld, Ilya Sinayskiy, and Francesco Petruccione. An introduction to quantum machine learning. Con- temporary Physics, 56(2):172\u2013185, 2015. [14] Maria Schuld and Francesco Petruccione. Supervised Learning with Quantum Computers, volume 17. Springer, 2018. 9 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT [15] Maria Schuld and Nathan Killoran. Quantum Machine Learning in Feature Hilbert Spaces. Physical review letters, 122(4):040504, 2019. [16] Valeria Saggio, Beate E Asenbeck, Arne Hamann, Teodor Str\u00a8omberg, Peter Schiansky, Vedran Dunjko, Nicolai Friis, Nicholas C Harris, Michael Hochberg, Dirk Englund, et al. Quantum speed-ups in reinforcement learning. In Quantum Nanophotonic Materials, Devices, and Systems 2021, volume 11806, page 118060N. International Society for Optics and Photonics, 2021. [17] Vedran Dunjko. Inside quantum black boxes. Nature Physics, pages 1\u20132, 2021. [18] John Preskill. Quantum Computing in the NISQ era and beyond. Quantum, 2:79, August 2018. ISSN 2521-327X.",
+    "token_count": 488,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_28",
+    "paper_id": "2110.03861v3",
+    "page": 9,
+    "text": "[References] Inside quantum black boxes. Nature Physics, pages 1\u20132, 2021. [18] John Preskill. Quantum Computing in the NISQ era and beyond. Quantum, 2:79, August 2018. ISSN 2521-327X. [19] William Huggins, Piyush Patil, Bradley Mitchell, K Birgitta Whaley, and E Miles Stoudenmire. Towards quan- tum machine learning with tensor networks. Quantum Science and technology, 4(2):024001, 2019. [20] Hsin-Yuan Huang, Michael Broughton, Masoud Mohseni, Ryan Babbush, Sergio Boixo, Hartmut Neven, and Jarrod R McClean. Power of data in quantum machine learning. Nature communications, 12(1):1\u20139, 2021. [21] Abhinav Kandala, Antonio Mezzacapo, Kristan Temme, Maika Takita, Markus Brink, Jerry M Chow, and Jay M Gambetta. Hardware-Ef\ufb01cient Variational Quantum Eigensolver for Small Molecules and Quantum Magnets. Nature, 549(7671):242\u2013246, 2017. [22] Marcello Benedetti, Erika Lloyd, Stefan Sack, and Mattia Fiorentini. Parameterized Quantum Circuits as Ma- chine Learning Models. Quantum Science and Technology, 4(4):043001, 2019. [23] Kosuke Mitarai, Makoto Negoro, Masahiro Kitagawa, and Keisuke Fujii. Quantum Circuit Learning. Physical Review A, 98(3):032309, 2018. [24] Jarrod R McClean, Sergio Boixo, Vadim N Smelyanskiy, Ryan Babbush, and Hartmut Neven. Barren Plateaus in Quantum Neural Network Training Landscapes. Nature Communications, 9(1):1\u20136, 2018. [25] Samuel Yen-Chi Chen, Chao-Han Huck Yang, Jun Qi, Pin-Yu Chen, Xiaoli Ma, and Hsi-Sheng Goan. Variational Quantum Circuits for Deep Reinforcement Learning. IEEE Access, 8:141007\u2013141024, 2020.",
+    "token_count": 490,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_29",
+    "paper_id": "2110.03861v3",
+    "page": 9,
+    "text": "[References] [25] Samuel Yen-Chi Chen, Chao-Han Huck Yang, Jun Qi, Pin-Yu Chen, Xiaoli Ma, and Hsi-Sheng Goan. Variational Quantum Circuits for Deep Reinforcement Learning. IEEE Access, 8:141007\u2013141024, 2020. [26] Chao-Han Huck Yang, Jun Qi, Samuel Yen-Chi Chen, Pin-Yu Chen, Sabato Marco Siniscalchi, Xiaoli Ma, and Chin-Hui Lee. Decentralizing Feature Extraction with Quantum Convolutional Neural Network for Automatic Speech Recognition. In IEEE International Conference on Acoustics, Speech and Signal Processing, pages 6523\u20136527, 2021. [27] Yuxuan Du, Min-Hsiu Hsieh, Tongliang Liu, and Dacheng Tao. Expressive power of parametrized quantum circuits. Physical Review Research, 2(3):033125, 2020. [28] Yuxuan Du, Min-Hsiu Hsieh, Tongliang Liu, Dacheng Tao, and Nana Liu. Quantum noise protects quantum classi\ufb01ers against adversaries. Physical Review Research, 3(2):023153, 2021. [29] Andrea Skolik, So\ufb01ene Jerbi, and Vedran Dunjko. Quantum agents in the gym: a variational quantum algorithm for deep q-learning. arXiv preprint arXiv:2103.15084, 2021. [30] Vedran Dunjko, Jacob M Taylor, and Hans J Briegel. Quantum-enhanced machine learning. Physical review letters, 117(13):130501, 2016. [31] So\ufb01ene Jerbi, Casper Gyurik, Simon Marshall, Hans J Briegel, and Vedran Dunjko. Variational quantum policies for reinforcement learning. arXiv preprint arXiv:2103.05577, 2021. [32] Mateusz Ostaszewski, Lea M Trenkwalder, Wojciech Masarczyk, Eleanor Scerri, and Vedran Dunjko. Reinforce- ment learning for optimization of variational quantum circuit architectures. arXiv preprint arXiv:2103.16089, 2021. [33] Rom\u00b4an Or\u00b4us. Tensor networks for complex quantum systems.",
+    "token_count": 512,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_30",
+    "paper_id": "2110.03861v3",
+    "page": 9,
+    "text": "[References] Reinforce- ment learning for optimization of variational quantum circuit architectures. arXiv preprint arXiv:2103.16089, 2021. [33] Rom\u00b4an Or\u00b4us. Tensor networks for complex quantum systems. Nature Reviews Physics, 1(9):538\u2013550, 2019. [34] Thomas Huckle, Konrad Waldherr, and Thomas Schulte-Herbr\u00a8uggen. Computations in quantum tensor networks. Linear Algebra and its Applications, 438(2):750\u2013781, 2013. [35] Valentin Murg, Frank Verstraete, \u00a8Ors Legeza, and Reinhard M Noack. Simulating strongly correlated quantum systems with tree tensor networks. Physical Review B, 82(20):205105, 2010. [36] Edward Farhi, Jeffrey Goldstone, and Sam Gutmann. A Quantum Approximate Optimization Algorithm. arXiv preprint arXiv:1411.4028, 2014. [37] Jarrod R McClean, Jonathan Romero, Ryan Babbush, and Al\u00b4an Aspuru-Guzik. The Theory of Variational Hybrid Quantum-Classical Algorithms. New Journal of Physics, 18(2):023023, 2016. [38] Vedran Dunjko and Hans J Briegel. Machine learning & arti\ufb01cial intelligence in the quantum domain: A review of recent progress. Reports on Progress in Physics, 81(7):074001, 2018. 10 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT [39] Maxwell Henderson, Samriddhi Shakya, Shashindra Pradhan, and Tristan Cook. Quanvolutional neural net- works: powering image recognition with quantum circuits. Quantum Machine Intelligence, 2(1):1\u20139, 2020. [40] Samuel Yen-Chi Chen, Chih-Min Huang, Chia-Wei Hsing, and Ying-Jer Kao. Hybrid Quantum-Classical Clas- si\ufb01er Based on Tensor Network and Variational Quantum Circuit. arXiv preprint arXiv:2011.14651, 2020. [41] Iordanis Kerenidis, Jonas Landman, and Anupam Prakash. Quantum Algorithms for Deep Convolutional Neural Networks. In Proc.",
+    "token_count": 510,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_31",
+    "paper_id": "2110.03861v3",
+    "page": 10,
+    "text": "[References] [41] Iordanis Kerenidis, Jonas Landman, and Anupam Prakash. Quantum Algorithms for Deep Convolutional Neural Networks. In Proc. International Conference on Learning Representations, 2020. [42] Frank Leymann and Johanna Barzen. The Bitter Truth About Gate-Based Quantum Algorithms In the NISQ Era. Quantum Science and Technology, 5(4):044007, 2020. [43] Andrei N Soklakov and R\u00a8udiger Schack. Ef\ufb01cient State Preparation for A Register of Quantum Bits. Physical review A, 73(1):012307, 2006. [44] Yangguang Fu, Mingyue Ding, and Chengping Zhou. Phase Angle-Encoded and Quantum-Behaved Particle Swarm Optimization Applied to Three-Dimensional Route Planning for UAV. IEEE Transactions on Systems, Man, and Cybernetics-Part A: Systems and Humans, 42(2):511\u2013526, 2011. [45] Ivan V Oseledets. Tensor-Train Decomposition. SIAM Journal on Scienti\ufb01c Computing, 33(5):2295\u20132317, 2011. [46] Timur Garipov, Dmitry Podoprikhin, Alexander Novikov, and Dmitry Vetrov. Ultimate tensorization: compress- ing convolutional and FC layers alike. arXiv preprint arXiv:1611.03214, 2016. [47] Andros Tjandra, Sakriani Sakti, and Satoshi Nakamura. Compressing Recurrent Neural Network with Tensor- Train. In Proc. International Joint Conference on Neural Networks, pages 4451\u20134458, 2017. [48] Jun Qi, Hu Hu, Yannan Wang, Chao-Han Huck Yang, Sabato Marco Siniscalchi, and Chin-Hui Lee. Exploring deep hybrid tensor-to-vector network architectures for regression based speech enhancement. arXiv preprint arXiv:2007.13024, 2020. [49] Rose Yu, Stephan Zheng, Anima Anandkumar, and Yisong Yue. Long-term forecasting using Tensor-Train RNNs. Arxiv, 2017. [50] Yinchong Yang, Denis Krompass, and Volker Tresp. Tensor-Train Recurrent Neural Networks for Video Classi- \ufb01cation.",
+    "token_count": 510,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_32",
+    "paper_id": "2110.03861v3",
+    "page": 10,
+    "text": "[References] Long-term forecasting using Tensor-Train RNNs. Arxiv, 2017. [50] Yinchong Yang, Denis Krompass, and Volker Tresp. Tensor-Train Recurrent Neural Networks for Video Classi- \ufb01cation. In International Conference on Machine Learning, pages 3891\u20133900, 2017. [51] Xuanyu Jin, Jiajia Tang, Xianghao Kong, Yong Peng, Jianting Cao, Qibin Zhao, and Wanzeng Kong. CTNN: A Convolutional Tensor-Train Neural Network for Multi-Task Brainprint Recognition. IEEE Transactions on Neural Systems and Rehabilitation Engineering, 29:103\u2013112, 2020. [52] Alexander Novikov, Dmitry Podoprikhin, Anton Osokin, and Dmitry Vetrov. Tensorizing Neural Networks. In Advances in Neural Information Processing Systems. 2015. [53] Jun Qi, Hu Hu, Yannan Wang, Chao-Han Huck Yang, Sabato Marco Siniscalchi, and Chin-Hui Lee. Tensor-to- Vector Regression for Multi-Channel Speech Enhancement Based on Tensor-Train Network. In IEEE Interna- tional Conference on Acoustics, Speech and Signal Processing, pages 7504\u20137508, 2020. [54] George Cybenko. Approximation by Superpositions of A Sigmoidal Function. Mathematics of control, signals and systems, 2(4):303\u2013314, 1989. [55] Andrew R Barron. Approximation and Estimation Bounds for Arti\ufb01cial Neural Networks. Machine learning, 14 (1):115\u2013133, 1994. [56] Diederik P Kingma and Jimmy Ba. Adam: A Method for Stochastic Optimization. arXiv preprint arXiv:1412.6980, 2014. [57] Ville Bergholm, Josh Izaac, Maria Schuld, Christian Gogolin, M Sohaib Alam, Shahnawaz Ahmed, Juan Miguel Arrazola, Carsten Blank, Alain Delgado, Soran Jahangiri, et al. Pennylane: Automatic Differentiation of Hybrid Quantum-Classical Computations. arXiv preprint arXiv:1811.04968, 2018.",
+    "token_count": 490,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_33",
+    "paper_id": "2110.03861v3",
+    "page": 11,
+    "text": "[References] Pennylane: Automatic Differentiation of Hybrid Quantum-Classical Computations. arXiv preprint arXiv:1811.04968, 2018. [58] Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, et al. Pytorch: An Imperative Style, High-Performance Deep Learning Library. Advances in neural information processing systems, 32:8026\u20138037, 2019. [59] Michael A Nielsen and Isaac Chuang. Quantum computation and quantum information, 2002. A Appendix The section of appendix includes the proofs for Theorem 2 and Theorem 3. 11 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT A.1 Proof for Theorem 2 Proof. Theorem 2 is derived from the modi\ufb01cation of the universal approximation theory proposed by [55, 54]. The universal approximation theory is shown in Lemma 1, which suggests that a feed-forward neural network with d neurons can approximate any continuous function with arbitrarily small \u03f5. Lemma 1. Given a continuous target function \u02c6f : RI \u2192R, we can employ a 2-layer neural network with a non-linear activation f : RI \u2192R, such that | \u02c6f \u2212f| \u2264 1 \u221a D C \u02c6 f, (11) where J denotes the number of neurons, and C \u02c6 f is a constant associated with \u02c6f. In particular, for r \u22651, Cf satis\ufb01es the following condition as: || \u02c6f||\u221e+ X k,1\u2264k(k\u22121) 2 \u2264r ||Dk \u02c6f||\u221e\u2264C \u02c6 f, (12) where Dk \u02c6f = h \u2207\u02c6f, \u22072 \u02c6f, ..., \u2207k \u02c6f iT . To associate Lemma 1 with our Theorem 2, the target function is replaced with the target vector H\u22121 X H\u22121 \u03b8 |z\u27e9, then there is a neural network with a dense layer connected to D qubits such that ||T \u22121 x (H\u22121 \u03b8 |z\u27e9) \u2212fdense(y)||1 \u2264 1 \u221a",
+    "token_count": 512,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_34",
+    "paper_id": "2110.03861v3",
+    "page": 11,
+    "text": "[References] ||T \u22121 x (H\u22121 \u03b8 |z\u27e9) \u2212fdense(y)||1 \u2264 1 \u221a D C, (13) where C is related to the target vector T \u22121 x (H\u22121 \u03b8 |z\u27e9). A.2 Proof for Theorem 3 Proof. Assume that X = fT T N(y), \u02c6 X = T \u22121 x (H\u22121 \u03b8 |z\u27e9) and the TT decomposition of target vector is { \u02c6 X1, \u02c6 X2, ..., \u02c6 XK}, then we obtain ||T \u22121 x (H\u22121 \u03b8 |z\u27e9) \u2212fT T N(y)||1 = || \u02c6 X \u2212X||1 \u2264 K Y k=1 || \u02c6 Xk \u2212Xk||1 (14) On the other hand, we denote vec(Yk) and vec(Xk) as the vectorization of the tensors Yk and Xk, respectively. We also de\ufb01ne QK k=1 Ik = I, Wk \u2208RDk\u00d7Ik\u00d7rk\u22121\u00d7rk as the TTN parameters, and also de\ufb01ne Wk \u2208RIk\u00d7rk\u22121rkDk as the matricization of Wk. Moreover, \u03c3 refers to a non-linear activation function. Since vec(Xk) = \u03c3(WT vec(Yk)) that corresponds to a dense layer, we can obtain that || \u02c6 Xk \u2212Xk||1 \u2264 1 \u221aDk C. (15) In sum, we can further obtain ||T \u22121 x (H\u22121 \u03b8 |z\u27e9) \u2212fT T N(y)||1 \u2264 K Y k=1 || \u02c6 Xk \u2212Xk||1 \u2264 K Y k=1 1 \u221aDk C, (16) where QK k=1 Dk = D. B Appendix This section includes additional experimental simulations. First, we assess the settings of TT-ranks, and then we compare the convergence rates of QTN-VQC and Dense-VQC in the experiments. B.1 Experiments on TT-ranks for QTN-VQC Table 5 corresponds to the experiments of QTN-VQC with 8 qubits and the Sigmoid function. The empirical results suggest that the larger TT-ranks cannot result in better results than the smaller ones.",
+    "token_count": 499,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_35",
+    "paper_id": "2110.03861v3",
+    "page": 12,
+    "text": "[References] B.1 Experiments on TT-ranks for QTN-VQC Table 5 corresponds to the experiments of QTN-VQC with 8 qubits and the Sigmoid function. The empirical results suggest that the larger TT-ranks cannot result in better results than the smaller ones. The main reason is that the TT- ranks can correspond to a manifold, and there may potentially exist an optimal manifold with smaller TT-ranks that corresponds to the best performance. 12 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT Table 5: Comparing performance of different TT-ranks for QTN-VQC TT-ranks Params CE Acc (%) {1, 2, 2, 1} 328 0.3090 91.43 \u00b1 0.51 {1, 4, 4, 1} 768 0.3082 91.46 \u00b1 0.53 {1, 6, 6, 1} 1464 0.3079 91.47 \u00b1 0.52 Figure 6: A comparison of convergence rates for different models. B.2 A comparison of convergence rates Next, we analyze the computational complexity for TTN for QTN-VQC. In more detail, given the TT-ranks {r1, r2, ..., rK}, a multi-dimensional tensor W is factorized into several K-order tensors Wk \u2208Rrk\u22121\u00d7Ik\u00d7Jk\u00d7rk, the computational complexity of the feed-forward process is in the scale of O(K maxk Ik maxk Jk(maxk rk)K). In contrast, the computational overhead for a dense layer is in the scale of O(Q k Ik Q k Jk). It means that smaller TT- ranks can reduce the computational cost for QTN-VQC, which explains that smaller TT-ranks {1, 2, 2, 1} is con\ufb01gured in our experiments of QTN-VQC. Empirically, we compare the convergence rates of different models on the test data in our experiments. In our ex- perimental settings with the Tanh activation function and 8 qubits, the QTN-VQC model consistently attains a faster convergence rate than the Dense-VQC and PCA-VQC counterparts. Moreover, Table 6 compares the absolute running time of QTN-VQC with Dense-VQC and AlexNet-VQC.",
+    "token_count": 499,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_36",
+    "paper_id": "2110.03861v3",
+    "page": 12,
+    "text": "[References] Moreover, Table 6 compares the absolute running time of QTN-VQC with Dense-VQC and AlexNet-VQC. Since our experiments are conducted on the same GPUs and CPUs, the training time of all models can be comparable. Our evaluation shows that QTN-VQC is marginally slower than Dense-VQC, but it is much faster than AlexNet-VQC. Table 6: Comparing performance of different TT-ranks for QTN-VQC Models Dense-VQC AlexNet-VQC QTN-VQC Time/epochs (mins) 58 75 61 C Experiments of Labeled Faces in the Wild (LFW) C.1 Experimental setups The LFW is a dataset for the task of unconstrained face recognition, which is composed of 13000 images with the shape of [154, 154, 3]. The shape of We randomly split all the datasets into 11000 training data, 2000 test data. 16 qubits are used for VQC, and the shape of the input tensor is set as 22\u00d7147\u00d722. The other settings are kept the same as the con\ufb01gurations for the MNIST task. 13 QTN-VQC: An End-to-End Learning framework for Quantum Neural Networks A PREPRINT C.2 Experimental results Table 6 presents the simulation results under the noiseless quantum circuit condition, while Table 7 demonstrates the empirical results in the setting of noisy quantum circuits. The QTN-VQC outperforms the Dense-VQC counterpart (92.15 vs. 91.27), and it owns much fewer model parameters (2816 vs. 1.1 \u00d7 106). The experimental results on the LFW dataset also highlight the advantages of QTN-VQC in terms of fewer model parameters and better empirical performance. Table 7: Simulation results on the LFW test dataset under a noiseless circuit condition. Models Params CE Acc (%) Dense-VQC 1.1 \u00d7 106 0.3011 91.27 \u00b1 0.25 AlexNet-VQC 2.3 \u00d7 107 0.2875 93.21 \u00b1 0.36 QTN-VQC 2816 0.2910 92.15 \u00b1 0.43 Table 8: Empirical results on the LFW test dataset under the noisy quantum circuit setting.",
+    "token_count": 482,
+    "type": "text",
+    "section": "References"
+  },
+  {
+    "chunk_id": "2110.03861v3_chunk_37",
+    "paper_id": "2110.03861v3",
+    "page": 13,
+    "text": "[References] Table 8: Empirical results on the LFW test dataset under the noisy quantum circuit setting. Models Params Accq20 (%) Accdepo (%) Dense-VQC 1.1 \u00d7 106 88.65 \u00b1 1.22 87.23 \u00b1 1.04 AlexNet-VQC 2.3 \u00d7 107 89.76 \u00b1 1.34 88.66 \u00b1 1.08 QTN-VQC 2816 89.93 \u00b1 1.09 89.64 \u00b1 1.07 14",
+    "token_count": 113,
+    "type": "text",
+    "section": "References"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "chunk_id": "1807.02477v1_tabcap_p1_1",
+    "paper_id": "1807.02477v1",
+    "page": 1,
+    "text": "Table 1. Symptoms used for characterization of diseases",
+    "token_count": 10,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1807.02477v1_tabcap_p2_2",
+    "paper_id": "1807.02477v1",
+    "page": 2,
+    "text": "Table 2. Indicators of symptoms",
+    "token_count": 6,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1807.02477v1_tabcap_p3_3",
+    "paper_id": "1807.02477v1",
+    "page": 3,
+    "text": "Table 3. Statistical weights describing importance of symptom indicators",
+    "token_count": 11,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

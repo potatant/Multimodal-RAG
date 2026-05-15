@@ -1,0 +1,74 @@
+[
+  {
+    "chunk_id": "2103.00113v2_table_p1_t0",
+    "paper_id": "2103.00113v2",
+    "page": 1,
+    "text": "[TABLE from page 2]\n| UK\nMale\nManager\nVodafone\nGermany US\nFemale Male\nDesigner Engineer\nVW Google\nUS Structural\nMale Anomaly\nEngineer\nGoogle\n(a) StructuralAnomaly\nFig. 1. Toy examples to illustrate di\nnetworks.Astructuralanomalyoften\nnormalattributes.Forexample,inSu\nverylowprobabilityofbeingassocia\na British manager, so the links betw\nanomaly usually has a natural neig\ncorrupted.Forinstance,inSubfigure\nnodeisdisturbedbynoisyinformatio | US\nFemale\nEngineer\nGoogle\nUS India\nMale Male\nEngineer Driver\nGoogle IBM\nUS Contextual\nMale Anomaly\nEngineer\nGoogle\n(b) ContextualAnomaly\nfferent types of anomalies in attributed\nhaswronglinkswithothernodesbuthas\nbfigure(a),anAmericanengineerhasa\ntedwithaGermandesigneraswellas\neen them are abnormal. A contextual\nhboring structure but its attributes are\n(b),theattributevectoroftheanomaly\nn,e.g.,mismatchedlocation,employer |  |\n| --- | --- | --- |",
+    "token_count": 128,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2103.00113v2_table_p5_t0",
+    "paper_id": "2103.00113v2",
+    "page": 5,
+    "text": "[TABLE from page 6]\n|  | IEEETRANSACTIONSONNEURALNETWORKSANDLEARNINGSYSTEMS 6\nFullGraph\n1 : 0.05\n1 2 3 4 5 2 2 : 0.12\nExample\n6 7 8 9 Local 7 Subg 8 raph Readout ! \" '( 3 : 0.57\n+ \" & \" \u2026\n10 11 12 13 Predicted\nScore of 6 : 0.07\nPositivePairs\nPositive Negative \u2026\nInstancePair InstancePair 6 % %\nSampling Sampling Target Node ! \" #$ 11 : 0.03\n, \" GNN Discriminator Predicted 12 : 0.12\n( 6 , 2 ) ( 6 , 4 5 ) Score of\n7 8 9 0 BCE Loss NegativePairs 13 : 0.11\n\u2026 \u2026 1 0.912\n* )\nPositivePairPool NegativePairPool \" \"\nInstancePairSampling GNN-basedContrastiveLearningModel AnomalyScoreComputation\nFig.2. TheoverallframeworkofCoLA.Theframeworkiscomposedofthreecomponents:instancepairsampling,GNN-basedcontrastivelearningmodel,\nandanomalyscorecomputation.Hereweassumenode \ud835\udc63 3 isananomalysinceithascorruptedattributes,andtherestnodesarenormalnodes.Wetakethe\nabnormalityestimationfornode \ud835\udc63 6 asanexample.Firstofall,multiplepositiveandnegativeinstancepairsaresampled,where \ud835\udc63 6 isthetargetnode.After\nthat, the GNN-based contrastive learning model evaluates the predicted score for each instance pair. Finally, the anomaly score of \ud835\udc63 6 is estimated by the\nstatisticalestimationofpredictedscoresofpositive/negativepairs.\nFullGraph |\n| --- | --- |\n| FullGraph\nG\ud835\udc56 = (A\ud835\udc56 ,X\ud835\udc56),\n1 Example 2 3 4 5 and \ud835\udc66 \ud835\udc56 is the label of \ud835\udc43 \ud835\udc56 which can be denoted as:\n(cid:40)\n6 7 8 9 1, \ud835\udc43 \ud835\udc56 is a positive instance pair\n\ud835\udc66 \ud835\udc56 = .\n0, \ud835\udc43 \ud835\udc56 is a negative instance pair\n10 11 12 13\nAs is demonstrated in the middle part of Figu\nTarget Node proposed GNN-based contrastive learning model is\nSelection ofthreemaincomponents:GNNmodule,readoutmo\ndiscriminator module.\nPositive 6 Negative 1) GNNmodule: ThetargetoftheGNNmoduleis\nSubgraph Subgraph\ngate the information between nodes in the local sub\nSampling Sampling\ntransferthehigh-dimensionalattributesintoalow-di\nembedding space. The local subgraph G\ud835\udc56 is fed int\n2 4 5\nwith multiple stacked layers, where a single laye\nwritten as:\n6 7 8 8 9\nH (\u2113) =\ud835\udc3a\ud835\udc41\ud835\udc41(A\ud835\udc56 ,H (\u2113\u22121) ;\ud835\udc4a(\ud835\udc59\u22121)),\n\ud835\udc56 \ud835\udc56\nAnonymization\n(\u2113\u22121) (\u2113)\nwhere H an H is the hidden representation\n\ud835\udc56 \ud835\udc56\nlearned by the (\u2113\u22121)-th layer and \u2113-th layer respect\n2 4 5 \ud835\udc4a(\u2113\u22121) is the learnable parameter set of the (\u2113\u22121\nWith a \ud835\udc3f-layer GNN, the input representation H (0)\n7 8 9 \ud835\udc56\nas the attribute matrix X\ud835\udc56, and the output representa\nis the embeddings of subgraph nodes which is deno\nCombining into\n\ud835\udc3a\ud835\udc41\ud835\udc41(\u00b7) can be set to any type of mainstream GN\ninstance pair\nas GCN [6], GAT [7] or GIN [8]. In practice, we ad\n2 4 5 duetoitshighefficiency.ThenEquation(4)canbes\n( 6 , ) ( 6 , )\n7 8 9 written as:\n(cid:18) (cid:19)\nSavingtoPositive SavingtoNegative H \ud835\udc56 (\u2113) = \ud835\udf19 D(cid:101)\ud835\udc56 \u2212 2 1 A(cid:101)\ud835\udc56D(cid:101) \u2212 \ud835\udc56 1 2H \ud835\udc56 (\u2113\u22121) W(\u2113\u22121) ,\nPairPool PairPool | FullGraph |",
+    "token_count": 551,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2103.00113v2_table_p10_t0",
+    "paper_id": "2103.00113v2",
+    "page": 10,
+    "text": "[TABLE from page 11]\n| 1.0\n0.8\netaR\n0.6 evitisoP\n0.4 eurT AMEN\nRadar\nANOMALOUS\n0.2 DOMINANT\nDGI\nCoLA\n0.00.0 0.2 0.4 0.6 0.8 1.0\nFalse Positive Rate | 1.0\n0.8\netaR\n0.6 evitisoP\n0.4 eurT AMEN\nRadar\nANOMALOUS\n0.2 DOMINANT\nDGI\nCoLA\n0.00.0 0.2 0.4 0.6 0.8 1.0\nFalse Positive Rate | 1.0\n0.8\netaR\n0.6 evitisoP\n0.4 eurT AMEN\nRadar\nANOMALOUS\n0.2 DOMINANT\nDGI\nCoLA\n0.00.0 0.2 0.4 0.6 0.8 1.0\nFalse Positive Rate | 1.0\n0.8\netaR\n0.6 evitisoP\n0.4 eurT AMEN\nRadar\nANOMALOUS\n0.2 DOMINANT\nDGI\nCoLA\n0.00.0 0.2 0.4 0.6 0.8 1.0\nFalse Positive Rate |\n| --- | --- | --- | --- |",
+    "token_count": 137,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2103.00113v2_table_p10_t1",
+    "paper_id": "2103.00113v2",
+    "page": 10,
+    "text": "[TABLE from page 11]\n| 1.0\n0.8\netaR\n0.6 evitisoP\n0.4 eurT AMEN\nRadar\nANOMALOUS\n0.2 DOMINANT\nDGI\nCoLA\n0.00.0 0.2 0.4 0.6 0.8 1.0\nFalse Positive Rate | 1.0\n0.8\netaR\n0.6 evitisoP\n0.4 eurT AMEN\nRadar\nANOMALOUS\n0.2 DOMINANT\nDGI\nCoLA\n0.00.0 0.2 0.4 0.6 0.8 1.0\nFalse Positive Rate | 1.0\n0.8\netaR\n0.6 evitisoP\n0.4 eurT\n0.2\nAMEN\nCoLA\n0.00.0 0.2 0.4 0.6 0.8 1.0\nFalse Positive Rate |\n| --- | --- | --- |",
+    "token_count": 98,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2103.00113v2_table_p10_t2",
+    "paper_id": "2103.00113v2",
+    "page": 10,
+    "text": "[TABLE from page 11]\n| AMEN\nRadar\nANOMALOUS\nDOMINANT\nDGI\nCoLA |  |\n| --- | --- |\n|  | AMEN\nRadar\nANOMALOUS\nDOMINANT\nDGI\nCoLA |",
+    "token_count": 29,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2103.00113v2_table_p10_t3",
+    "paper_id": "2103.00113v2",
+    "page": 10,
+    "text": "[TABLE from page 11]\n| AMEN\nRadar\nANOMALOUS\nDOMINANT\nDGI\nCoLA |  |\n| --- | --- |\n|  | AMEN\nRadar\nANOMALOUS\nDOMINANT\nDGI\nCoLA |",
+    "token_count": 29,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2103.00113v2_table_p11_t0",
+    "paper_id": "2103.00113v2",
+    "page": 11,
+    "text": "[TABLE from page 12]\n|  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  | Blo | gCatal | og |  | Co | ra |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  | Flic\nAC | kr\nM |  |  | Ci\nPu | teseer\nbmed |\n|  |  |  |  |  |  |  |  |  |  |",
+    "token_count": 144,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2103.00113v2_table_p11_t1",
+    "paper_id": "2103.00113v2",
+    "page": 11,
+    "text": "[TABLE from page 12]\n|  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |\n|  | BlogCa | talog |  | Cora |  |  |  |  |\n|  | Flickr\nACM |  |  | Cite\nPub | seer\nmed |  |  |  |",
+    "token_count": 114,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2103.00113v2_table_p11_t2",
+    "paper_id": "2103.00113v2",
+    "page": 11,
+    "text": "[TABLE from page 12]\n|  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  | Blo\nFlic | gCatalo\nkr | g | C\nC | ora\niteseer |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  | AC | M |  | P | ubmed |",
+    "token_count": 144,
+    "type": "table"
+  }
+]

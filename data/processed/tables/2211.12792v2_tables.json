@@ -1,0 +1,26 @@
+[
+  {
+    "chunk_id": "2211.12792v2_table_p4_t0",
+    "paper_id": "2211.12792v2",
+    "page": 4,
+    "text": "[TABLE from page 5]\n|  |  | Metapath: ...\nMetapath:\netapath:\ntapath:\nMetapath\nContext |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  | Metapath:\netapath:\ntapath:\nMetapath\nContext |  |  |  |  |  |\n|  | M | etapath:\ntapath:\nMetapath\nContext |  |  |  |  |  |\n| Metapath:\nMetapath\nContext\nEncoder | Metapath:\nMetapath\nContext\nEncoder | tapath:\nMetapath\nContext |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |\n|  |  |  | Encoder |  |  |  |  |\n|  |  |  |  |  |  |  |  |",
+    "token_count": 176,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2211.12792v2_table_p8_t0",
+    "paper_id": "2211.12792v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| 70\n65\n60\nerocS\n55\n50 tseT\n45 gvA\n40\nMacro-F1\n35 Micro-F1\n30\n1 2 3 4 5 6 7 8\nMetapath Length (K) |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |\n|  |  | Macro | -F1 |  |  |  |  |  |  |\n|  |  | Micro- | F1 |  |  |  |  |  |  |",
+    "token_count": 179,
+    "type": "table"
+  },
+  {
+    "chunk_id": "2211.12792v2_table_p8_t1",
+    "paper_id": "2211.12792v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| 70\n65\n60\nerocS\n55\n50 tseT\n45 gvA\n40\nMacro-F1\n35 Micro-F1\n30\n1 2 3 4 5\nNumber of Layers (L) |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |\n|  | Macr | o-F1 |  |  |  |  |\n|  | Micro | -F1 |  |  |  |  |",
+    "token_count": 137,
+    "type": "table"
+  }
+]

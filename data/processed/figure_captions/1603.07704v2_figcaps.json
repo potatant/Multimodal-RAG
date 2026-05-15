@@ -1,0 +1,172 @@
+[
+  {
+    "chunk_id": "1603.07704v2_figcap_p1_1",
+    "paper_id": "1603.07704v2",
+    "page": 1,
+    "text": "Figure 1: Example of association between events.",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p2_1",
+    "paper_id": "1603.07704v2",
+    "page": 2,
+    "text": "Table 1: Some applications for NAMs.",
+    "token_count": 7,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p4_2",
+    "paper_id": "1603.07704v2",
+    "page": 4,
+    "text": "Table 2: Experimental results on the RTE task.",
+    "token_count": 10,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p4_3",
+    "paper_id": "1603.07704v2",
+    "page": 4,
+    "text": "Table 3: The statistics for KBs triple classi\ufb01cation datasets.\n#R is the number of relations. #Ent is the size of the entity\nset.",
+    "token_count": 29,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p5_4",
+    "paper_id": "1603.07704v2",
+    "page": 5,
+    "text": "Table 4: Triple classi\ufb01cation accuracy in WN11 and FB13.",
+    "token_count": 11,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p5_5",
+    "paper_id": "1603.07704v2",
+    "page": 5,
+    "text": "Table 5: The statistics for the CN14 dataset.",
+    "token_count": 10,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p5_6",
+    "paper_id": "1603.07704v2",
+    "page": 5,
+    "text": "Table 6: Accuracy (in %) comparison on CN14.",
+    "token_count": 10,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_figcap_p6_7",
+    "paper_id": "1603.07704v2",
+    "page": 6,
+    "text": "Figure 7: Transfer learning results by updating all network\nparameters. The left \ufb01gure shows results on the new relation\nwhile the right \ufb01gure shows results on the original relations.",
+    "token_count": 37,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1603.07704v2_page6_img8.png",
+    "linked_image_chunk_id": "1603.07704v2_img_p6_8"
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p6_7",
+    "paper_id": "1603.07704v2",
+    "page": 6,
+    "text": "Table 7: Common vocabulary constructed for mining cause-\neffect event pairs.",
+    "token_count": 14,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_figcap_p6_8",
+    "paper_id": "1603.07704v2",
+    "page": 6,
+    "text": "Figure 8: Typical 16 dimensions for a typical query.",
+    "token_count": 11,
+    "type": "figure",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_figcap_p7_9",
+    "paper_id": "1603.07704v2",
+    "page": 7,
+    "text": "Figure 9: Automatic pair collection system framework.",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1603.07704v2_page7_img4.png",
+    "linked_image_chunk_id": "1603.07704v2_img_p7_4"
+  },
+  {
+    "chunk_id": "1603.07704v2_figcap_p7_10",
+    "paper_id": "1603.07704v2",
+    "page": 7,
+    "text": "Figure 10: Dependency parsing result of sentence \u201cTom was\narrested because Tom robbed the man\u201d.",
+    "token_count": 19,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1603.07704v2_page7_img42.png",
+    "linked_image_chunk_id": "1603.07704v2_img_p7_42"
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p7_8",
+    "paper_id": "1603.07704v2",
+    "page": 7,
+    "text": "Table 8: Data collection results on different corpora.",
+    "token_count": 10,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_figcap_p8_11",
+    "paper_id": "1603.07704v2",
+    "page": 8,
+    "text": "Figure 11: The model framework for TransMat-NAM.",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1603.07704v2_page8_img3.png",
+    "linked_image_chunk_id": "1603.07704v2_img_p8_3"
+  },
+  {
+    "chunk_id": "1603.07704v2_figcap_p8_12",
+    "paper_id": "1603.07704v2",
+    "page": 8,
+    "text": "Figure 12: The model framework for RelationVec-NAM.",
+    "token_count": 9,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1603.07704v2_page8_img0.png",
+    "linked_image_chunk_id": "1603.07704v2_img_p8_0"
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p9_9",
+    "paper_id": "1603.07704v2",
+    "page": 9,
+    "text": "Table 9: Examples of the Cause-Effect dataset labelled from the Winograd Schema Challenge.",
+    "token_count": 16,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1603.07704v2_tabcap_p9_10",
+    "paper_id": "1603.07704v2",
+    "page": 9,
+    "text": "Table 10: Results of NAMs on the Winograd Schema Cause-\nEffect dataset.",
+    "token_count": 15,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  }
+]

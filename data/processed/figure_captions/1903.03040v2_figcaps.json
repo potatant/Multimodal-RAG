@@ -1,0 +1,292 @@
+[
+  {
+    "chunk_id": "1903.03040v2_figcap_p4_1",
+    "paper_id": "1903.03040v2",
+    "page": 4,
+    "text": "Figure 1: An illustration of a (fully connected) deep neural network. The red neurons represent the inputs\nto the network and the blue neurons denote the output layer. They are connected by hidden layers with\nyellow neurons. Each hidden unit (neuron) is connected by a\ufb03ne linear maps between units in di\ufb00erent\nlayers and then with nonlinear (scalar) activation functions within units.",
+    "token_count": 79,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page4_img0.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p4_0"
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p9_1",
+    "paper_id": "1903.03040v2",
+    "page": 9,
+    "text": "Table 1: Relative percentage Prediction errors (2.21) with p = 2, for the trained neural networks in the\nsum of sines experiment (2.23).",
+    "token_count": 29,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p10_2",
+    "paper_id": "1903.03040v2",
+    "page": 10,
+    "text": "Table 2: Hyperparameters in the training algorithm",
+    "token_count": 9,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p15_3",
+    "paper_id": "1903.03040v2",
+    "page": 15,
+    "text": "Table 3: Reference neural network architecture for the \ufb02ow past airfoil problem.",
+    "token_count": 15,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p16_3",
+    "paper_id": "1903.03040v2",
+    "page": 16,
+    "text": "Figure 3: Numerical solutions (Mach number) for the \ufb02ow past an RAE airfoil, with two di\ufb00erent\nrealizations of the parameter y.",
+    "token_count": 27,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page16_img0.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p16_0"
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p16_4",
+    "paper_id": "1903.03040v2",
+    "page": 16,
+    "text": "Table 4: The hyperparameter con\ufb01gurations that correspond to the best performing network (one with\nleast mean prediction error) for the two observables of the \ufb02ow past airfoils.",
+    "token_count": 35,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p17_4",
+    "paper_id": "1903.03040v2",
+    "page": 17,
+    "text": "Figure 4: Histograms depicting distribution of the percentage relative mean L2 prediction error (2.21)\n(X-axis) over number of hyperparameter con\ufb01gurations (samples, Y-axis) for the lift and the drag in the\n\ufb02ow past airfoil problem. Note that the range of X-axis is di\ufb00erent in the plots.",
+    "token_count": 58,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page17_img0.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p17_0"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p17_5",
+    "paper_id": "1903.03040v2",
+    "page": 17,
+    "text": "Figure 5: Training loss (2.25) and Validation loss (2.26) (Top) and prediction errors (Ground truth vs.\nprediction) (Bottom) for the best performing (table 4) neural networks for the \ufb02ow past airfoils problem\nas a function of the number of epochs.",
+    "token_count": 52,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page17_img1.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p17_1"
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p18_5",
+    "paper_id": "1903.03040v2",
+    "page": 18,
+    "text": "Table 5: Computational times (cost) of (single) sample generation, network training and (single) network\nevaluation, for the \ufb02ow past airfoils problem. Each sample was generated using a parallelized \ufb01nite-\nvolume solver on 16 Intel(R) Xeon(R) Gold 5118 @ 2.30GHz processor cores. The entire run took 1500\nsecs on the cluster and translates into a total wall clock time of 1500 \u00d7 16 = 24000 secs. The training\nand evaluation of the neural networks were all performed on a Intel(R) Core(TM) i7-8700K CPU @\n3.70GHz machine. The training and evaluation times are approximations of the average runtimes over\nall hyperparameter con\ufb01gurations.",
+    "token_count": 130,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p20_6",
+    "paper_id": "1903.03040v2",
+    "page": 20,
+    "text": "Figure 6: Histograms for the relative prediction errors comparing the ADAM and SGD algorithms on\nthe \ufb02ow past airfoils.",
+    "token_count": 24,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page20_img3.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p20_3"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p20_7",
+    "paper_id": "1903.03040v2",
+    "page": 20,
+    "text": "Figure 7: Histograms of the relative prediction errors, comparing Good ADAM and bad ADAM, for the\n\ufb02ow past airfoils.",
+    "token_count": 24,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page20_img4.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p20_4"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p20_8",
+    "paper_id": "1903.03040v2",
+    "page": 20,
+    "text": "Figure 8: Histograms for the relative prediction errors, comparing the mean absolute error and mean\nsquare error loss functions, for the \ufb02ow past airfoils",
+    "token_count": 31,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page20_img4.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p20_4"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p21_9",
+    "paper_id": "1903.03040v2",
+    "page": 21,
+    "text": "Figure 9: Histograms for the relative prediction error, comparing L1 and L2 regularizations of the loss\nfunction, for the \ufb02ow past airfoils",
+    "token_count": 28,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page21_img0.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p21_0"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p21_10",
+    "paper_id": "1903.03040v2",
+    "page": 21,
+    "text": "Figure 10: Network performance with respect to selection criteria for retrainings (see section 4 i.e,\ntrain,val,mean-train,wass-train for the \ufb02ow past airfoils problem. We compare wass-train with each of\nthe other three criteria. Histograms for prediction error (X-axis) with number of con\ufb01gurations (Y-axis)\nare shown.",
+    "token_count": 57,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page21_img5.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p21_5"
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p21_6",
+    "paper_id": "1903.03040v2",
+    "page": 21,
+    "text": "Table 6: Sensitivity of the best performing networks (listed in table 4) to retrainings i.e starting values\nfor ADAM for \ufb02ow past airfoil. All errors are relative mean L2 prediction error (2.21) in percentage and\nwe list the minimum, maximum, mean and standard deviation of the error over 5 retrainings.",
+    "token_count": 65,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p22_7",
+    "paper_id": "1903.03040v2",
+    "page": 22,
+    "text": "Table 7: Performance of trained neural networks with respect to the variation of network size for the \ufb02ow\npast airfoils problem. The rows represent variation with respect to Width (number of neurons per hidden\nlayer) and the columns represent variation with respect to Depth (number of hidden layers). For each\nentry of the Width-Depth matrix, we tabulate the vector of relative percentage mean prediction error\nfor the best performing networks. The components of each vector represent error in [Lift, Drag] and \u00ac is\nused to indicate that the training procedure failed for this particular con\ufb01guration.",
+    "token_count": 123,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p22_11",
+    "paper_id": "1903.03040v2",
+    "page": 22,
+    "text": "Figure 11: Variation of prediction error (Y-axis) with respect to the size of the regularization parameter\n\u03bb in (2.12) (X-axis) for the \ufb02ow past airfoils problems. The minimum and mean of prediction error (over\nall hyperparameter con\ufb01gurations) is shown",
+    "token_count": 50,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page22_img0.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p22_0"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p22_12",
+    "paper_id": "1903.03040v2",
+    "page": 22,
+    "text": "Figure 12: Relative percentage mean square prediction error (2.21) (Y-axis) for the neural networks\napproximating the \ufb02ow past airfoils problem, with respect to number of training samples (X-axis). For\neach number of training samples, we plot the mean, minimum and maximum (over hyperparameter\ncon\ufb01gurations) of the prediction error. Only the selected (optimal) retraining is shown.",
+    "token_count": 71,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page22_img2.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p22_2"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p24_13",
+    "paper_id": "1903.03040v2",
+    "page": 24,
+    "text": "Figure 13: Empirical histograms representing the probability distribution (measure) for the lift and the\ndrag in the \ufb02ow past airfoils problem. We compare the reference histograms (computed with the test set\nT) and the histograms computed with the DLQMC algorithm.",
+    "token_count": 52,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page24_img0.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p24_0"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p24_14",
+    "paper_id": "1903.03040v2",
+    "page": 24,
+    "text": "Figure 14: Convergence of the Wasserstein distance W1\n\u0010\n\u02c6\u00b5i,qmc, \u02c6\u00b5i\u2206\u0011\n(Y-axis) for the of the lift and the\ndrag for the \ufb02ow past airfoils, with respect to number of QMC points (X-axis)",
+    "token_count": 42,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page24_img2.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p24_2"
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p25_8",
+    "paper_id": "1903.03040v2",
+    "page": 25,
+    "text": "Table 8: Real speedups (5.6), for the lift and the drag in the \ufb02ow past airfoils problem, comparing\nDLQMC with baseline QMC algorithm.",
+    "token_count": 29,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p25_9",
+    "paper_id": "1903.03040v2",
+    "page": 25,
+    "text": "Table 9: Real speedups, for the lift and the drag in the \ufb02ow past airfoils problem, comparing DLQMC\nwith the baseline MC algorithm.",
+    "token_count": 29,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p25_15",
+    "paper_id": "1903.03040v2",
+    "page": 25,
+    "text": "Figure 15: Real speedups (5.6) for the DLQMC algorithm over the baseline QMC algorithm (Y-axis)\nwith respect to number of training samples (X-axis) for the \ufb02ows past airfoils problem. The maximum\nand mean speed up (over all hyperparameter con\ufb01gurations) are shown.",
+    "token_count": 53,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page25_img0.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p25_0"
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p25_10",
+    "paper_id": "1903.03040v2",
+    "page": 25,
+    "text": "Table 10: The hyperparameter con\ufb01gurations that correspond the best performing network (one with\nleast mean prediction error) for the two observables of the \ufb02ow past airfoils, trained on random (Monte\nCarlo) training set.",
+    "token_count": 42,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p26_16",
+    "paper_id": "1903.03040v2",
+    "page": 26,
+    "text": "Figure 16: Mean (\u00b1 standard deviation) for the density of the stochastic shock tube problem.",
+    "token_count": 19,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page26_img0.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p26_0"
+  },
+  {
+    "chunk_id": "1903.03040v2_tabcap_p27_11",
+    "paper_id": "1903.03040v2",
+    "page": 27,
+    "text": "Table 11: The hyperparameter con\ufb01gurations that correspond to the best performing network (one with\nleast mean prediction error) for the three observables of the stochastic shock tube problem.",
+    "token_count": 36,
+    "type": "table_caption",
+    "image_path": null,
+    "linked_image_chunk_id": null
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p28_17",
+    "paper_id": "1903.03040v2",
+    "page": 28,
+    "text": "Figure 17: Histograms depicting distribution of the percentage relative mean L2 prediction error (2.21) (X-\naxis) over number of hyperparameter con\ufb01gurations (samples, Y-axis) for the observables of the stochastic\nshock-tube problem.",
+    "token_count": 40,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page28_img0.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p28_0"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p28_18",
+    "paper_id": "1903.03040v2",
+    "page": 28,
+    "text": "Figure 18: Relative percentage mean square prediction error (2.21) (Y-axis) for the neural networks\napproximating the stochastic shock tube problem, with respect to number of training samples (X-axis).\nFor each number of training samples, we plot the mean, minimum and maximum (over hyperparameter\ncon\ufb01gurations) of the prediction error. Only the selected (optimal) retraining is shown.",
+    "token_count": 71,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page28_img3.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p28_3"
+  },
+  {
+    "chunk_id": "1903.03040v2_figcap_p28_19",
+    "paper_id": "1903.03040v2",
+    "page": 28,
+    "text": "Figure 19: Real speedups (5.6) for the DLQMC algorithm over the baseline QMC algorithm (Y-axis) with\nrespect to number of training samples (X-axis) for the stochastic shock tube problem. The maximum\nand mean speed up (over all hyperparameter con\ufb01gurations) are shown.",
+    "token_count": 53,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\1903.03040v2_page28_img6.png",
+    "linked_image_chunk_id": "1903.03040v2_img_p28_6"
+  }
+]

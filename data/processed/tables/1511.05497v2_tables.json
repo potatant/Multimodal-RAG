@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "1511.05497v2_table_p6_t0",
+    "paper_id": "1511.05497v2",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| \u03bb\n3 | LayersLearnt | Architecture | AL(%) |\n| --- | --- | --- | --- |\n| N/A\n0.4\u03bb\n1\n0.4\u03bb\n1\n0.2\u03bb\n1\n0.2\u03bb\n1 | (0,x)-(0,x)-(0,0)\n(1,x)-(1,x)-(1,1)\n(1,x)-(1,x)-(1,0)\n(1,x)-(1,x)-(1,1)\n(1,x)-(1,x)-(1,0) | 20-50-500-10\n16-26-10\n20-50-20-10\n16-40-10\n20-50-70-10 | N/A\n99.07\n99.07\n99.22\n99.19 |",
+    "token_count": 62,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1511.05497v2_table_p6_t1",
+    "paper_id": "1511.05497v2",
+    "page": 6,
+    "text": "[TABLE from page 7]\n| Params |\n| --- |\n| 431K\n43.6K\n40.9K\n83.1K\n82.3K |",
+    "token_count": 16,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1511.05497v2_table_p7_t0",
+    "paper_id": "1511.05497v2",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| Final\nDepth | LearntArchitecture |\n| --- | --- |\n| 5\n6\n6\n6\n8 | 18-31-32-24-10\n17-37-39-29-21-10\n17-34-32-21-21-10\n18-34-30-21-17-10\n16-37-35-25-20-22-10 |",
+    "token_count": 31,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1511.05497v2_table_p7_t1",
+    "paper_id": "1511.05497v2",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| AL (\u03bb 3 = 0.1\u03bb 1)\nA L ( \u03bb \u03bb3 = 0 .5 \u03bb \u03bb1 )\nA L ( \u20181 = 0 .2 1 ) | AL (\u03bb 3 = 0.1\u03bb 1)\nA L ( \u03bb \u03bb3 = 0 .5 \u03bb \u03bb1 )\nA L ( \u20181 = 0 .2 1 ) |\n| --- | --- |",
+    "token_count": 78,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1511.05497v2_table_p7_t2",
+    "paper_id": "1511.05497v2",
+    "page": 7,
+    "text": "[TABLE from page 8]\n| No. of neurons\nError rate (%) | No. of neurons\nError rate (%) |\n| --- | --- |",
+    "token_count": 26,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1511.05497v2_table_p8_t0",
+    "paper_id": "1511.05497v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| 0.5\n0.45 Bayesian Optimization - Layer 3\nArchitecture Learning - Layer 3\n0.4\n0.35\n0.3 )k\u03a6k\u03bb+\u2113(tsoC\n0.25\n0.2\n0.15\n0.1\n0.05\n0\n0 2 4 6 8 10 12 14 16 18 20\nNumberofBOiterations |  | 0.4\nBayesian Optimization - All\n0.35 Architecture Learning - All\n0.3\n)k\u03a6k\u03bb+\u2113(tsoC\n0.25\n0.2\n0.15\n0.1\n0.05\n0 2 4 6 8 10 12 14 16 18 20\nNumberofBOiterations |\n| --- | --- | --- |",
+    "token_count": 96,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1511.05497v2_table_p8_t1",
+    "paper_id": "1511.05497v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| Bayesian Optimization - Layer 3\nArchitecture Learning - Layer 3 | Bayesian Optimization - Layer 3\nArchitecture Learning - Layer 3 |\n| --- | --- |",
+    "token_count": 36,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1511.05497v2_table_p8_t2",
+    "paper_id": "1511.05497v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| Bayesian Optimization - All\nArchitecture Learning - All | Bayesian Optimization - All\nArchitecture Learning - All |\n| --- | --- |",
+    "token_count": 31,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1511.05497v2_table_p8_t3",
+    "paper_id": "1511.05497v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| Params | Accuracy(%) |\n| --- | --- |\n| 60.9M\n39.6M\n25.6M\n18.7M | 57.41\n55.60\n56.19\n57.10 |\n| 19.6M\n19.8M\n47.8M | 55.90\n54.30\n55.87 |",
+    "token_count": 39,
+    "type": "table"
+  },
+  {
+    "chunk_id": "1511.05497v2_table_p8_t4",
+    "paper_id": "1511.05497v2",
+    "page": 8,
+    "text": "[TABLE from page 9]\n| LayersLearnt |\n| --- |\n| N/A\nfc[6,7]\nconv[1,2,3,4,5]\nconv[5]-fc[6,7] |",
+    "token_count": 15,
+    "type": "table"
+  }
+]

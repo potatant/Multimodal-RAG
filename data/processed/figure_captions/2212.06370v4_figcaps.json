@@ -1,0 +1,72 @@
+[
+  {
+    "chunk_id": "2212.06370v4_figcap_p1_1",
+    "paper_id": "2212.06370v4",
+    "page": 1,
+    "text": "Fig. 1. An example of our PI-generation method on a synthetic dataset.",
+    "token_count": 15,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2212.06370v4_page1_img0.png",
+    "linked_image_chunk_id": "2212.06370v4_img_p1_0"
+  },
+  {
+    "chunk_id": "2212.06370v4_figcap_p3_2",
+    "paper_id": "2212.06370v4",
+    "page": 3,
+    "text": "Fig. 2.\nL3 penalty calculation, (a) without batch sorting; (b) with batch\nsorting.",
+    "token_count": 16,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2212.06370v4_page3_img0.png",
+    "linked_image_chunk_id": "2212.06370v4_img_p3_0"
+  },
+  {
+    "chunk_id": "2212.06370v4_figcap_p6_3",
+    "paper_id": "2212.06370v4",
+    "page": 6,
+    "text": "Fig. 3. Performance of PI generation methods on the synthetic dataset.",
+    "token_count": 14,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2212.06370v4_page6_img0.png",
+    "linked_image_chunk_id": "2212.06370v4_img_p6_0"
+  },
+  {
+    "chunk_id": "2212.06370v4_figcap_p7_4",
+    "paper_id": "2212.06370v4",
+    "page": 7,
+    "text": "Fig. 4. Box plots of the MPIWval and MSEval scores of DualAQD, QD+, QD-Ens, and MC-Dropout-PI PI generation methods on the synthetic and\nbenchmarking datasets: (a) Synthetic. (b) Boston. (c) Concrete. (d) Energy. (e) Kin8nm. (f) Power. (g) Protein. (h) Yacht. (i) Year.",
+    "token_count": 55,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2212.06370v4_page7_img0.png",
+    "linked_image_chunk_id": "2212.06370v4_img_p7_0"
+  },
+  {
+    "chunk_id": "2212.06370v4_figcap_p7_5",
+    "paper_id": "2212.06370v4",
+    "page": 7,
+    "text": "Fig. 5. MPIW and PICP learning curves obtained for the Power dataset\nusing DualAQD. (a) \u03b7 = 0.01. (b) \u03b7 = 0.1.",
+    "token_count": 28,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2212.06370v4_page7_img1.png",
+    "linked_image_chunk_id": "2212.06370v4_img_p7_1"
+  },
+  {
+    "chunk_id": "2212.06370v4_figcap_p8_6",
+    "paper_id": "2212.06370v4",
+    "page": 8,
+    "text": "Fig. 6. Uncertainty maps comparison for field A.",
+    "token_count": 10,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2212.06370v4_page8_img0.png",
+    "linked_image_chunk_id": "2212.06370v4_img_p8_0"
+  },
+  {
+    "chunk_id": "2212.06370v4_figcap_p8_7",
+    "paper_id": "2212.06370v4",
+    "page": 8,
+    "text": "Fig. 7. \u00b5\u03c9 vs. \u03c9 comparison on yield prediction datasets.",
+    "token_count": 13,
+    "type": "figure",
+    "image_path": "data\\processed\\images\\2212.06370v4_page8_img1.png",
+    "linked_image_chunk_id": "2212.06370v4_img_p8_1"
+  }
+]
